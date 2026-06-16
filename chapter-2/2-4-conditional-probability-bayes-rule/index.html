@@ -1,0 +1,2607 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-3-events-probability-spaces/">
+      
+      
+        <link rel="next" href="../2-5-discrete-random-variables/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.4 Conditional Probability and Bayes' Rule - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#24-conditional-probability-bayes-rule-and-independence" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.4 Conditional Probability and Bayes' Rule
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#24-conditional-probability-bayes-rule-and-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4: Conditional Probability, Bayes’ Rule, and Independence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4: Conditional Probability, Bayes’ Rule, and Independence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-why-this-section-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why This Section Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-conditional-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Conditional Probability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-intuitive-meaning-of-conditional-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Intuitive Meaning of Conditional Probability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-linguistic-example-old-english-object-position-and-pronominality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Linguistic Example: Old English Object Position and Pronominality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The Question
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-defining-the-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Defining the Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-step-1-find-pa-cap-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Step 1: Find \(P(A \cap B)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-step-2-find-pa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Step 2: Find \(P(A)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-step-3-compute-the-conditional-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Step 3: Compute the Conditional Probability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-why-the-result-is-not-0014" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Why the Result Is Not \(0.014\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-conditional-probability-in-plain-english" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Conditional Probability in Plain English
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-the-chain-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. The Chain Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-a-simpler-version-of-the-chain-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. A Simpler Version of the Chain Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-chain-rule-with-three-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Chain Rule with Three Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-why-the-chain-rule-matters-for-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Why the Chain Rule Matters for Language
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-bayes-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Bayes’ Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-how-to-read-bayes-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. How to Read Bayes’ Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-bayes-rule-with-background-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Bayes’ Rule with Background Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-bayes-rule-as-belief-updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Bayes’ Rule as Belief Updating
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-linguistic-example-animacy-and-object-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Linguistic Example: Animacy and Object Position
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-simplifying-the-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Simplifying the Notation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-identifying-the-known-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Identifying the Known Values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-calculating-the-denominator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Calculating the Denominator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-rewriting-the-two-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Rewriting the Two Parts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-expanded-bayes-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Expanded Bayes’ Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-step-by-step-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Step-by-Step Calculation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-interpreting-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Interpreting the Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-general-form-with-an-exhaustive-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. General Form with an Exhaustive Partition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-why-the-denominator-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. Why the Denominator Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#30-bayes-rule-in-rsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Bayes’ Rule in RSA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-conditional-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. Conditional Independence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-intuitive-meaning-of-conditional-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Intuitive Meaning of Conditional Independence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-conditional-independence-vs-dependence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        33. Conditional Independence vs. Dependence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-example-three-coins-in-a-pouch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        34. Example: Three Coins in a Pouch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-why-the-two-flips-are-dependent-before-inspecting-the-coin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        35. Why the Two Flips Are Dependent Before Inspecting the Coin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-why-the-two-flips-become-independent-after-inspecting-the-coin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        36. Why the Two Flips Become Independent After Inspecting the Coin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-why-conditional-independence-depends-on-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        37. Why Conditional Independence Depends on Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-linguistic-interpretation-of-conditional-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        38. Linguistic Interpretation of Conditional Independence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-why-this-section-is-difficult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        39. Why This Section Is Difficult
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#40-core-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        40. Core Formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-why-we-sometimes-use-propto-instead-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        41. Why We Sometimes Use \(\propto\) Instead of \(=\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.4 Conditional Probability and Bayes' Rule</h1>
+
+<h2 id="24-conditional-probability-bayes-rule-and-independence">2.4: Conditional Probability, Bayes’ Rule, and Independence<a class="headerlink" href="#24-conditional-probability-bayes-rule-and-independence" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-this-section-matters">1. Why This Section Matters<a class="headerlink" href="#1-why-this-section-matters" title="Permanent link">&para;</a></h3>
+<p>Section 2.4 introduces three very important ideas in probability theory:</p>
+<ol>
+<li><strong>conditional probability</strong></li>
+<li><strong>Bayes’ rule</strong></li>
+<li><strong>conditional independence</strong></li>
+</ol>
+<p>These ideas are central to probabilistic models of language.</p>
+<p>In language research, we often want to ask questions like:</p>
+<p><strong>What is the probability of one linguistic property, given another linguistic property?</strong></p>
+<p>For example:</p>
+<p><strong>What is the probability that an object is a pronoun, given that it appears after the verb?</strong></p>
+<p>or:</p>
+<p><strong>What is the probability that a speaker intended a certain meaning, given the utterance we heard?</strong></p>
+<p>These are conditional probability questions.</p>
+<p>In RSA and probabilistic pragmatics, this kind of reasoning is especially important because listeners often infer hidden meanings, intentions, or states from observable utterances.</p>
+<hr />
+<h3 id="2-conditional-probability">2. Conditional Probability<a class="headerlink" href="#2-conditional-probability" title="Permanent link">&para;</a></h3>
+<p><strong>Definition:</strong> Conditional probability is the probability of one event, given that another event has occurred or is already known.</p>
+<p>Levy defines the conditional probability of event <span class="arithmatex">\(B\)</span> given event <span class="arithmatex">\(A\)</span> as:</p>
+<div class="arithmatex">\[
+P(B|A) \equiv \frac{P(A \cap B)}{P(A)}
+\]</div>
+<p>This formula can be read as:</p>
+<blockquote>
+<p>The probability of <span class="arithmatex">\(B\)</span> given <span class="arithmatex">\(A\)</span> equals the probability that both <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> happen, divided by the probability that <span class="arithmatex">\(A\)</span> happens.</p>
+</blockquote>
+<hr />
+<p><strong>How to read the notation</strong></p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>How to Read It</th>
+<th>Meaning</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(P(B\|A)\)</span></td>
+<td>probability of B given A</td>
+<td>how likely B is, if A is known</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(A \cap B\)</span></td>
+<td>A intersection B</td>
+<td>A and B happen together</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(A \cap B)\)</span></td>
+<td>probability of A and B</td>
+<td>probability that both events happen</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(A)\)</span></td>
+<td>probability of A</td>
+<td>probability that A happens</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The vertical bar <span class="arithmatex">\(|\)</span> means <strong>given</strong>.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+P(B|A)
+\]</div>
+<p>is read as:</p>
+<div class="highlight"><pre><span></span><code>probability of B given A
+</code></pre></div>
+<p>The symbol <span class="arithmatex">\(\cap\)</span> means <strong>intersection</strong>.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+A \cap B
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>A and B
+</code></pre></div>
+<hr />
+<h3 id="3-intuitive-meaning-of-conditional-probability">3. Intuitive Meaning of Conditional Probability<a class="headerlink" href="#3-intuitive-meaning-of-conditional-probability" title="Permanent link">&para;</a></h3>
+<p>Conditional probability means that we are no longer considering the whole sample space.</p>
+<p>Instead, we narrow our attention to the cases where <span class="arithmatex">\(A\)</span> is true.</p>
+<p>Then we ask:</p>
+<blockquote>
+<p>Within those cases, how often is <span class="arithmatex">\(B\)</span> also true?</p>
+</blockquote>
+<p>So the formula:</p>
+<div class="arithmatex">\[
+P(B|A) = \frac{P(A \cap B)}{P(A)}
+\]</div>
+<p>means:</p>
+<p><strong>among all A cases, what proportion are also B cases?</strong></p>
+<p>This is easier to understand with a linguistic example.</p>
+<hr />
+<h3 id="4-linguistic-example-old-english-object-position-and-pronominality">4. Linguistic Example: Old English Object Position and Pronominality<a class="headerlink" href="#4-linguistic-example-old-english-object-position-and-pronominality" title="Permanent link">&para;</a></h3>
+<p>Levy uses an example from Old English word order.</p>
+<p>In Old English, the object in a transitive sentence could appear either 'before the verb' or 'after the verb'</p>
+<p>These are called:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>preverbal object</td>
+<td>the object appears before the verb</td>
+</tr>
+<tr>
+<td>postverbal object</td>
+<td>the object appears after the verb</td>
+</tr>
+</tbody>
+</table>
+<p>Levy also discusses whether the object is a <strong>pronoun</strong> or <strong>not a pronoun</strong>.</p>
+<p>This gives us two linguistic dimensions:</p>
+<ol>
+<li>object position: preverbal vs. postverbal</li>
+<li>object type: pronoun vs. not pronoun</li>
+</ol>
+<p>The corpus frequencies are:</p>
+<table>
+<thead>
+<tr>
+<th>Object Position</th>
+<th style="text-align: right;">Pronoun</th>
+<th style="text-align: right;">Not Pronoun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object Preverbal</td>
+<td style="text-align: right;">0.224</td>
+<td style="text-align: right;">0.655</td>
+</tr>
+<tr>
+<td>Object Postverbal</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.107</td>
+</tr>
+</tbody>
+</table>
+<p>For the moment, Levy treats these frequencies directly as probabilities.</p>
+<hr />
+<h3 id="5-the-question">5. The Question<a class="headerlink" href="#5-the-question" title="Permanent link">&para;</a></h3>
+<p>The question is:</p>
+<blockquote>
+<p>What is the probability that an object is a pronoun, given that it is postverbal?</p>
+</blockquote>
+<p>In mathematical notation:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal})
+\]</div>
+<hr />
+<h3 id="6-defining-the-events">6. Defining the Events<a class="headerlink" href="#6-defining-the-events" title="Permanent link">&para;</a></h3>
+<p>Let:</p>
+<div class="arithmatex">\[
+A = \text{Postverbal}
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+B = \text{Pronoun}
+\]</div>
+<p>Then the question becomes:</p>
+<div class="arithmatex">\[
+P(B|A)
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal})
+\]</div>
+<p>Using the conditional probability formula:</p>
+<div class="arithmatex">\[
+P(B|A) = \frac{P(A \cap B)}{P(A)}
+\]</div>
+<p>we need two things:</p>
+<ol>
+<li><span class="arithmatex">\(P(A \cap B)\)</span></li>
+<li><span class="arithmatex">\(P(A)\)</span></li>
+</ol>
+<hr />
+<h3 id="7-step-1-find-pa-cap-b">7. Step 1: Find <span class="arithmatex">\(P(A \cap B)\)</span><a class="headerlink" href="#7-step-1-find-pa-cap-b" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P(A \cap B)\)</span> means:</p>
+<div class="highlight"><pre><span></span><code>probability that the object is both postverbal and a pronoun
+</code></pre></div>
+<p>From the table:</p>
+<table>
+<thead>
+<tr>
+<th>Object Position</th>
+<th style="text-align: right;">Pronoun</th>
+<th style="text-align: right;">Not Pronoun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object Preverbal</td>
+<td style="text-align: right;">0.224</td>
+<td style="text-align: right;">0.655</td>
+</tr>
+<tr>
+<td>Object Postverbal</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.107</td>
+</tr>
+</tbody>
+</table>
+<p>The value for <strong>Postverbal + Pronoun</strong> is:</p>
+<div class="arithmatex">\[
+P(\text{Postverbal} \cap \text{Pronoun}) = 0.014
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(A \cap B) = 0.014
+\]</div>
+<hr />
+<h3 id="8-step-2-find-pa">8. Step 2: Find <span class="arithmatex">\(P(A)\)</span><a class="headerlink" href="#8-step-2-find-pa" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P(A)\)</span> means:</p>
+<div class="highlight"><pre><span></span><code>probability that the object is postverbal
+</code></pre></div>
+<p>There are two kinds of postverbal objects in the table:</p>
+<ol>
+<li>postverbal pronouns</li>
+<li>postverbal non-pronouns</li>
+</ol>
+<p>So we add the two values in the postverbal row:</p>
+<div class="arithmatex">\[
+P(\text{Postverbal}) = 0.014 + 0.107
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+P(\text{Postverbal}) = 0.121
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(A) = 0.121
+\]</div>
+<hr />
+<h3 id="9-step-3-compute-the-conditional-probability">9. Step 3: Compute the Conditional Probability<a class="headerlink" href="#9-step-3-compute-the-conditional-probability" title="Permanent link">&para;</a></h3>
+<p>Now we can calculate:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal}) = \frac {P(\text{Postverbal} \cap \text{Pronoun})}{P(\text{Postverbal})}
+\]</div>
+<p>Substitute the numbers:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal}) = \frac{0.014}{0.014 + 0.107}
+\]</div>
+<p>Since:</p>
+<div class="arithmatex">\[
+0.014 + 0.107 = 0.121
+\]</div>
+<p>we get:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal}) = \frac{0.014}{0.121}
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal}) \approx 0.116
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Among postverbal objects, about 11.6% are pronouns.</p>
+</blockquote>
+<hr />
+<h3 id="10-why-the-result-is-not-0014">10. Why the Result Is Not <span class="arithmatex">\(0.014\)</span><a class="headerlink" href="#10-why-the-result-is-not-0014" title="Permanent link">&para;</a></h3>
+<p>A common misunderstanding is to think that the answer should simply be:</p>
+<div class="arithmatex">\[
+0.014
+\]</div>
+<p>But <span class="arithmatex">\(0.014\)</span> means:</p>
+<blockquote>
+<p>the probability that an object is both postverbal and a pronoun, among all objects.</p>
+</blockquote>
+<p>That is:</p>
+<div class="arithmatex">\[
+P(\text{Postverbal} \cap \text{Pronoun})
+\]</div>
+<p>But the question asks:</p>
+<blockquote>
+<p>among postverbal objects only, how many are pronouns?</p>
+</blockquote>
+<p>That is why we divide by:</p>
+<div class="arithmatex">\[
+P(\text{Postverbal})
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal})
+\neq
+P(\text{Postverbal} \cap \text{Pronoun})
+\]</div>
+<p>Instead:</p>
+<div class="arithmatex">\[
+P(\text{Pronoun}|\text{Postverbal}) = \frac{P(\text{Postverbal} \cap \text{Pronoun})}{P(\text{Postverbal})}
+\]</div>
+<hr />
+<h3 id="11-conditional-probability-in-plain-english">11. Conditional Probability in Plain English<a class="headerlink" href="#11-conditional-probability-in-plain-english" title="Permanent link">&para;</a></h3>
+<p>The formula:</p>
+<div class="arithmatex">\[
+P(B|A) = \frac{P(A \cap B)}{P(A)}
+\]</div>
+<p>can be translated as:</p>
+<div class="highlight"><pre><span></span><code>First restrict attention to cases where A is true.
+Then ask what proportion of those cases also have B.
+</code></pre></div>
+<p>For the Old English example:</p>
+<div class="highlight"><pre><span></span><code>First restrict attention to postverbal objects.
+Then ask what proportion of those postverbal objects are pronouns.
+</code></pre></div>
+<hr />
+<h3 id="12-the-chain-rule">12. The Chain Rule<a class="headerlink" href="#12-the-chain-rule" title="Permanent link">&para;</a></h3>
+<p>Levy next introduces the <strong>chain rule</strong>.</p>
+<p>The chain rule is a way to decompose the probability of several events happening together.</p>
+<p>For events:</p>
+<div class="arithmatex">\[
+E_1, E_2, \dots, E_n
+\]</div>
+<p>the chain rule is:</p>
+<div class="arithmatex">\[
+P(E_1 \cap E_2 \cap \cdots \cap E_n) = P(E_n|E_1 \cap E_2 \cap \cdots \cap E_{n-1})
+\cdots P(E_2|E_1) P(E_1)
+\]</div>
+<p>This formula looks difficult, but the idea is simple.</p>
+<p>It says:</p>
+<blockquote>
+<p>The probability of several events happening together can be written as a sequence of conditional probabilities.</p>
+</blockquote>
+<hr />
+<h3 id="13-a-simpler-version-of-the-chain-rule">13. A Simpler Version of the Chain Rule<a class="headerlink" href="#13-a-simpler-version-of-the-chain-rule" title="Permanent link">&para;</a></h3>
+<p>For two events, the chain rule is:</p>
+<div class="arithmatex">\[
+P(A \cap B) = P(B|A)P(A)
+\]</div>
+<p>This comes directly from the definition of conditional probability.</p>
+<p>We know:</p>
+<div class="arithmatex">\[
+P(B|A) = \frac{P(A \cap B)}{P(A)}
+\]</div>
+<p>Multiply both sides by <span class="arithmatex">\(P(A)\)</span>:</p>
+<div class="arithmatex">\[
+P(B|A)P(A) = P(A \cap B)
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(A \cap B) = P(B|A)P(A)
+\]</div>
+<hr />
+<h3 id="14-chain-rule-with-three-events">14. Chain Rule with Three Events<a class="headerlink" href="#14-chain-rule-with-three-events" title="Permanent link">&para;</a></h3>
+<p>For three events:</p>
+<div class="arithmatex">\[
+A, B, C
+\]</div>
+<p>the chain rule is:</p>
+<div class="arithmatex">\[
+P(A \cap B \cap C) = P(C|A \cap B)P(B|A)P(A)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>probability of A, B, and C
+=
+probability of A
+×
+probability of B given A
+×
+probability of C given A and B
+</code></pre></div>
+<p>This is useful because complex probabilities can be broken into smaller parts.</p>
+<hr />
+<h3 id="15-why-the-chain-rule-matters-for-language">15. Why the Chain Rule Matters for Language<a class="headerlink" href="#15-why-the-chain-rule-matters-for-language" title="Permanent link">&para;</a></h3>
+<p>In language, many events happen in sequence.</p>
+<p>For example, a sentence is a sequence of words:</p>
+<div class="highlight"><pre><span></span><code>The child ate the cake.
+</code></pre></div>
+<p>A language model may ask:</p>
+<div class="arithmatex">\[
+P(w_1, w_2, w_3, w_4, w_5)
+\]</div>
+<p>Using the chain rule, this can be decomposed as:</p>
+<div class="arithmatex">\[
+P(w_1, w_2, w_3, w_4, w_5) = 
+P(w_1)
+P(w_2|w_1)
+P(w_3|w_1,w_2)
+P(w_4|w_1,w_2,w_3)
+P(w_5|w_1,w_2,w_3,w_4)
+\]</div>
+<p>In plain English:</p>
+<p><strong>The probability of a sentence can be built from the probability of each word given the previous words.</strong></p>
+<p>This idea is fundamental to probabilistic language modeling.</p>
+<hr />
+<h3 id="16-bayes-rule">16. Bayes’ Rule<a class="headerlink" href="#16-bayes-rule" title="Permanent link">&para;</a></h3>
+<p>Levy then introduces <strong>Bayes’ rule</strong>, also called <strong>Bayes’ theorem</strong>.</p>
+<p>Bayes’ rule is:</p>
+<div class="arithmatex">\[
+P(A|B) = \frac{P(B|A)P(A)}{P(B)}
+\]</div>
+<p>This formula expresses one conditional probability in terms of the reverse conditional probability.</p>
+<p>That is, it helps us compute:</p>
+<div class="arithmatex">\[
+P(A|B)
+\]</div>
+<p>using:</p>
+<div class="arithmatex">\[
+P(B|A)
+\]</div>
+<p>This is extremely important because sometimes <span class="arithmatex">\(P(B|A)\)</span> is easier to know than <span class="arithmatex">\(P(A|B)\)</span>.</p>
+<hr />
+<h3 id="17-how-to-read-bayes-rule">17. How to Read Bayes’ Rule<a class="headerlink" href="#17-how-to-read-bayes-rule" title="Permanent link">&para;</a></h3>
+<p>Bayes’ rule:</p>
+<div class="arithmatex">\[
+P(A|B) = \frac{P(B|A)P(A)}{P(B)}
+\]</div>
+<p>can be read as:</p>
+<blockquote>
+<p>The probability of <span class="arithmatex">\(A\)</span> after observing <span class="arithmatex">\(B\)</span> equals the probability that <span class="arithmatex">\(B\)</span> would occur if <span class="arithmatex">\(A\)</span> were true, multiplied by the prior probability of <span class="arithmatex">\(A\)</span>, divided by the overall probability of <span class="arithmatex">\(B\)</span>.</p>
+</blockquote>
+<p>Important terms:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Formula</th>
+<th>Simple Meaning</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>posterior</td>
+<td><span class="arithmatex">\(P(A \| B)\)</span></td>
+<td>belief in <span class="arithmatex">\(A\)</span> after observing <span class="arithmatex">\(B\)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>likelihood</td>
+<td><span class="arithmatex">\(P(B \| A)\)</span></td>
+<td>how likely <span class="arithmatex">\(B\)</span> is if <span class="arithmatex">\(A\)</span> is true</td>
+<td></td>
+</tr>
+<tr>
+<td>prior</td>
+<td><span class="arithmatex">\(P(A)\)</span></td>
+<td>belief in <span class="arithmatex">\(A\)</span> before observing <span class="arithmatex">\(B\)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>evidence</td>
+<td><span class="arithmatex">\(P(B)\)</span></td>
+<td>overall probability of observing <span class="arithmatex">\(B\)</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>So Bayes’ rule can be summarized as:</p>
+<div class="highlight"><pre><span></span><code>posterior = likelihood × prior / evidence
+</code></pre></div>
+<p>Or:</p>
+<div class="arithmatex">\[
+\text{posterior} = \frac{\text{likelihood} \times \text{prior}}{\text{evidence}}
+\]</div>
+<hr />
+<h3 id="18-bayes-rule-with-background-information">18. Bayes’ Rule with Background Information<a class="headerlink" href="#18-bayes-rule-with-background-information" title="Permanent link">&para;</a></h3>
+<p>Levy also gives a more complex version:</p>
+<div class="arithmatex">\[
+P(A|B,I) = \frac{P(B|A,I)P(A|I)}{P(B|I)}
+\]</div>
+<p>Here <span class="arithmatex">\(I\)</span> means background information.</p>
+<p>This version means:</p>
+<blockquote>
+<p>Given some background information <span class="arithmatex">\(I\)</span>, how should belief in <span class="arithmatex">\(A\)</span> change after learning <span class="arithmatex">\(B\)</span>?</p>
+</blockquote>
+<p>The terms are:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(P(A \| I)\)</span></td>
+<td>prior belief in <span class="arithmatex">\(A\)</span>, given background information <span class="arithmatex">\(I\)</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(B \| A,I)\)</span></td>
+<td>likelihood of <span class="arithmatex">\(B\)</span>, if <span class="arithmatex">\(A\)</span> is true and <span class="arithmatex">\(I\)</span> is known</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(B \| I)\)</span></td>
+<td>probability of <span class="arithmatex">\(B\)</span>, given background information <span class="arithmatex">\(I\)</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(A \| B,I)\)</span></td>
+<td>posterior belief in <span class="arithmatex">\(A\)</span>, after learning <span class="arithmatex">\(B\)</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="19-bayes-rule-as-belief-updating">19. Bayes’ Rule as Belief Updating<a class="headerlink" href="#19-bayes-rule-as-belief-updating" title="Permanent link">&para;</a></h3>
+<p>The most important conceptual point is that Bayes’ rule is a method for <strong>updating beliefs</strong>.</p>
+<p>Before observing new information, we have a prior belief:</p>
+<div class="arithmatex">\[
+P(A|I)
+\]</div>
+<p>Then we observe new information:</p>
+<div class="arithmatex">\[
+B
+\]</div>
+<p>After observing <span class="arithmatex">\(B\)</span>, we update our belief:</p>
+<div class="arithmatex">\[
+P(A|B,I)
+\]</div>
+<p>This updated belief is called the <strong>posterior</strong>.</p>
+<p>So the process is:</p>
+<div class="highlight"><pre><span></span><code>prior belief + new evidence → posterior belief
+</code></pre></div>
+<p>This is called <strong>Bayesian inference</strong>.</p>
+<hr />
+<h3 id="20-linguistic-example-animacy-and-object-position">20. Linguistic Example: Animacy and Object Position<a class="headerlink" href="#20-linguistic-example-animacy-and-object-position" title="Permanent link">&para;</a></h3>
+<p>Levy gives a second Old English word order example.</p>
+<p>This time, the question concerns the relationship between:</p>
+<ol>
+<li>object position</li>
+<li>object animacy</li>
+</ol>
+<p>Assume every object is either: <code>animate</code> or <code>inanimate</code></p>
+<p>The given probabilities are:</p>
+<div class="arithmatex">\[
+P(\text{Object Animate}) = 0.4
+\]</div>
+<div class="arithmatex">\[
+P(\text{Object Postverbal}|\text{Object Animate}) = 0.7
+\]</div>
+<div class="arithmatex">\[
+P(\text{Object Postverbal}|\text{Object Inanimate}) = 0.8
+\]</div>
+<p>The question is:</p>
+<blockquote>
+<p><strong>How likely is an object to be animate, given that it is postverbal?</strong></p>
+</blockquote>
+<p>In notation:</p>
+<div class="arithmatex">\[
+P(\text{Object Animate}|\text{Object Postverbal})
+\]</div>
+<hr />
+<h3 id="21-simplifying-the-notation">21. Simplifying the Notation<a class="headerlink" href="#21-simplifying-the-notation" title="Permanent link">&para;</a></h3>
+<p>Levy simplifies the notation.</p>
+<table>
+<thead>
+<tr>
+<th>Full Expression</th>
+<th>Short Form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object Animate</td>
+<td>Anim</td>
+</tr>
+<tr>
+<td>Object Inanimate</td>
+<td>Inanim</td>
+</tr>
+<tr>
+<td>Object Preverbal</td>
+<td>PreV</td>
+</tr>
+<tr>
+<td>Object Postverbal</td>
+<td>PostV</td>
+</tr>
+</tbody>
+</table>
+<p>So the question becomes:</p>
+<div class="arithmatex">\[
+P(\text{Anim}|\text{PostV})
+\]</div>
+<p>Using Bayes’ rule:</p>
+<div class="arithmatex">\[
+P(\text{Anim}|\text{PostV}) =
+\frac{P(\text{PostV}|\text{Anim})P(\text{Anim})}{P(\text{PostV})}
+\]</div>
+<hr />
+<h3 id="22-identifying-the-known-values">22. Identifying the Known Values<a class="headerlink" href="#22-identifying-the-known-values" title="Permanent link">&para;</a></h3>
+<p>We know:</p>
+<div class="arithmatex">\[
+P(\text{Anim}) = 0.4
+\]</div>
+<p>We also know:</p>
+<div class="arithmatex">\[
+P(\text{PostV}|\text{Anim}) = 0.7
+\]</div>
+<p>So the numerator is:</p>
+<div class="arithmatex">\[
+P(\text{PostV}|\text{Anim})P(\text{Anim}) = 0.7 \times 0.4
+\]</div>
+<p>But we do not directly know the denominator:</p>
+<div class="arithmatex">\[
+P(\text{PostV})
+\]</div>
+<p>This is the difficult part.</p>
+<hr />
+<h3 id="23-calculating-the-denominator">23. Calculating the Denominator<a class="headerlink" href="#23-calculating-the-denominator" title="Permanent link">&para;</a></h3>
+<p>The denominator <span class="arithmatex">\(P(\text{PostV})\)</span> means:</p>
+<blockquote>
+<p>the overall probability that an object is postverbal.</p>
+</blockquote>
+<p>There are two possible types of objects:</p>
+<ol>
+<li>animate objects</li>
+<li>inanimate objects</li>
+</ol>
+<p>So a postverbal object can be:</p>
+<div class="highlight"><pre><span></span><code>postverbal and animate
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>postverbal and inanimate
+</code></pre></div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+P(\text{PostV}) = 
+P(\text{PostV} \cap \text{Anim})
++
+P(\text{PostV} \cap \text{Inanim})
+\]</div>
+<hr />
+<h3 id="24-rewriting-the-two-parts">24. Rewriting the Two Parts<a class="headerlink" href="#24-rewriting-the-two-parts" title="Permanent link">&para;</a></h3>
+<p>Using the definition of conditional probability:</p>
+<div class="arithmatex">\[
+P(\text{PostV} \cap \text{Anim}) = 
+P(\text{PostV}|\text{Anim})P(\text{Anim})
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(\text{PostV} \cap \text{Inanim}) =
+P(\text{PostV}|\text{Inanim})P(\text{Inanim})
+\]</div>
+<p>We know:</p>
+<div class="arithmatex">\[
+P(\text{Anim}) = 0.4
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(\text{Inanim}) = 1 - 0.4 = 0.6
+\]</div>
+<p>This follows because every object is assumed to be either animate or inanimate.</p>
+<hr />
+<h3 id="25-expanded-bayes-rule">25. Expanded Bayes’ Rule<a class="headerlink" href="#25-expanded-bayes-rule" title="Permanent link">&para;</a></h3>
+<p>Now we can rewrite Bayes’ rule as:</p>
+<div class="arithmatex">\[
+P(\text{Anim}|\text{PostV}) =
+\frac{P(\text{PostV}|\text{Anim})P(\text{Anim})}
+{P(\text{PostV}|\text{Anim})P(\text{Anim}) + P(\text{PostV}|\text{Inanim})P(\text{Inanim})}
+\]</div>
+<p>This version is useful because all the values are now known.</p>
+<hr />
+<h3 id="26-step-by-step-calculation">26. Step-by-Step Calculation<a class="headerlink" href="#26-step-by-step-calculation" title="Permanent link">&para;</a></h3>
+<p>Substitute the numbers:</p>
+<div class="arithmatex">\[
+P(\text{Anim}|\text{PostV}) =
+\frac{0.7 \times 0.4}
+{0.7 \times 0.4 + 0.8 \times 0.6}
+\]</div>
+<p>Calculate the numerator:</p>
+<div class="arithmatex">\[
+0.7 \times 0.4 = 0.28
+\]</div>
+<p>Calculate the second part of the denominator:</p>
+<div class="arithmatex">\[
+0.8 \times 0.6 = 0.48
+\]</div>
+<p>So the denominator is:</p>
+<div class="arithmatex">\[
+0.28 + 0.48 = 0.76
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+P(\text{Anim}|\text{PostV}) =
+\frac{0.28}{0.76}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(\text{Anim}|\text{PostV}) \approx 0.3684
+\]</div>
+<hr />
+<h3 id="27-interpreting-the-result">27. Interpreting the Result<a class="headerlink" href="#27-interpreting-the-result" title="Permanent link">&para;</a></h3>
+<p>Before knowing that the object is postverbal, the probability that it is animate is:</p>
+<div class="arithmatex">\[
+P(\text{Anim}) = 0.4
+\]</div>
+<p>After learning that it is postverbal, the probability becomes:</p>
+<div class="arithmatex">\[
+P(\text{Anim}|\text{PostV}) \approx 0.3684
+\]</div>
+<p>So the probability decreases:</p>
+<div class="arithmatex">\[
+0.4 \rightarrow 0.3684
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Learning that the object is postverbal slightly reduces the probability that it is animate.</p>
+</blockquote>
+<p>Why?</p>
+<p>Because inanimate objects are more likely to be postverbal:</p>
+<div class="arithmatex">\[
+P(\text{PostV}|\text{Inanim}) = 0.8
+\]</div>
+<p>while animate objects are slightly less likely to be postverbal:</p>
+<div class="arithmatex">\[
+P(\text{PostV}|\text{Anim}) = 0.7
+\]</div>
+<p>So when we observe that an object is postverbal, this observation provides weak evidence in favor of inanimacy.</p>
+<hr />
+<h3 id="28-general-form-with-an-exhaustive-partition">28. General Form with an Exhaustive Partition<a class="headerlink" href="#28-general-form-with-an-exhaustive-partition" title="Permanent link">&para;</a></h3>
+<p>Levy explains that, in Bayes’ rule, the denominator is often the most difficult part.</p>
+<p>A common strategy is to divide the sample space into an exhaustive partition:</p>
+<div class="arithmatex">\[
+A_1, A_2, \dots, A_n
+\]</div>
+<p>An exhaustive partition means:</p>
+<blockquote>
+<p>the alternatives cover all possibilities and do not overlap.</p>
+</blockquote>
+<p>In the animacy example, the partition is:</p>
+<div class="arithmatex">\[
+{\text{Anim}, \text{Inanim}}
+\]</div>
+<p>The general form is:</p>
+<div class="arithmatex">\[
+P(A|B) =
+\frac{P(B|A)P(A)}
+{\sum_{j=1}^{n} P(B|A_j)P(A_j)}
+\]</div>
+<p>The denominator sums over all possible alternatives.</p>
+<p>This denominator is sometimes hard to compute, but it is necessary because it normalizes the probabilities.</p>
+<hr />
+<h3 id="29-why-the-denominator-matters">29. Why the Denominator Matters<a class="headerlink" href="#29-why-the-denominator-matters" title="Permanent link">&para;</a></h3>
+<p>In Bayes’ rule:</p>
+<div class="arithmatex">\[
+P(A|B) = \frac{P(B|A)P(A)}{P(B)}
+\]</div>
+<p>the denominator <span class="arithmatex">\(P(B)\)</span> makes sure the posterior probabilities add up properly.</p>
+<p>In the animacy example, the denominator asks:</p>
+<blockquote>
+<p>How likely is postverbal position overall?</p>
+</blockquote>
+<p>It considers both ways that postverbal position can happen:</p>
+<div class="highlight"><pre><span></span><code>PostV because the object is animate
+PostV because the object is inanimate
+</code></pre></div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(\text{PostV}) = 
+P(\text{PostV}|\text{Anim})P(\text{Anim})
++
+P(\text{PostV}|\text{Inanim})P(\text{Inanim})
+\]</div>
+<p>Without the denominator, we would only know how strongly one hypothesis predicts the evidence. We would not know how it compares to the alternatives.</p>
+<hr />
+<h3 id="30-bayes-rule-in-rsa">30. Bayes’ Rule in RSA<a class="headerlink" href="#30-bayes-rule-in-rsa" title="Permanent link">&para;</a></h3>
+<p>Bayes’ rule is central to RSA models.</p>
+<p>In RSA, a listener hears an utterance and tries to infer the intended state.</p>
+<p>The listener asks:</p>
+<blockquote>
+<p>Which state is most likely, given the utterance?</p>
+</blockquote>
+<p>In notation:</p>
+<div class="arithmatex">\[
+P(s|u)
+\]</div>
+<p>This is a conditional probability:</p>
+<div class="highlight"><pre><span></span><code>probability of state s given utterance u
+</code></pre></div>
+<p>A simplified Bayesian listener may reason as follows:</p>
+<div class="arithmatex">\[
+P(s|u) \propto P(u|s)P(s)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>posterior belief about state
+is proportional to
+likelihood of utterance given state
+×
+prior probability of state
+</code></pre></div>
+<p>This is the RSA version of Bayesian inference.</p>
+<hr />
+<h3 id="31-conditional-independence">31. Conditional Independence<a class="headerlink" href="#31-conditional-independence" title="Permanent link">&para;</a></h3>
+<p>Events <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are conditionally independent given information <span class="arithmatex">\(C\)</span> if:</p>
+<div class="arithmatex">\[
+P(A \cap B|C) = P(A|C)P(B|C)
+\]</div>
+<p>This is written symbolically as:</p>
+<div class="arithmatex">\[
+A \perp B \mid C
+\]</div>
+<p>This is read as:</p>
+<div class="highlight"><pre><span></span><code>A is independent of B given C
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>A and B are conditionally independent given C
+</code></pre></div>
+<hr />
+<h3 id="32-intuitive-meaning-of-conditional-independence">32. Intuitive Meaning of Conditional Independence<a class="headerlink" href="#32-intuitive-meaning-of-conditional-independence" title="Permanent link">&para;</a></h3>
+<p>Conditional independence means:</p>
+<blockquote>
+<p>Once we know <span class="arithmatex">\(C\)</span>, learning <span class="arithmatex">\(A\)</span> gives us no additional information about <span class="arithmatex">\(B\)</span>.</p>
+</blockquote>
+<p>In other words, under the condition <span class="arithmatex">\(C\)</span>, <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> no longer influence each other.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+A \perp B \mid C
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>given C, A tells us nothing more about B
+given C, B tells us nothing more about A
+</code></pre></div>
+<hr />
+<h3 id="33-conditional-independence-vs-dependence">33. Conditional Independence vs. Dependence<a class="headerlink" href="#33-conditional-independence-vs-dependence" title="Permanent link">&para;</a></h3>
+<p>If <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are independent given <span class="arithmatex">\(C\)</span>, then knowing <span class="arithmatex">\(A\)</span> does not change the probability of <span class="arithmatex">\(B\)</span>.</p>
+<p>That is:</p>
+<div class="arithmatex">\[
+P(B|A,C) = P(B|C)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>after C is known, A gives no extra information about B
+</code></pre></div>
+<p>But if:</p>
+<div class="arithmatex">\[
+P(B|A,C) \neq P(B|C)
+\]</div>
+<p>then <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are conditionally dependent given <span class="arithmatex">\(C\)</span>.</p>
+<hr />
+<h3 id="34-example-three-coins-in-a-pouch">34. Example: Three Coins in a Pouch<a class="headerlink" href="#34-example-three-coins-in-a-pouch" title="Permanent link">&para;</a></h3>
+<p>Suppose your friend gives you a pouch with three coins:</p>
+<ol>
+<li>one two-headed coin</li>
+<li>one two-tailed coin</li>
+<li>one regular fair coin</li>
+</ol>
+<p>You randomly choose one coin from the pouch and flip it twice.</p>
+<p>Let:</p>
+<div class="arithmatex">\[
+A = \text{the first flip is Heads}
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+B = \text{the second flip is Heads}
+\]</div>
+<p>Let <span class="arithmatex">\(C\)</span> be your state of knowledge before inspecting the coin:</p>
+<p><strong>You know there are three possible coins, but you do not know which coin you selected.</strong></p>
+<hr />
+<h3 id="35-why-the-two-flips-are-dependent-before-inspecting-the-coin">35. Why the Two Flips Are Dependent Before Inspecting the Coin<a class="headerlink" href="#35-why-the-two-flips-are-dependent-before-inspecting-the-coin" title="Permanent link">&para;</a></h3>
+<p>If the first flip is Heads, this gives you information about which coin you probably selected.</p>
+<p>For example, if the first flip is Heads, then you definitely did not choose the two-tailed coin.</p>
+<p>So the first flip affects your belief about the second flip.</p>
+<p>In notation:</p>
+<div class="arithmatex">\[
+P(B|A = \text{Heads}, C) &gt; P(B|C)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Given the original uncertainty <span class="arithmatex">\(C\)</span>, learning that the first flip is Heads makes the second flip more likely to be Heads.</p>
+</blockquote>
+<p>Therefore, <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are not conditionally independent given <span class="arithmatex">\(C\)</span>.</p>
+<hr />
+<h3 id="36-why-the-two-flips-become-independent-after-inspecting-the-coin">36. Why the Two Flips Become Independent After Inspecting the Coin<a class="headerlink" href="#36-why-the-two-flips-become-independent-after-inspecting-the-coin" title="Permanent link">&para;</a></h3>
+<p>Now suppose you inspect the coin before flipping it.</p>
+<p>Let <span class="arithmatex">\(D\)</span> be the new state of knowledge after inspecting the coin.</p>
+<p>Once you know which coin you selected, the dependence disappears.</p>
+<p>For example:</p>
+<ul>
+<li>if you know it is the two-headed coin, both flips will be Heads</li>
+<li>if you know it is the two-tailed coin, both flips will be Tails</li>
+<li>if you know it is the fair coin, the flips are independent fair-coin flips</li>
+</ul>
+<p>In this new state of knowledge:</p>
+<div class="arithmatex">\[
+A \perp B \mid D
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Once the identity of the coin is known, the two flip outcomes are conditionally independent given that knowledge.</p>
+</blockquote>
+<hr />
+<h3 id="37-why-conditional-independence-depends-on-knowledge">37. Why Conditional Independence Depends on Knowledge<a class="headerlink" href="#37-why-conditional-independence-depends-on-knowledge" title="Permanent link">&para;</a></h3>
+<p>A crucial point is:</p>
+<blockquote>
+<p>Whether two events are independent can depend on what information is already known.</p>
+</blockquote>
+<p>The same two events <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> may be:</p>
+<div class="highlight"><pre><span></span><code>dependent given C
+</code></pre></div>
+<p>but:</p>
+<div class="highlight"><pre><span></span><code>independent given D
+</code></pre></div>
+<p>This is why conditional independence is not only about events. It is also about the information state.</p>
+<p>In language modeling, this is very important.</p>
+<p>For example, two linguistic choices may appear related because both are influenced by a hidden factor, such as:</p>
+<ul>
+<li>genre</li>
+<li>speaker identity</li>
+<li>discourse context</li>
+<li>syntactic structure</li>
+<li>semantic role</li>
+<li>pragmatic purpose</li>
+</ul>
+<p>Once that hidden factor is known, the apparent dependency may disappear.</p>
+<hr />
+<h3 id="38-linguistic-interpretation-of-conditional-independence">38. Linguistic Interpretation of Conditional Independence<a class="headerlink" href="#38-linguistic-interpretation-of-conditional-independence" title="Permanent link">&para;</a></h3>
+<p>Suppose we study whether two linguistic features are related:</p>
+<ol>
+<li>word order</li>
+<li>pronoun use</li>
+</ol>
+<p>At first, they may seem dependent.</p>
+<p>But perhaps both are influenced by a third factor:</p>
+<div class="highlight"><pre><span></span><code>information status
+</code></pre></div>
+<p>For example, given vs. new information may affect both:</p>
+<ul>
+<li>whether a noun phrase is pronominal</li>
+<li>where it appears in the sentence</li>
+</ul>
+<p>If we control for information status, the direct dependency between word order and pronoun use may become weaker or disappear.</p>
+<p>This would be an example of conditional independence:</p>
+<div class="arithmatex">\[
+\text{Word Order} \perp \text{Pronoun Use} \mid \text{Information Status}
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>once information status is known, word order and pronoun use may no longer provide extra information about each other.</p>
+</blockquote>
+<hr />
+<h3 id="39-why-this-section-is-difficult">39. Why This Section Is Difficult<a class="headerlink" href="#39-why-this-section-is-difficult" title="Permanent link">&para;</a></h3>
+<p>This section is difficult because it introduces several related but different concepts.</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Main Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conditional probability</td>
+<td>How likely is <span class="arithmatex">\(B\)</span> if <span class="arithmatex">\(A\)</span> is known?</td>
+</tr>
+<tr>
+<td>chain rule</td>
+<td>How can a complex joint probability be decomposed?</td>
+</tr>
+<tr>
+<td>Bayes’ rule</td>
+<td>How should belief in <span class="arithmatex">\(A\)</span> change after observing <span class="arithmatex">\(B\)</span>?</td>
+</tr>
+<tr>
+<td>conditional independence</td>
+<td>Does <span class="arithmatex">\(A\)</span> still tell us about <span class="arithmatex">\(B\)</span> after <span class="arithmatex">\(C\)</span> is known?</td>
+</tr>
+</tbody>
+</table>
+<p>It is important not to mix them up.</p>
+<hr />
+<h3 id="40-core-formulas">40. Core Formulas<a class="headerlink" href="#40-core-formulas" title="Permanent link">&para;</a></h3>
+<p><strong>Conditional probability</strong></p>
+<div class="arithmatex">\[
+P(B|A) = \frac{P(A \cap B)}{P(A)}
+\]</div>
+<p><strong>Two-event chain rule</strong></p>
+<div class="arithmatex">\[
+P(A \cap B) = P(B|A)P(A)
+\]</div>
+<p><strong>General chain rule</strong></p>
+<div class="arithmatex">\[
+P(E_1 \cap E_2 \cap \cdots \cap E_n) = 
+P(E_n|E_1 \cap E_2 \cap \cdots \cap E_{n-1})
+\cdots
+P(E_2|E_1)
+P(E_1)
+\]</div>
+<p><strong>Bayes’ rule</strong></p>
+<div class="arithmatex">\[
+P(A|B) = \frac{P(B|A)P(A)}{P(B)}
+\]</div>
+<p><strong>Bayes’ rule with background information</strong></p>
+<div class="arithmatex">\[
+P(A|B,I) = \frac{P(B|A,I)P(A|I)}{P(B|I)}
+\]</div>
+<p><strong>Bayes’ rule with exhaustive partition</strong></p>
+<div class="arithmatex">\[
+P(A|B) = \frac{P(B|A)P(A)}
+{\sum_{j=1}^{n} P(B|A_j)P(A_j)}
+\]</div>
+<p><strong>Conditional independence</strong></p>
+<div class="arithmatex">\[
+P(A \cap B|C) = P(A|C)P(B|C)
+\]</div>
+<p><strong>Conditional independence notation</strong></p>
+<div class="arithmatex">\[
+A \perp B \mid C
+\]</div>
+<hr />
+<h3 id="41-why-we-sometimes-use-propto-instead-of">41. Why We Sometimes Use <span class="arithmatex">\(\propto\)</span> Instead of <span class="arithmatex">\(=\)</span><a class="headerlink" href="#41-why-we-sometimes-use-propto-instead-of" title="Permanent link">&para;</a></h3>
+<p>In Bayesian inference and RSA models, we sometimes write:</p>
+<div class="arithmatex">\[
+P(s|u) \propto P(u|s)P(s)
+\]</div>
+<p>Here, <span class="arithmatex">\(\propto\)</span> means <strong>“is proportional to”</strong>.</p>
+<p>This does <strong>not</strong> mean that the two sides are exactly equal. It means:</p>
+<blockquote>
+<p><span class="arithmatex">\(P(u|s)P(s)\)</span> gives us a relative score for each possible state, but we still need to normalize the scores into probabilities.</p>
+</blockquote>
+<p>The full Bayes’ rule is:</p>
+<div class="arithmatex">\[
+P(s|u) = \frac{P(u|s)P(s)}{P(u)}
+\]</div>
+<p>The denominator <span class="arithmatex">\(P(u)\)</span> is the same for all possible states <span class="arithmatex">\(s\)</span>, because the utterance <span class="arithmatex">\(u\)</span> is already fixed. So when we are only comparing states, we can temporarily ignore <span class="arithmatex">\(P(u)\)</span> and write:</p>
+<div class="arithmatex">\[
+P(s|u) \propto P(u|s)P(s)
+\]</div>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th style="text-align: right;"><span class="arithmatex">\(P(u \mid s)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(P(s)\)</span></th>
+<th style="text-align: right;">Score  <span class="arithmatex">\(P(u \mid s)P(s)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(s_1\)</span></td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_2\)</span></td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+</tbody>
+</table>
+<p>The scores are:</p>
+<div class="arithmatex">\[
+s_1 = 0.4
+\]</div>
+<div class="arithmatex">\[
+s_2 = 0.2
+\]</div>
+<p>But these are not final probabilities because:</p>
+<div class="arithmatex">\[
+0.4 + 0.2 = 0.6
+\]</div>
+<p>To turn them into probabilities, we divide each score by the total score:</p>
+<div class="arithmatex">\[
+P(s_1|u) = \frac{0.4}{0.4+0.2} = 0.667
+\]</div>
+<div class="arithmatex">\[
+P(s_2|u) = \frac{0.2}{0.4+0.2} = 0.333
+\]</div>
+<p>Now the probabilities add up to 1:</p>
+<div class="arithmatex">\[
+0.667 + 0.333 = 1
+\]</div>
+<p>So the difference is:</p>
+<blockquote>
+<p><span class="arithmatex">\(=\)</span>:     exact equality; final probability    <br />
+<span class="arithmatex">\(\propto\)</span>:    proportional to; relative score before normalization</p>
+</blockquote>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

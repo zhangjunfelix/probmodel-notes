@@ -1,0 +1,2819 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-4-conditional-probability-bayes-rule/">
+      
+      
+        <link rel="next" href="../2-6-cumulative-distribution-functions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.5 Discrete Random Variables - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#25-discrete-random-variables-and-probability-mass-functions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.5 Discrete Random Variables
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#25-discrete-random-variables-and-probability-mass-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Discrete Random Variables and Probability Mass Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Discrete Random Variables and Probability Mass Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-what-is-a-discrete-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What Is a Discrete Random Variable?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-example-two-tokens-of-an-english-binomial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Example: Two Tokens of an English Binomial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-probability-mass-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Probability Mass Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-primer-pmf-vs-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A primer: PMF VS. PDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-pxx0-for-a-continuous-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why \(P(X=x)=0\) for a Continuous Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-what-the-random-variable-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. What the Random Variable Does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-equivalence-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Equivalence Classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-bernoulli-trials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Bernoulli Trials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-bernoulli-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Bernoulli Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-example-fair-coin-as-a-bernoulli-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Example: Fair Coin as a Bernoulli Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-example-binomial-word-order-as-a-bernoulli-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Example: Binomial Word Order as a Bernoulli Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-parametric-family-of-probability-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Parametric Family of Probability Distributions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-multinomial-trials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Multinomial Trials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-multinomial-trial-probabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Multinomial Trial Probabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-multinomial-probability-mass-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Multinomial Probability Mass Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-example-letters-in-alice-in-wonderland" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Example: Letters in Alice in Wonderland
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-why-multinomial-trials-matter-for-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Why Multinomial Trials Matter for Language
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-important-distinction-sample-space-vs-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Important Distinction: Sample Space vs. Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-connection-to-rsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Connection to RSA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-core-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Core Formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.5 Discrete Random Variables</h1>
+
+<h2 id="25-discrete-random-variables-and-probability-mass-functions">2.5 Discrete Random Variables and Probability Mass Functions<a class="headerlink" href="#25-discrete-random-variables-and-probability-mass-functions" title="Permanent link">&para;</a></h2>
+<h3 id="1-what-is-a-discrete-random-variable">1. What Is a Discrete Random Variable?<a class="headerlink" href="#1-what-is-a-discrete-random-variable" title="Permanent link">&para;</a></h3>
+<p>A <strong>discrete random variable</strong> <span class="arithmatex">\(X\)</span> is a function from the sample space <span class="arithmatex">\(\Omega\)</span> to a <strong>finite or countably infinite set of numbers</strong>.</p>
+<ul>
+<li>It assigns a number to each possible outcome in the sample space.</li>
+<li>Formally, for each <span class="arithmatex">\(x\)</span> in the range of <span class="arithmatex">\(X\)</span>, we define the event:</li>
+</ul>
+<div class="arithmatex">\[
+A = \{\omega \in \Omega : X(\omega) = x\}
+\]</div>
+<p>Then the probability of <span class="arithmatex">\(X\)</span> taking the value <span class="arithmatex">\(x\)</span> is:</p>
+<div class="arithmatex">\[
+P(X = x) = P(A)
+\]</div>
+<p><strong>Intuition:</strong> A random variable summarizes the aspect of the outcome that we care about. It may group multiple outcomes together if they share the same feature of interest.</p>
+<hr />
+<p><strong>More on Random Variables</strong></p>
+<p>In the context of <strong>probabilistic modeling</strong>, the term <strong>random variable</strong> can be understood like this:</p>
+<p><strong>1. Basic Idea</strong></p>
+<p>A <strong>random variable</strong> is a <strong>function</strong> that assigns a number to each possible outcome in the sample space of an experiment.</p>
+<ul>
+<li>The “random” part refers to the fact that which outcome occurs is uncertain.</li>
+<li>The “variable” part refers to the fact that the value depends on the outcome.</li>
+</ul>
+<p>Formally, if:</p>
+<div class="arithmatex">\[
+\Omega = \text{set of all possible outcomes}
+\]</div>
+<p>then a random variable <span class="arithmatex">\(X\)</span> is a function:</p>
+<div class="arithmatex">\[
+X : \Omega \to \mathbb{R}
+\]</div>
+<p>so that each outcome <span class="arithmatex">\(\omega \in \Omega\)</span> gets mapped to a number <span class="arithmatex">\(X(\omega)\)</span>.</p>
+<p><strong>2. Why It Is Useful</strong></p>
+<ul>
+<li>A random variable <strong>summarizes an outcome</strong> into something we can work with mathematically.</li>
+<li>Instead of dealing with all possible details of the sample space, we focus on a <strong>feature of interest</strong>.</li>
+</ul>
+<p><strong>Example:</strong>
+Suppose we flip two coins:</p>
+<div class="arithmatex">\[
+\Omega = {HH, HT, TH, TT}
+\]</div>
+<p>We can define a random variable <span class="arithmatex">\(X\)</span> = number of heads. Then:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th><span class="arithmatex">\(X\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HH</td>
+<td>2</td>
+</tr>
+<tr>
+<td>HT</td>
+<td>1</td>
+</tr>
+<tr>
+<td>TH</td>
+<td>1</td>
+</tr>
+<tr>
+<td>TT</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Here, <span class="arithmatex">\(X\)</span> captures <strong>how many heads appear</strong>.</li>
+<li>We don’t care about the exact order (HT vs TH); both are mapped to the same value.</li>
+</ul>
+<p><strong>3. Key Intuition</strong></p>
+<ol>
+<li><strong>Random:</strong> The outcome is uncertain; different results can occur.</li>
+<li><strong>Variable:</strong> The number assigned depends on which outcome occurs.</li>
+<li><strong>Function:</strong> Formally, it is a mapping from outcomes to numbers.</li>
+<li><strong>Focus:</strong> A random variable lets us focus on the <strong>aspect of interest</strong> rather than all details.</li>
+</ol>
+<p><strong>4. Connection to Discrete Random Variables</strong></p>
+<ul>
+<li>A <strong>discrete random variable</strong> has <strong>separate, countable values</strong>.</li>
+<li>Example: number of successes, number of heads, or word-order counts.</li>
+<li>You can assign a probability to each possible value using a <strong>probability mass function (PMF)</strong>.</li>
+</ul>
+<p><strong>Summary in plain language:</strong></p>
+<blockquote>
+<p>A random variable is a way to convert uncertain, random outcomes into numerical values we can work with. It acts as a bridge between the <strong>raw sample space</strong> and the <strong>mathematical probabilities</strong> we want to calculate.</p>
+</blockquote>
+<hr />
+<p><strong>A simple diagram: sample space → random variable values</strong></p>
+<p>Suppose we flip two coins.</p>
+<p>The sample space is:</p>
+<div class="arithmatex">\[
+\Omega = \{HH, HT, TH, TT\}
+\]</div>
+<p>Now define a random variable <span class="arithmatex">\(X\)</span> as:</p>
+<div class="highlight"><pre><span></span><code>X = the number of Heads
+````
+
+Then the mapping is:
+
+```text
+Sample space outcome        Random variable value
+HH                          X(HH) = 2
+HT                          X(HT) = 1
+TH                          X(TH) = 1
+TT                          X(TT) = 0
+</code></pre></div>
+<p>We can visualize this as:</p>
+<div class="highlight"><pre><span></span><code>            HH  --------&gt;  2
+            HT  --------&gt;  1
+X: Ω → ℝ
+            TH  --------&gt;  1
+            TT  --------&gt;  0
+</code></pre></div>
+<p>This means:</p>
+<ul>
+<li>the <strong>sample space</strong> contains the original outcomes;</li>
+<li>the <strong>random variable</strong> <span class="arithmatex">\(X\)</span> assigns a number to each outcome;</li>
+<li>different outcomes can be mapped to the <strong>same value</strong>.</li>
+</ul>
+<p>For example:</p>
+<div class="arithmatex">\[
+X(HT) = 1
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+X(TH) = 1
+\]</div>
+<p>So although <span class="arithmatex">\(HT\)</span> and <span class="arithmatex">\(TH\)</span> are different outcomes, they are treated the same by <span class="arithmatex">\(X\)</span> because both contain exactly one Head.</p>
+<p>So the random variable turns raw outcomes into numerical values that we can assign probabilities to.</p>
+<p>Here is an even shorter version:</p>
+<div class="arithmatex">\[
+\Omega = \{HH, HT, TH, TT\}
+\]</div>
+<p>Define <span class="arithmatex">\(X\)</span> = number of Heads.</p>
+<div class="arithmatex">\[
+X(HH)=2,\quad X(HT)=1,\quad X(TH)=1,\quad X(TT)=0
+\]</div>
+<p>So:</p>
+<div class="highlight"><pre><span></span><code>HH, HT, TH, TT   →   2, 1, 1, 0
+````
+
+This shows that a random variable maps outcomes in the sample space to numbers.
+
+
+
+
+
+
+
+
+
+---
+
+
+### $A = {\omega \in \Omega : X(\omega) = x}$
+
+This equation defines an **event** from a random variable.
+
+$$
+A = {\omega \in \Omega : X(\omega) = x}
+$$
+
+Read it slowly as:
+
+&gt; $A$ is the set of all outcomes $\omega$ in the sample space $\Omega$ such that the random variable $X$ maps $\omega$ to the value $x$.
+
+Or more simply:
+
+&gt; $A$ contains all original outcomes whose $X$ value is $x$.
+
+### Breaking it down
+
+| Symbol              | Meaning                                                  |
+| ------------------- | -------------------------------------------------------- |
+| $\Omega$            | the sample space; all possible outcomes                  |
+| $\omega$            | one particular outcome inside $\Omega$                   |
+| $\omega \in \Omega$ | $\omega$ is an outcome in the sample space               |
+| $X$                 | a random variable                                        |
+| $X(\omega)$         | the value assigned by $X$ to outcome $\omega$            |
+| $x$                 | one possible value of $X$                                |
+| $A$                 | the event containing all outcomes whose $X$ value is $x$ |
+
+The colon `:` means **“such that”**.
+
+So:
+
+$$
+{\omega \in \Omega : X(\omega) = x}
+$$
+
+means:
+
+&gt; the set of all $\omega$ in $\Omega$ such that $X(\omega)$ equals $x$.
+
+### Example
+
+Suppose:
+
+$$
+\Omega = {pp, pi, ip, ii}
+$$
+
+and $X$ counts how many times $p$ occurs.
+
+| Outcome $\omega$ | $X(\omega)$ |
+| ---------------- | ----------: |
+| $pp$             |           2 |
+| $pi$             |           1 |
+| $ip$             |           1 |
+| $ii$             |           0 |
+
+Now suppose we choose:
+
+$$
+x = 1
+$$
+
+Then $A$ is:
+
+$$
+A = {\omega \in \Omega : X(\omega) = 1}
+$$
+
+This means:
+
+&gt; Find all outcomes where the number of $p$ outcomes is 1.
+
+Those outcomes are:
+
+$$
+pi
+$$
+
+and:
+
+$$
+ip
+$$
+
+So:
+
+$$
+A = {pi, ip}
+$$
+
+### Plain-English version
+
+The equation:
+
+$$
+A = {\omega \in \Omega : X(\omega) = x}
+$$
+
+means:
+
+&gt; To find the event $A$, collect all outcomes in the sample space that have the same value $x$ under the random variable $X$.
+
+In the example:
+
+$$
+A = {pi, ip}
+$$
+
+because both $pi$ and $ip$ are mapped to the value 1 by $X$.
+
+
+
+
+
+---
+
+
+### More on Discrete Random Variables
+
+A **discrete random variable** is easier to understand if we separate the phrase into three parts.
+
+**1. Plain-language explanation**
+
+A **random variable** is not really “random” in the sense that the function itself changes randomly.
+
+Instead, the **outcome is random**, and the random variable gives a **number** to that outcome.
+
+In simple terms:
+
+&gt; A discrete random variable is a rule that takes each possible outcome and turns it into a number.
+
+For example, suppose we observe two tokens of the binomial pair:
+
+```text 
+p = principal and interest
+i = interest and principal
+</code></pre></div>
+<p>The sample space is:</p>
+<div class="arithmatex">\[
+\Omega = {pp, pi, ip, ii}
+\]</div>
+<p>Now define a random variable <span class="arithmatex">\(X\)</span>:</p>
+<div class="highlight"><pre><span></span><code>X = the number of p outcomes
+</code></pre></div>
+<p>Then:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome <span class="arithmatex">\(\omega\)</span></th>
+<th>Meaning</th>
+<th style="text-align: right;"><span class="arithmatex">\(X(\omega)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(pp\)</span></td>
+<td>two <span class="arithmatex">\(p\)</span> outcomes</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(pi\)</span></td>
+<td>one <span class="arithmatex">\(p\)</span> outcome</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ip\)</span></td>
+<td>one <span class="arithmatex">\(p\)</span> outcome</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ii\)</span></td>
+<td>zero <span class="arithmatex">\(p\)</span> outcomes</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>So <span class="arithmatex">\(X\)</span> does not give us the full original outcome. It gives us a <strong>summary</strong> of the outcome.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+X(pp) = 2
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>If the outcome is <span class="arithmatex">\(pp\)</span>, then the value of <span class="arithmatex">\(X\)</span> is 2.</p>
+</blockquote>
+<p>And:</p>
+<div class="arithmatex">\[
+X(pi) = 1
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>If the outcome is <span class="arithmatex">\(pi\)</span>, then the value of <span class="arithmatex">\(X\)</span> is 1.</p>
+</blockquote>
+<p>The random variable helps us focus on one feature of the outcome:</p>
+<div class="highlight"><pre><span></span><code>How many times does p occur?
+</code></pre></div>
+<p>It ignores other information that may not matter for the current question.</p>
+<p>For example, <span class="arithmatex">\(pi\)</span> and <span class="arithmatex">\(ip\)</span> are different outcomes, but they both have the same value:</p>
+<div class="arithmatex">\[
+X(pi) = 1
+\]</div>
+<div class="arithmatex">\[
+X(ip) = 1
+\]</div>
+<p>So <span class="arithmatex">\(X\)</span> groups them together.</p>
+<p><strong>2. Why is it called “discrete”?</strong></p>
+<p>A random variable is <strong>discrete</strong> when its possible values are separate and countable.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+X = 0, 1, 2
+\]</div>
+<p>These values are separate. There is no value like:</p>
+<div class="arithmatex">\[
+1.37
+\]</div>
+<p>in this example.</p>
+<p>So this is discrete.</p>
+<p>Other examples of discrete random variables:</p>
+<table>
+<thead>
+<tr>
+<th>Random Variable</th>
+<th>Possible Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>number of heads in 3 coin flips</td>
+<td><span class="arithmatex">\(0,1,2,3\)</span></td>
+</tr>
+<tr>
+<td>number of correct answers on a test</td>
+<td><span class="arithmatex">\(0,1,2,\dots,n\)</span></td>
+</tr>
+<tr>
+<td>whether a response is correct</td>
+<td><span class="arithmatex">\(0,1\)</span></td>
+</tr>
+<tr>
+<td>which syntactic category appears</td>
+<td>noun, verb, adjective, etc.</td>
+</tr>
+<tr>
+<td>which referent is chosen</td>
+<td>object 1, object 2, object 3</td>
+</tr>
+</tbody>
+</table>
+<p>In language research, many variables are discrete because they involve categories or counts.</p>
+<p><strong>3. Mathematical explanation</strong></p>
+<p>Mathematically, a discrete random variable <span class="arithmatex">\(X\)</span> is a function from the sample space <span class="arithmatex">\(\Omega\)</span> to a finite or countably infinite set of values.</p>
+<p>We can write:</p>
+<div class="arithmatex">\[
+X: \Omega \rightarrow \mathbb{R}
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p><span class="arithmatex">\(X\)</span> maps each outcome in <span class="arithmatex">\(\Omega\)</span> to a real number.</p>
+</blockquote>
+<p>More explicitly:</p>
+<div class="arithmatex">\[
+\omega \in \Omega
+\]</div>
+<p>means:</p>
+<blockquote>
+<p><span class="arithmatex">\(\omega\)</span> is one possible outcome in the sample space.</p>
+</blockquote>
+<p>Then:</p>
+<div class="arithmatex">\[
+X(\omega)
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>the value assigned to outcome <span class="arithmatex">\(\omega\)</span> by the random variable <span class="arithmatex">\(X\)</span>.</p>
+</blockquote>
+<p>In the binomial example:</p>
+<div class="arithmatex">\[
+\Omega = {pp, pi, ip, ii}
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+X(pp) = 2
+\]</div>
+<div class="arithmatex">\[
+X(pi) = 1
+\]</div>
+<div class="arithmatex">\[
+X(ip) = 1
+\]</div>
+<div class="arithmatex">\[
+X(ii) = 0
+\]</div>
+<p>So the range of <span class="arithmatex">\(X\)</span> is:</p>
+<div class="arithmatex">\[
+{0,1,2}
+\]</div>
+<p>The <strong>range</strong> means the set of possible values that <span class="arithmatex">\(X\)</span> can take.</p>
+<p><strong>4. Random variable vs. sample space</strong></p>
+<p>This distinction is very important.</p>
+<p>The <strong>sample space</strong> contains the original outcomes:</p>
+<div class="arithmatex">\[
+\Omega = {pp, pi, ip, ii}
+\]</div>
+<p>The <strong>random variable</strong> maps those outcomes to values:</p>
+<div class="arithmatex">\[
+X: {pp, pi, ip, ii} \rightarrow {0,1,2}
+\]</div>
+<p>So:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sample space</td>
+<td><span class="arithmatex">\({pp, pi, ip, ii}\)</span></td>
+<td>original possible outcomes</td>
+</tr>
+<tr>
+<td>random variable</td>
+<td><span class="arithmatex">\(X\)</span></td>
+<td>a rule for summarizing outcomes</td>
+</tr>
+<tr>
+<td>values of <span class="arithmatex">\(X\)</span></td>
+<td><span class="arithmatex">\({0,1,2}\)</span></td>
+<td>possible numerical summaries</td>
+</tr>
+</tbody>
+</table>
+<p>A random variable is therefore a bridge between:</p>
+<div class="highlight"><pre><span></span><code>real outcomes
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>numbers we can calculate with
+</code></pre></div>
+<p><strong>5. From random variable to probability</strong></p>
+<p>Once we define <span class="arithmatex">\(X\)</span>, we can ask:</p>
+<div class="arithmatex">\[
+P(X = x)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>What is the probability that the random variable <span class="arithmatex">\(X\)</span> has value <span class="arithmatex">\(x\)</span>?</p>
+</blockquote>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(X = 1)
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>What is the probability that exactly one <span class="arithmatex">\(p\)</span> occurs?</p>
+</blockquote>
+<p>From the sample space:</p>
+<div class="arithmatex">\[
+\Omega = {pp, pi, ip, ii}
+\]</div>
+<p>The outcomes with <span class="arithmatex">\(X = 1\)</span> are:</p>
+<div class="arithmatex">\[
+{pi, ip}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(X = 1) = P({pi, ip})
+\]</div>
+<p>If all four original outcomes are equally likely:</p>
+<div class="arithmatex">\[
+P(pp)=P(pi)=P(ip)=P(ii)=\frac{1}{4}
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+P(X=1)=P(pi)+P(ip)
+\]</div>
+<div class="arithmatex">\[
+P(X=1)=\frac{1}{4}+\frac{1}{4}=\frac{1}{2}
+\]</div>
+<p><strong>6. The formal definition again</strong></p>
+<p>Now the formal definition should be clearer:</p>
+<div class="arithmatex">\[
+A = {\omega \in \Omega : X(\omega) = x}
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p><span class="arithmatex">\(A\)</span> is the set of all outcomes <span class="arithmatex">\(\omega\)</span> in the sample space <span class="arithmatex">\(\Omega\)</span> whose random-variable value is <span class="arithmatex">\(x\)</span>.</p>
+</blockquote>
+<p>Then:</p>
+<div class="arithmatex">\[
+P(X=x)=P(A)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The probability that <span class="arithmatex">\(X\)</span> equals <span class="arithmatex">\(x\)</span> is the probability of all outcomes that <span class="arithmatex">\(X\)</span> maps to <span class="arithmatex">\(x\)</span>.</p>
+</blockquote>
+<p>For <span class="arithmatex">\(x=1\)</span>:</p>
+<div class="arithmatex">\[
+A = {pi, ip}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(X=1)=P({pi,ip})
+\]</div>
+<p><strong>7. A very simple summary</strong></p>
+<div class="highlight"><pre><span></span><code>Sample space:
+all possible outcomes
+
+Random variable:
+a rule that gives each outcome a value
+
+Discrete random variable:
+a random variable whose values are separate and countable
+
+Probability mass function:
+the probability of each value of the random variable
+</code></pre></div>
+<p>The key idea is:</p>
+<blockquote>
+<p>A discrete random variable lets us turn complex outcomes into countable values that we can assign probabilities to.</p>
+</blockquote>
+<hr />
+<h3 id="2-example-two-tokens-of-an-english-binomial">2. Example: Two Tokens of an English Binomial<a class="headerlink" href="#2-example-two-tokens-of-an-english-binomial" title="Permanent link">&para;</a></h3>
+<p>Suppose we draw two tokens from the binomial pair <span class="arithmatex">\(\{p, i\}\)</span>:</p>
+<div class="highlight"><pre><span></span><code>p = principal and interest
+i = interest and principal
+````
+
+The sample space is:
+
+$$
+\Omega = {pp, pi, ip, ii}
+$$
+
+Define a random variable $X$:
+
+```text
+X = total number of p outcomes
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\omega\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(X(\omega)\)</span></th>
+<th style="text-align: right;">Probability of outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(pp\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(pi\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ip\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ii\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The value <span class="arithmatex">\(X = 1\)</span> occurs in two outcomes: $ pi $ and <span class="arithmatex">\(ip\)</span></p>
+<p>So:</p>
+<div class="arithmatex">\[
+P(X = 1) = P(pi) + P(ip)
+\]</div>
+<p>Since:</p>
+<div class="arithmatex">\[
+P(pi) = \frac{1}{4}
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(ip) = \frac{1}{4}
+\]</div>
+<p>we get:</p>
+<div class="arithmatex">\[
+P(X = 1) = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}
+\]</div>
+<p>The probability mass function of <span class="arithmatex">\(X\)</span> is therefore:</p>
+<table>
+<thead>
+<tr>
+<th>Value of <span class="arithmatex">\(X\)</span></th>
+<th>Meaning</th>
+<th style="text-align: right;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(0\)</span></td>
+<td>no <span class="arithmatex">\(p\)</span> outcome</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\)</span></td>
+<td>one <span class="arithmatex">\(p\)</span> outcome</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{2}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(2\)</span></td>
+<td>two <span class="arithmatex">\(p\)</span> outcomes</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="3-probability-mass-function">3. Probability Mass Function<a class="headerlink" href="#3-probability-mass-function" title="Permanent link">&para;</a></h3>
+<p>A <strong>probability mass function</strong>, often abbreviated as <strong>PMF</strong>, maps each value of a discrete random variable to its probability.</p>
+<p>In simple words:</p>
+<div class="highlight"><pre><span></span><code>A PMF tells us how much probability belongs to each possible value of X.
+</code></pre></div>
+<p>For the binomial example:</p>
+<div class="arithmatex">\[
+P(X = 0) = \frac{1}{4}
+\]</div>
+<div class="arithmatex">\[
+P(X = 1) = \frac{1}{2}
+\]</div>
+<div class="arithmatex">\[
+P(X = 2) = \frac{1}{4}
+\]</div>
+<p>These probabilities must add up to 1:</p>
+<div class="arithmatex">\[
+\frac{1}{4} + \frac{1}{2} + \frac{1}{4} = 1
+\]</div>
+<p>So the PMF is a proper probability distribution over the possible values of <span class="arithmatex">\(X\)</span>.</p>
+<hr />
+<h3 id="a-primer-pmf-vs-pdf">A primer: PMF VS. PDF<a class="headerlink" href="#a-primer-pmf-vs-pdf" title="Permanent link">&para;</a></h3>
+<p><strong>Probability Mass Function (PMF)</strong></p>
+<ul>
+<li><strong>Definition:</strong> A PMF assigns a probability to each value of a <strong>discrete random variable</strong>.</li>
+<li><strong>Use:</strong> Works for <strong>discrete outcomes</strong>, e.g., coin flips, number of successes, word choices.</li>
+<li><strong>Equation:</strong>
+  $$
+  P(X = x)
+  $$
+  gives the probability that the random variable <span class="arithmatex">\(X\)</span> takes value <span class="arithmatex">\(x\)</span>.</li>
+<li>
+<p><strong>Properties:</strong></p>
+</li>
+<li>
+<p><span class="arithmatex">\(0 \le P(X=x) \le 1\)</span></p>
+</li>
+<li>Sum over all possible <span class="arithmatex">\(x\)</span> equals 1 (<strong>properness</strong>):
+     $$
+     \sum_x P(X=x) = 1
+     $$</li>
+<li><strong>Example:</strong> Two token draws from a binomial pair <span class="arithmatex">\({p, i}\)</span>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th><span class="arithmatex">\(X\)</span> = # of “p”</th>
+<th><span class="arithmatex">\(P(X=x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pp</td>
+<td>2</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>pi</td>
+<td>1</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>ip</td>
+<td>1</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>ii</td>
+<td>0</td>
+<td>1/4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Intuition:</strong> PMF tells you <strong>how probability is distributed across specific, discrete values</strong>.</li>
+</ul>
+<p><strong>Probability Density Function (PDF)</strong></p>
+<ul>
+<li>
+<p><strong>Definition:</strong> A PDF is a function for a <strong>continuous random variable</strong>. It does <strong>not give probabilities for exact values</strong> because for continuous variables, <span class="arithmatex">\(P(X=x) = 0\)</span>.</p>
+</li>
+<li>
+<p><strong>Use:</strong> Works for continuous outcomes, e.g., reaction time, height, acoustic measurements.</p>
+</li>
+<li>
+<p><strong>Property:</strong> The <strong>area under the PDF curve</strong> over an interval gives the probability:
+  $$
+  P(a \le X \le b) = \int_a^b f(x) dx
+  $$
+  where <span class="arithmatex">\(f(x)\)</span> is the PDF.</p>
+</li>
+<li>
+<p><strong>Normalization:</strong>
+  $$
+  \int_{-\infty}^{\infty} f(x) dx = 1
+  $$</p>
+</li>
+<li>
+<p><strong>Example:</strong> If <span class="arithmatex">\(X\)</span> = reaction time in seconds:</p>
+</li>
+<li>
+<p>PDF might peak at 0.5 s (most likely response time).</p>
+</li>
+<li>
+<p>Probability that <span class="arithmatex">\(0.4 \le X \le 0.6\)</span> s = area under the curve from 0.4 to 0.6.</p>
+</li>
+<li>
+<p><strong>Intuition:</strong> PDF shows <strong>density of probability across a continuous range</strong>, unlike PMF which assigns exact probabilities to discrete points.</p>
+</li>
+</ul>
+<p><strong>Key Differences</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>PMF</th>
+<th>PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable type</td>
+<td>Discrete</td>
+<td>Continuous</td>
+</tr>
+<tr>
+<td>Probability at a point</td>
+<td>Non-zero</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td>Probability over interval</td>
+<td>Sum of probabilities</td>
+<td>Area under curve</td>
+</tr>
+<tr>
+<td>Notation</td>
+<td><span class="arithmatex">\(P(X=x)\)</span></td>
+<td><span class="arithmatex">\(f(x)\)</span></td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Number of heads, word choice</td>
+<td>Reaction time, height, temperature</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="why-pxx0-for-a-continuous-random-variable">Why <span class="arithmatex">\(P(X=x)=0\)</span> for a Continuous Random Variable<a class="headerlink" href="#why-pxx0-for-a-continuous-random-variable" title="Permanent link">&para;</a></h3>
+<p>For a <strong>continuous random variable</strong>, there are infinitely many possible values.</p>
+<p>For example, suppose <span class="arithmatex">\(X\)</span> is reaction time in seconds. In theory, <span class="arithmatex">\(X\)</span> could be:</p>
+<div class="arithmatex">\[
+0.5
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.51
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.501
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.5001
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.500000001
+\]</div>
+<p>and so on.</p>
+<p>There are infinitely many possible values between any two numbers.</p>
+<p>Therefore, probability is not assigned to one exact point, such as:</p>
+<div class="arithmatex">\[
+X = 0.5
+\]</div>
+<p>Instead, probability is assigned to an <strong>interval</strong>, such as:</p>
+<div class="arithmatex">\[
+0.4 \le X \le 0.6
+\]</div>
+<p>For a continuous variable:</p>
+<div class="arithmatex">\[
+P(X=x)=0
+\]</div>
+<p>because a single exact point has <strong>no width</strong>.</p>
+<p>A probability density function gives probability through <strong>area</strong>:</p>
+<div class="arithmatex">\[
+P(a \le X \le b) = \int_a^b f(x)dx
+\]</div>
+<p>If the interval has no width, such as from <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(x\)</span>, then the area is zero:</p>
+<div class="arithmatex">\[
+P(X=x) = P(x \le X \le x)
+\]</div>
+<div class="arithmatex">\[
+= \int_x^x f(t)dt
+\]</div>
+<div class="arithmatex">\[
+= 0
+\]</div>
+<p><strong><span class="arithmatex">\(P(X = x)\)</span></strong>
+- <strong>Meaning:</strong> Probability that the random variable <span class="arithmatex">\(X\)</span> takes the exact value <span class="arithmatex">\(x\)</span>.
+- <strong>Context:</strong> For continuous variables, a single point has no width, so this probability is zero.</p>
+<p><strong><span class="arithmatex">\(P(x \le X \le x)\)</span></strong>
+- <strong>Meaning:</strong> Probability that <span class="arithmatex">\(X\)</span> falls in the interval from <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(x\)</span>.
+- <strong>Explanation:</strong> The interval has no width, so it represents only the single point <span class="arithmatex">\(x\)</span>.</p>
+<p><strong><span class="arithmatex">\(\int_x^x f(t) dt\)</span></strong>
+- <strong>Meaning:</strong> Integral of the probability density function <span class="arithmatex">\(f(t)\)</span> from <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(x\)</span>.
+- <strong>Components:</strong>
+  - <span class="arithmatex">\(f(t)\)</span>: the probability density function (PDF); gives “density” of probability at each point <span class="arithmatex">\(t\)</span>.
+  - <span class="arithmatex">\(dt\)</span>: infinitesimal width of the interval over which we accumulate probability.
+  - <strong>Limits of integration <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(x\)</span>:</strong> the start and end of the interval; here, no width (<span class="arithmatex">\(x - x = 0\)</span>).
+- <strong>Interpretation:</strong> Area under the curve of <span class="arithmatex">\(f(t)\)</span> over a zero-width interval, which equals 0.</p>
+<p>This does <strong>not</strong> mean that the value <span class="arithmatex">\(x\)</span> is impossible. It only means that the probability of getting <strong>exactly</strong> one infinitely precise value is zero.</p>
+<p>For continuous variables, probability becomes meaningful over intervals.</p>
+<hr />
+<h3 id="4-what-the-random-variable-does">4. What the Random Variable Does<a class="headerlink" href="#4-what-the-random-variable-does" title="Permanent link">&para;</a></h3>
+<p>The original sample space is:</p>
+<div class="arithmatex">\[
+\Omega = {pp, pi, ip, ii}
+\]</div>
+<p>But the random variable <span class="arithmatex">\(X\)</span> does not preserve every detail of the sample space.</p>
+<p>It only keeps the information we care about:</p>
+<div class="highlight"><pre><span></span><code>How many times does p occur?
+</code></pre></div>
+<p>So:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Full outcome information</th>
+<th style="text-align: right;">Value kept by <span class="arithmatex">\(X\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(pp\)</span></td>
+<td>first token is <span class="arithmatex">\(p\)</span>, second token is <span class="arithmatex">\(p\)</span></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(pi\)</span></td>
+<td>first token is <span class="arithmatex">\(p\)</span>, second token is <span class="arithmatex">\(i\)</span></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ip\)</span></td>
+<td>first token is <span class="arithmatex">\(i\)</span>, second token is <span class="arithmatex">\(p\)</span></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ii\)</span></td>
+<td>first token is <span class="arithmatex">\(i\)</span>, second token is <span class="arithmatex">\(i\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that <span class="arithmatex">\(pi\)</span> and <span class="arithmatex">\(ip\)</span> are different outcomes in the sample space, but they have the same value of <span class="arithmatex">\(X\)</span>:</p>
+<div class="arithmatex">\[
+X(pi) = 1
+\]</div>
+<div class="arithmatex">\[
+X(ip) = 1
+\]</div>
+<p>So the random variable groups them together.</p>
+<p><strong>Important point:</strong> A random variable helps us focus on the distinctions that matter for our research question.</p>
+<hr />
+<h3 id="5-equivalence-classes">5. Equivalence Classes<a class="headerlink" href="#5-equivalence-classes" title="Permanent link">&para;</a></h3>
+<p>Because <span class="arithmatex">\(X\)</span> maps different outcomes to values, it partitions the sample space into groups.</p>
+<p>These groups are called <strong>equivalence classes</strong>.</p>
+<p>In this example:</p>
+<table>
+<thead>
+<tr>
+<th>Value of <span class="arithmatex">\(X\)</span></th>
+<th>Outcomes in the equivalence class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X = 0\)</span></td>
+<td><span class="arithmatex">\({ii}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X = 1\)</span></td>
+<td><span class="arithmatex">\({pi, ip}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X = 2\)</span></td>
+<td><span class="arithmatex">\({pp}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The outcomes <span class="arithmatex">\(pi\)</span> and <span class="arithmatex">\(ip\)</span> belong to the same equivalence class because they both contain exactly one <span class="arithmatex">\(p\)</span>.</p>
+<p>This is useful because sometimes we do not care about every detail of the outcome. We only care about a summary.</p>
+<hr />
+<h3 id="6-bernoulli-trials">6. Bernoulli Trials<a class="headerlink" href="#6-bernoulli-trials" title="Permanent link">&para;</a></h3>
+<p>A <strong>Bernoulli trial</strong> is an experiment with exactly two possible outcomes.</p>
+<p>These two outcomes are usually called:</p>
+<div class="highlight"><pre><span></span><code>success
+failure
+</code></pre></div>
+<p>They are represented numerically as:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>success</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>failure</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>A coin flip can be treated as a Bernoulli trial:</p>
+<table>
+<thead>
+<tr>
+<th>Coin outcome</th>
+<th style="text-align: right;">Bernoulli value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heads</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Tails</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>A binomial word-order choice can also be treated as a Bernoulli trial:</p>
+<table>
+<thead>
+<tr>
+<th>Word order</th>
+<th style="text-align: right;">Bernoulli value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(p\)</span> = <code>principal and interest</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i\)</span> = <code>interest and principal</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="7-bernoulli-distribution">7. Bernoulli Distribution<a class="headerlink" href="#7-bernoulli-distribution" title="Permanent link">&para;</a></h3>
+<p>The <strong>Bernoulli distribution</strong> describes the probabilities of a Bernoulli random variable.</p>
+<p>It has one parameter:</p>
+<div class="arithmatex">\[
+\pi
+\]</div>
+<p>The parameter <span class="arithmatex">\(\pi\)</span> is the probability of success.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+P(X = 1) = \pi
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(X = 0) = 1 - \pi
+\]</div>
+<p>The full probability mass function is:</p>
+<div class="arithmatex">\[
+P(X = x) =
+\begin{cases}
+\pi &amp; \text{if } x = 1; \
+1-\pi &amp; \text{if } x = 0; \
+0 &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<p>This means:</p>
+<ul>
+<li>if <span class="arithmatex">\(x = 1\)</span>, the probability is <span class="arithmatex">\(\pi\)</span></li>
+<li>if <span class="arithmatex">\(x = 0\)</span>, the probability is <span class="arithmatex">\(1-\pi\)</span></li>
+<li>if <span class="arithmatex">\(x\)</span> is anything else, the probability is <span class="arithmatex">\(0\)</span></li>
+</ul>
+<hr />
+<h3 id="8-example-fair-coin-as-a-bernoulli-random-variable">8. Example: Fair Coin as a Bernoulli Random Variable<a class="headerlink" href="#8-example-fair-coin-as-a-bernoulli-random-variable" title="Permanent link">&para;</a></h3>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>Heads = success = 1
+Tails = failure = 0
+</code></pre></div>
+<p>For a fair coin:</p>
+<div class="arithmatex">\[
+\pi = 0.5
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(X = 1) = 0.5
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(X = 0) = 1 - 0.5 = 0.5
+\]</div>
+<p>This means heads and tails are equally likely.</p>
+<hr />
+<h3 id="9-example-binomial-word-order-as-a-bernoulli-random-variable">9. Example: Binomial Word Order as a Bernoulli Random Variable<a class="headerlink" href="#9-example-binomial-word-order-as-a-bernoulli-random-variable" title="Permanent link">&para;</a></h3>
+<p>Suppose we model the word order of the binomial pair:</p>
+<div class="highlight"><pre><span></span><code>principal and interest
+interest and principal
+</code></pre></div>
+<p>Let:</p>
+<div class="highlight"><pre><span></span><code>success = principal and interest
+failure = interest and principal
+</code></pre></div>
+<p>If there is no ordering preference, then:</p>
+<div class="arithmatex">\[
+\pi = 0.5
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(\text{principal and interest}) = 0.5
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(\text{interest and principal}) = 0.5
+\]</div>
+<p>This is just like a fair coin.</p>
+<p>But if corpus data show that <code>principal and interest</code> is more common, we might estimate:</p>
+<div class="arithmatex">\[
+\pi = 0.7
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+P(\text{principal and interest}) = 0.7
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(\text{interest and principal}) = 0.3
+\]</div>
+<p>This means the word-order choice is still Bernoulli, but the two outcomes are not equally likely.</p>
+<hr />
+<h3 id="10-parametric-family-of-probability-distributions">10. Parametric Family of Probability Distributions<a class="headerlink" href="#10-parametric-family-of-probability-distributions" title="Permanent link">&para;</a></h3>
+<p>Levy describes the Bernoulli distribution as a <strong>parametric family of probability distributions</strong>.</p>
+<p>This phrase sounds difficult, but the idea is simple.</p>
+<p>A <strong>parametric family</strong> is a group of probability distributions that have the same general form but differ in parameter values.</p>
+<p>For the Bernoulli distribution, the parameter is:</p>
+<div class="arithmatex">\[
+\pi
+\]</div>
+<p>Different values of <span class="arithmatex">\(\pi\)</span> give different Bernoulli distributions.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="arithmatex">\(\pi\)</span></th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>success never happens</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.2</td>
+<td>success is unlikely</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td>success and failure are equally likely</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.8</td>
+<td>success is likely</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>success always happens</td>
+</tr>
+</tbody>
+</table>
+<p>So the Bernoulli distribution is not just one distribution. It is a family of distributions indexed by <span class="arithmatex">\(\pi\)</span>.</p>
+<hr />
+<h3 id="11-multinomial-trials">11. Multinomial Trials<a class="headerlink" href="#11-multinomial-trials" title="Permanent link">&para;</a></h3>
+<p>A <strong>multinomial trial</strong> generalizes the Bernoulli trial.</p>
+<p>A Bernoulli trial has two possible outcomes.</p>
+<p>A multinomial trial has:</p>
+<div class="arithmatex">\[
+r \geq 2
+\]</div>
+<p>possible outcomes.</p>
+<p>We can label the outcomes as:</p>
+<div class="arithmatex">\[
+c_1, c_2, \dots, c_r
+\]</div>
+<p>For example, if we randomly choose one letter from a text, the possible outcomes are:</p>
+<div class="highlight"><pre><span></span><code>a, b, c, d, ..., z
+</code></pre></div>
+<p>There are 26 possible outcomes.</p>
+<p>So this is a multinomial trial.</p>
+<hr />
+<h3 id="12-multinomial-trial-probabilities">12. Multinomial Trial Probabilities<a class="headerlink" href="#12-multinomial-trial-probabilities" title="Permanent link">&para;</a></h3>
+<p>For a multinomial trial, each possible outcome has a probability.</p>
+<p>For outcomes:</p>
+<div class="arithmatex">\[
+c_1, c_2, \dots, c_r
+\]</div>
+<p>we assign probabilities:</p>
+<div class="arithmatex">\[
+\pi_1, \pi_2, \dots, \pi_r
+\]</div>
+<p>These probabilities must add up to 1:</p>
+<div class="arithmatex">\[
+\pi_1 + \pi_2 + \cdots + \pi_r = 1
+\]</div>
+<p>Levy notes that only <span class="arithmatex">\(r-1\)</span> of these parameters are independent.</p>
+<p>Why?</p>
+<p>Because once we know the first <span class="arithmatex">\(r-1\)</span> probabilities, the final probability is determined by the requirement that all probabilities add up to 1.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+\pi_r = 1 - \sum_{i=1}^{r-1} \pi_i
+\]</div>
+<p>For example, if there are three outcomes:</p>
+<div class="arithmatex">\[
+c_1, c_2, c_3
+\]</div>
+<p>and we know:</p>
+<div class="arithmatex">\[
+\pi_1 = 0.2
+\]</div>
+<div class="arithmatex">\[
+\pi_2 = 0.5
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+\pi_3 = 1 - 0.2 - 0.5 = 0.3
+\]</div>
+<hr />
+<h3 id="13-multinomial-probability-mass-function">13. Multinomial Probability Mass Function<a class="headerlink" href="#13-multinomial-probability-mass-function" title="Permanent link">&para;</a></h3>
+<p>The probability mass function for a multinomial trial is:</p>
+<div class="arithmatex">\[
+P(X = x) =
+\begin{cases}
+\pi_1 &amp; \text{if } x = c_1; \
+\pi_2 &amp; \text{if } x = c_2; \
+\dots; \
+\pi_{r-1} &amp; \text{if } x = c_{r-1}; \
+1 - \sum_{i=1}^{r-1} \pi_i &amp; \text{if } x = c_r; \
+0 &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<p>The multinomial probability mass function can be written as:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;"><span class="arithmatex">\(P(X=x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x = c_1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\pi_1\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x = c_2\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\pi_2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\vdots\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x = c_{r-1}\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\pi_{r-1}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x = c_r\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(1 - \sum_{i=1}^{r-1}\pi_i\)</span></td>
+</tr>
+<tr>
+<td>otherwise</td>
+<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
+</tr>
+<tr>
+<td>This means:</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>if the outcome is <span class="arithmatex">\(c_1\)</span>, the probability is <span class="arithmatex">\(\pi_1\)</span></li>
+<li>if the outcome is <span class="arithmatex">\(c_2\)</span>, the probability is <span class="arithmatex">\(\pi_2\)</span></li>
+<li>and so on</li>
+<li>if the outcome is not one of the possible outcomes, the probability is <span class="arithmatex">\(0\)</span></li>
+</ul>
+<hr />
+<h3 id="14-example-letters-in-alice-in-wonderland">14. Example: Letters in <em>Alice in Wonderland</em><a class="headerlink" href="#14-example-letters-in-alice-in-wonderland" title="Permanent link">&para;</a></h3>
+<p>Levy gives an example using <em>Alice in Wonderland</em>.</p>
+<p>Imagine the following procedure:</p>
+<ol>
+<li>Take <em>Alice in Wonderland</em> from the bookshelf.</li>
+<li>Open to a random page.</li>
+<li>Put your finger randomly on the page.</li>
+<li>Record the letter your finger is resting on.</li>
+<li>If your finger lands on punctuation or a space, ignore it and try again.</li>
+</ol>
+<p>This can be modeled as a multinomial trial with 26 possible outcomes:</p>
+<div class="highlight"><pre><span></span><code>a, b, c, d, ..., z
+</code></pre></div>
+<p>The probability of each letter can be approximated by its relative frequency in the book.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+\pi_e = 0.126
+\]</div>
+<div class="arithmatex">\[
+\pi_t = 0.099
+\]</div>
+<div class="arithmatex">\[
+\pi_a = 0.082
+\]</div>
+<p>This means:</p>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th style="text-align: right;">Approximate Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e</td>
+<td style="text-align: right;">0.126</td>
+</tr>
+<tr>
+<td>t</td>
+<td style="text-align: right;">0.099</td>
+</tr>
+<tr>
+<td>a</td>
+<td style="text-align: right;">0.082</td>
+</tr>
+</tbody>
+</table>
+<p>So if we randomly land on a letter, <code>e</code> is more likely than <code>t</code>, and <code>t</code> is more likely than <code>a</code>.</p>
+<hr />
+<h3 id="15-why-multinomial-trials-matter-for-language">15. Why Multinomial Trials Matter for Language<a class="headerlink" href="#15-why-multinomial-trials-matter-for-language" title="Permanent link">&para;</a></h3>
+<p>Many linguistic choices involve more than two possibilities.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Linguistic Question</th>
+<th>Possible Outcomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which letter appears?</td>
+<td>a, b, c, ..., z</td>
+</tr>
+<tr>
+<td>Which word appears next?</td>
+<td>all words in the vocabulary</td>
+</tr>
+<tr>
+<td>Which syntactic category appears?</td>
+<td>noun, verb, adjective, preposition, ...</td>
+</tr>
+<tr>
+<td>Which referent is intended?</td>
+<td>object 1, object 2, object 3, ...</td>
+</tr>
+<tr>
+<td>Which response does a participant choose?</td>
+<td>option A, option B, option C, ...</td>
+</tr>
+</tbody>
+</table>
+<p>A Bernoulli model is useful when there are only two outcomes.</p>
+<p>A multinomial model is useful when there are more than two outcomes.</p>
+<hr />
+<h3 id="16-important-distinction-sample-space-vs-random-variable">16. Important Distinction: Sample Space vs. Random Variable<a class="headerlink" href="#16-important-distinction-sample-space-vs-random-variable" title="Permanent link">&para;</a></h3>
+<p>This section also helps clarify the difference between the sample space and the random variable.</p>
+<p>The <strong>sample space</strong> contains the original possible outcomes.</p>
+<p>The <strong>random variable</strong> maps those outcomes to numbers or categories we care about.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+\Omega = {pp, pi, ip, ii}
+\]</div>
+<p>This is the sample space.</p>
+<p>The random variable <span class="arithmatex">\(X\)</span> counts the number of <span class="arithmatex">\(p\)</span> outcomes:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\omega\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(X(\omega)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(pp\)</span></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(pi\)</span></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ip\)</span></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(ii\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The PMF gives probabilities over the values of <span class="arithmatex">\(X\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="arithmatex">\(X\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(P(X)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>So we move from:</p>
+<div class="highlight"><pre><span></span><code>outcomes in the sample space
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>values of the random variable
+</code></pre></div>
+<p>This is a very important conceptual step.</p>
+<hr />
+<h3 id="17-connection-to-rsa">17. Connection to RSA<a class="headerlink" href="#17-connection-to-rsa" title="Permanent link">&para;</a></h3>
+<p>In RSA, we often define possible states and utterances.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">var</span><span class="w"> </span><span class="nx">objects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;blue&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">shape</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;square&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">string</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;blue square&quot;</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;blue&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">shape</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;circle&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">string</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;blue circle&quot;</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;green&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">shape</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;square&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">string</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;green square&quot;</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>The sample space might be:</p>
+<div class="arithmatex">\[
+\Omega = {\text{blue square}, \text{blue circle}, \text{green square}}
+\]</div>
+<p>A random variable could map each object to its color:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Color random variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blue square</td>
+<td>blue</td>
+</tr>
+<tr>
+<td>blue circle</td>
+<td>blue</td>
+</tr>
+<tr>
+<td>green square</td>
+<td>green</td>
+</tr>
+</tbody>
+</table>
+<p>This random variable ignores shape and focuses only on color.</p>
+<p>Another random variable could map each object to its shape:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Shape random variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blue square</td>
+<td>square</td>
+</tr>
+<tr>
+<td>blue circle</td>
+<td>circle</td>
+</tr>
+<tr>
+<td>green square</td>
+<td>square</td>
+</tr>
+</tbody>
+</table>
+<p>This random variable ignores color and focuses only on shape.</p>
+<p>So random variables are useful because they allow us to focus on different aspects of the same sample space.</p>
+<hr />
+<h3 id="18-core-formulas">18. Core Formulas<a class="headerlink" href="#18-core-formulas" title="Permanent link">&para;</a></h3>
+<p><strong>Random variable probability</strong></p>
+<div class="arithmatex">\[
+P(X = x) = P(A)
+\]</div>
+<p>where:</p>
+<div class="arithmatex">\[
+A = {\omega \in \Omega : X(\omega) = x}
+\]</div>
+<p><strong>Bernoulli distribution</strong></p>
+<div class="arithmatex">\[
+P(X = x) =
+\begin{cases}
+\pi &amp; \text{if } x = 1 \
+1-\pi &amp; \text{if } x = 0 \
+0 &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<p><strong>Multinomial final parameter</strong></p>
+<div class="arithmatex">\[
+\pi_r = 1 - \sum_{i=1}^{r-1} \pi_i
+\]</div>
+<p><strong>Multinomial probability mass function</strong></p>
+<div class="arithmatex">\[
+P(X = x) =
+\begin{cases}
+\pi_1 &amp; \text{if } x = c_1 \
+\pi_2 &amp; \text{if } x = c_2 \
+\vdots &amp; \vdots \
+\pi_{r-1} &amp; \text{if } x = c_{r-1} \
+1 - \sum_{i=1}^{r-1} \pi_i &amp; \text{if } x = c_r \
+0 &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

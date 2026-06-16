@@ -1,0 +1,2172 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-7-continuous-random-variables/">
+      
+      
+        <link rel="next" href="../2-9-expectation-variance/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.8 Normalized Distributions - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#28-normalized-and-unnormalized-probability-distributions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.8 Normalized Distributions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#28-normalized-and-unnormalized-probability-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Normalized and Unnormalized Probability Distributions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8 Normalized and Unnormalized Probability Distributions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-why-this-section-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why This Section Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-normalized-vs-unnormalized-probability-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Normalized vs. Unnormalized Probability Distributions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-core-idea-of-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Core Idea of Normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-what-is-z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. What Is \(Z\)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-a-simple-discrete-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. A Simple Discrete Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-why-we-use-propto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Why We Use \(\propto\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-why-propto-is-useful" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Why \(\propto\) Is Useful
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-normalization-in-bayesian-reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Normalization in Bayesian Reasoning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-linguistic-example-word-orders-of-s-o-and-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Linguistic Example: Word Orders of S, O, and V
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-pairwise-precedence-preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Pairwise Precedence Preferences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-constructing-the-unnormalized-score-fx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Constructing the Unnormalized Score \(F(X)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-example-svo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Example: \(SVO\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-why-the-distribution-is-unnormalized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Why the Distribution Is Unnormalized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-the-eight-logical-combinations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. The Eight Logical Combinations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-normalizing-the-word-order-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Normalizing the Word-Order Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-normalizing-constant-in-this-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Normalizing Constant in This Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-why-this-model-is-interesting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Why This Model Is Interesting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-empirical-frequencies-of-word-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Empirical Frequencies of Word Orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-important-conceptual-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Important Conceptual Point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-connection-to-rsa-and-probabilistic-pragmatics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Connection to RSA and Probabilistic Pragmatics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Key Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.8 Normalized Distributions</h1>
+
+<h2 id="28-normalized-and-unnormalized-probability-distributions">2.8 Normalized and Unnormalized Probability Distributions<a class="headerlink" href="#28-normalized-and-unnormalized-probability-distributions" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-this-section-matters">1. Why This Section Matters<a class="headerlink" href="#1-why-this-section-matters" title="Permanent link">&para;</a></h3>
+<p>In earlier sections, probability distributions had to satisfy the <strong>properness</strong> requirement:</p>
+<div class="arithmatex">\[
+P(\Omega)=1
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The total probability of all possible outcomes must be 1.</p>
+</blockquote>
+<p>For discrete random variables, this means:</p>
+<div class="arithmatex">\[
+\sum_x P(X=x)=1
+\]</div>
+<p>For continuous random variables, this means:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x) dx=1
+\]</div>
+<p>However, in real modeling, we often first define a function that gives each outcome a <strong>score</strong>, but these scores do not yet add up to 1.</p>
+<p>Such a function is called an <strong>unnormalized probability distribution</strong>.</p>
+<h3 id="2-normalized-vs-unnormalized-probability-distributions">2. Normalized vs. Unnormalized Probability Distributions<a class="headerlink" href="#2-normalized-vs-unnormalized-probability-distributions" title="Permanent link">&para;</a></h3>
+<p>A <strong>normalized probability distribution</strong> is a proper probability distribution.</p>
+<p>This means that all probabilities add up to 1.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a\)</span></td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(c\)</span></td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>These probabilities add up to 1:</p>
+<div class="arithmatex">\[
+0.2+0.3+0.5=1
+\]</div>
+<p>So this is normalized.</p>
+<p>An <strong>unnormalized probability distribution</strong> gives non-negative scores, but the scores do not necessarily add up to 1.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a\)</span></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(c\)</span></td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>These scores add up to:</p>
+<div class="arithmatex">\[
+2+3+5=10
+\]</div>
+<p>not 1.</p>
+<p>So these are not probabilities yet.</p>
+<p>But they can be turned into probabilities by dividing each score by the total score.</p>
+<h3 id="3-the-core-idea-of-normalization">3. The Core Idea of Normalization<a class="headerlink" href="#3-the-core-idea-of-normalization" title="Permanent link">&para;</a></h3>
+<p>Suppose we have an unnormalized function:</p>
+<div class="arithmatex">\[
+F(x)
+\]</div>
+<p>This function gives each value <span class="arithmatex">\(x\)</span> a non-negative score.</p>
+<p>To convert <span class="arithmatex">\(F(x)\)</span> into a proper probability distribution <span class="arithmatex">\(P(X=x)\)</span>, we divide by the total mass.</p>
+<div class="arithmatex">\[
+P(X=x)=\frac{1}{Z}F(x)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The normalized probability of <span class="arithmatex">\(x\)</span> equals the unnormalized score of <span class="arithmatex">\(x\)</span>, divided by the total score.</p>
+</blockquote>
+<p>Equivalently:</p>
+<div class="arithmatex">\[
+P(X=x)=\frac{F(x)}{Z}
+\]</div>
+<h3 id="4-what-is-z">4. What Is <span class="arithmatex">\(Z\)</span>?<a class="headerlink" href="#4-what-is-z" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(Z\)</span> is called the <strong>normalizing constant</strong> or <strong>partition function</strong>.</p>
+<p>For a discrete distribution:</p>
+<div class="arithmatex">\[
+Z \doteq \sum_x F(x)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p><span class="arithmatex">\(Z\)</span> is the sum of all unnormalized scores.</p>
+</blockquote>
+<p>For a continuous density:</p>
+<div class="arithmatex">\[
+Z \doteq \int_{-\infty}^{\infty} f(x) dx
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p><span class="arithmatex">\(Z\)</span> is the total area under the unnormalized density function.</p>
+</blockquote>
+<p>The purpose of <span class="arithmatex">\(Z\)</span> is to make the final distribution add up to 1.</p>
+<h3 id="5-a-simple-discrete-example">5. A Simple Discrete Example<a class="headerlink" href="#5-a-simple-discrete-example" title="Permanent link">&para;</a></h3>
+<p>Suppose we have three outcomes:</p>
+<div class="arithmatex">\[
+\Omega=\{a,b,c\}
+\]</div>
+<p>and an unnormalized function <span class="arithmatex">\(F\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;"><span class="arithmatex">\(F(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a\)</span></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(c\)</span></td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>First compute <span class="arithmatex">\(Z\)</span>:</p>
+<div class="arithmatex">\[
+Z=2+3+5=10
+\]</div>
+<p>Then divide each score by <span class="arithmatex">\(Z\)</span>:</p>
+<div class="arithmatex">\[
+P(a)=\frac{2}{10}=0.2
+\]</div>
+<div class="arithmatex">\[
+P(b)=\frac{3}{10}=0.3
+\]</div>
+<div class="arithmatex">\[
+P(c)=\frac{5}{10}=0.5
+\]</div>
+<p>Now the probabilities add up to 1:</p>
+<div class="arithmatex">\[
+0.2+0.3+0.5=1
+\]</div>
+<p>So the normalized distribution is:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Unnormalized score <span class="arithmatex">\(F(x)\)</span></th>
+<th style="text-align: right;">Normalized probability <span class="arithmatex">\(P(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(c\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-why-we-use-propto">6. Why We Use <span class="arithmatex">\(\propto\)</span><a class="headerlink" href="#6-why-we-use-propto" title="Permanent link">&para;</a></h3>
+<p>Levy writes:</p>
+<div class="arithmatex">\[
+P(x) \propto F(x)
+\]</div>
+<p>This is read as:</p>
+<div class="highlight"><pre><span></span><code>P(x) is proportional to F(x)
+</code></pre></div>
+<p>This means:</p>
+<blockquote>
+<p><span class="arithmatex">\(F(x)\)</span> gives the relative strength or score of <span class="arithmatex">\(x\)</span>, but it is not yet a probability.</p>
+</blockquote>
+<p>The exact probability is obtained by normalization:</p>
+<div class="arithmatex">\[
+P(x)=\frac{F(x)}{Z}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(x) \propto F(x)
+\]</div>
+<p>is a shorter way of saying:</p>
+<div class="arithmatex">\[
+P(x)=\frac{F(x)}{\sum_x F(x)}
+\]</div>
+<p>for the discrete case.</p>
+<h3 id="7-why-propto-is-useful">7. Why <span class="arithmatex">\(\propto\)</span> Is Useful<a class="headerlink" href="#7-why-propto-is-useful" title="Permanent link">&para;</a></h3>
+<p>The symbol <span class="arithmatex">\(\propto\)</span> is useful because sometimes we only need relative scores.</p>
+<p>For example, suppose:</p>
+<div class="arithmatex">\[
+F(a)=2
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+F(b)=4
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+F(b)
+\]</div>
+<p>is twice as large as:</p>
+<div class="arithmatex">\[
+F(a)
+\]</div>
+<p>So <span class="arithmatex">\(b\)</span> should be twice as probable as <span class="arithmatex">\(a\)</span> after normalization.</p>
+<p>Even before calculating the final probabilities, we already know the relative relationship:</p>
+<div class="arithmatex">\[
+P(b)=2P(a)
+\]</div>
+<p>After normalization:</p>
+<div class="arithmatex">\[
+Z=2+4=6
+\]</div>
+<div class="arithmatex">\[
+P(a)=\frac{2}{6}=\frac{1}{3}
+\]</div>
+<div class="arithmatex">\[
+P(b)=\frac{4}{6}=\frac{2}{3}
+\]</div>
+<p>So <span class="arithmatex">\(b\)</span> is still twice as probable as <span class="arithmatex">\(a\)</span>.</p>
+<p>Normalization changes the scale, but it preserves the relative proportions.</p>
+<h3 id="8-normalization-in-bayesian-reasoning">8. Normalization in Bayesian Reasoning<a class="headerlink" href="#8-normalization-in-bayesian-reasoning" title="Permanent link">&para;</a></h3>
+<p>This connects to Bayes’ rule.</p>
+<p>In Bayesian inference, we often write:</p>
+<div class="arithmatex">\[
+P(h|d) \propto P(d|h)P(h)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The posterior probability of hypothesis <span class="arithmatex">\(h\)</span> given data <span class="arithmatex">\(d\)</span> is proportional to the likelihood times the prior.</p>
+</blockquote>
+<p>The full form is:</p>
+<div class="arithmatex">\[
+P(h|d)=\frac{P(d|h)P(h)}{P(d)}
+\]</div>
+<p>Here:</p>
+<div class="arithmatex">\[
+P(d)
+\]</div>
+<p>acts like the normalizing constant.</p>
+<p>It makes sure that all posterior probabilities add up to 1.</p>
+<p>So in Bayesian models and RSA models, normalization is very common.</p>
+<hr />
+<p>In Bayes’ rule:</p>
+<div class="arithmatex">\[
+P(h \mid d)=\frac{P(d \mid h)P(h)}{P(d)}
+\]</div>
+<p>the denominator <span class="arithmatex">\(P(d)\)</span> is the <strong>total probability of the data</strong>.</p>
+<p>If there are several possible hypotheses, then <span class="arithmatex">\(P(d)\)</span> is calculated by summing over all hypotheses:</p>
+<div class="arithmatex">\[
+P(d)=\sum_h P(d \mid h)P(h)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The probability of observing the data <span class="arithmatex">\(d\)</span> is the sum of all possible ways that <span class="arithmatex">\(d\)</span> could have been produced.</p>
+</blockquote>
+<p>Suppose we have three possible hypotheses:</p>
+<div class="arithmatex">\[
+h_1,\quad h_2,\quad h_3
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+P(d)=P(d \mid h_1)P(h_1)+P(d \mid h_2)P(h_2)+P(d \mid h_3)P(h_3)
+\]</div>
+<p>So the components are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(h\)</span></td>
+<td>a possible hypothesis</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(h)\)</span></td>
+<td>prior probability of that hypothesis</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(d \mid h)\)</span></td>
+<td>likelihood of the data if that hypothesis is true</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(d \mid h)P(h)\)</span></td>
+<td>unnormalized score for that hypothesis</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_h\)</span></td>
+<td>add the scores across all possible hypotheses</td>
+</tr>
+</tbody>
+</table>
+<p>A simple example:</p>
+<table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th style="text-align: right;">Prior <span class="arithmatex">\(P(h)\)</span></th>
+<th style="text-align: right;">Likelihood <span class="arithmatex">\(P(d \mid h)\)</span></th>
+<th style="text-align: right;">Product <span class="arithmatex">\(P(d \mid h)P(h)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(h_1\)</span></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(h_2\)</span></td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(h_3\)</span></td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+</tbody>
+</table>
+<p>Then:</p>
+<div class="arithmatex">\[
+P(d)=0.40+0.12+0.02=0.54
+\]</div>
+<p>Now each posterior is computed by dividing its product by <span class="arithmatex">\(P(d)\)</span>:</p>
+<div class="arithmatex">\[
+P(h_1 \mid d)=\frac{0.40}{0.54}=0.741
+\]</div>
+<div class="arithmatex">\[
+P(h_2 \mid d)=\frac{0.12}{0.54}=0.222
+\]</div>
+<div class="arithmatex">\[
+P(h_3 \mid d)=\frac{0.02}{0.54}=0.037
+\]</div>
+<p>The three posterior probabilities add up to 1:</p>
+<div class="arithmatex">\[
+0.741+0.222+0.037=1
+\]</div>
+<p>So <span class="arithmatex">\(P(d)\)</span> is the <strong>normalizing constant</strong>. It turns the unnormalized scores:</p>
+<div class="arithmatex">\[
+P(d \mid h)P(h)
+\]</div>
+<p>into a proper probability distribution over hypotheses.</p>
+<hr />
+<h3 id="9-linguistic-example-word-orders-of-s-o-and-v">9. Linguistic Example: Word Orders of S, O, and V<a class="headerlink" href="#9-linguistic-example-word-orders-of-s-o-and-v" title="Permanent link">&para;</a></h3>
+<p>Levy gives a linguistic example involving the three major constituents of a simple transitive clause:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(S\)</span></td>
+<td>subject</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(O\)</span></td>
+<td>object</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(V\)</span></td>
+<td>verb</td>
+</tr>
+</tbody>
+</table>
+<p>The possible total orderings are:</p>
+<div class="arithmatex">\[
+SOV
+\]</div>
+<div class="arithmatex">\[
+SVO
+\]</div>
+<div class="arithmatex">\[
+VSO
+\]</div>
+<div class="arithmatex">\[
+OSV
+\]</div>
+<div class="arithmatex">\[
+OVS
+\]</div>
+<div class="arithmatex">\[
+VOS
+\]</div>
+<p>There are six possible orders.</p>
+<p>Levy wants to build a probability distribution over these six word orders.</p>
+<h3 id="10-pairwise-precedence-preferences">10. Pairwise Precedence Preferences<a class="headerlink" href="#10-pairwise-precedence-preferences" title="Permanent link">&para;</a></h3>
+<p>Instead of assigning a separate probability to each of the six word orders, Levy defines preferences over pairs of constituents.</p>
+<p>There are three constituent pairs:</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Preference Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(SO\)</span></td>
+<td><span class="arithmatex">\(\gamma_1\)</span></td>
+<td>preference for <span class="arithmatex">\(S\)</span> to precede <span class="arithmatex">\(O\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(SV\)</span></td>
+<td><span class="arithmatex">\(\gamma_2\)</span></td>
+<td>preference for <span class="arithmatex">\(S\)</span> to precede <span class="arithmatex">\(V\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(OV\)</span></td>
+<td><span class="arithmatex">\(\gamma_3\)</span></td>
+<td>preference for <span class="arithmatex">\(O\)</span> to precede <span class="arithmatex">\(V\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The symbol:</p>
+<div class="arithmatex">\[
+\prec
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>precedes
+</code></pre></div>
+<p>So:</p>
+<div class="arithmatex">\[
+S \prec O
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>S precedes O
+</code></pre></div>
+<p>The parameters are:</p>
+<div class="arithmatex">\[
+\gamma_1, \gamma_2, \gamma_3
+\]</div>
+<p>Each parameter ranges between 0 and 1.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+\gamma_1=0.9
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>There is a strong preference for <span class="arithmatex">\(S\)</span> to precede <span class="arithmatex">\(O\)</span>.</p>
+</blockquote>
+<h3 id="11-constructing-the-unnormalized-score-fx">11. Constructing the Unnormalized Score <span class="arithmatex">\(F(X)\)</span><a class="headerlink" href="#11-constructing-the-unnormalized-score-fx" title="Permanent link">&para;</a></h3>
+<p>The idea is:</p>
+<blockquote>
+<p>A word order gets a high score if it satisfies strong precedence preferences.</p>
+</blockquote>
+<p>For each word order, we multiply together:</p>
+<ol>
+<li>the preference parameters it satisfies;</li>
+<li>the opposite values <span class="arithmatex">\(1-\gamma_i\)</span> for preferences it violates.</li>
+</ol>
+<p>For example, consider:</p>
+<div class="arithmatex">\[
+SOV
+\]</div>
+<p>This order satisfies all three preferences:</p>
+<div class="arithmatex">\[
+S \prec O
+\]</div>
+<div class="arithmatex">\[
+S \prec V
+\]</div>
+<div class="arithmatex">\[
+O \prec V
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+F(SOV)=\gamma_1\gamma_2\gamma_3
+\]</div>
+<h3 id="12-example-svo">12. Example: <span class="arithmatex">\(SVO\)</span><a class="headerlink" href="#12-example-svo" title="Permanent link">&para;</a></h3>
+<p>Now consider:</p>
+<div class="arithmatex">\[
+SVO
+\]</div>
+<p>This order satisfies:</p>
+<div class="arithmatex">\[
+S \prec O
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+S \prec V
+\]</div>
+<p>But it violates:</p>
+<div class="arithmatex">\[
+O \prec V
+\]</div>
+<p>because in <span class="arithmatex">\(SVO\)</span>, <span class="arithmatex">\(V\)</span> comes before <span class="arithmatex">\(O\)</span>.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+F(SVO)=\gamma_1\gamma_2(1-\gamma_3)
+\]</div>
+<p>The term:</p>
+<div class="arithmatex">\[
+1-\gamma_3
+\]</div>
+<p>appears because the order violates the preference <span class="arithmatex">\(O \prec V\)</span>.</p>
+<h3 id="13-why-the-distribution-is-unnormalized">13. Why the Distribution Is Unnormalized<a class="headerlink" href="#13-why-the-distribution-is-unnormalized" title="Permanent link">&para;</a></h3>
+<p>If these were three separate Bernoulli trials, there would be:</p>
+<div class="arithmatex">\[
+2^3=8
+\]</div>
+<p>possible outcomes.</p>
+<p>But for actual word orders of three constituents, there are only:</p>
+<div class="arithmatex">\[
+3! = 6
+\]</div>
+<p>possible total orderings.</p>
+<p>This creates a problem.</p>
+<p>Some combinations of pairwise precedence relations are logically impossible.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+S \prec O
+\]</div>
+<div class="arithmatex">\[
+V \prec S
+\]</div>
+<div class="arithmatex">\[
+O \prec V
+\]</div>
+<p>Together, these imply a cycle:</p>
+<div class="highlight"><pre><span></span><code>S before O
+O before V
+V before S
+</code></pre></div>
+<p>This is impossible because it says each item must come before another in a circular way.</p>
+<p>So the mass function <span class="arithmatex">\(F\)</span> assigns scores based on eight logical combinations, but only six correspond to possible word orders.</p>
+<p>As a result, the total mass assigned to possible word orders is not necessarily 1.</p>
+<p>Therefore, <span class="arithmatex">\(F\)</span> is an <strong>unnormalized</strong> or <strong>improper</strong> probability distribution.</p>
+<h3 id="14-the-eight-logical-combinations">14. The Eight Logical Combinations<a class="headerlink" href="#14-the-eight-logical-combinations" title="Permanent link">&para;</a></h3>
+<p>Levy lists eight possible combinations of pairwise precedence relations.</p>
+<p>Two of them are impossible.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">No.</th>
+<th><span class="arithmatex">\(SO\)</span></th>
+<th><span class="arithmatex">\(SV\)</span></th>
+<th><span class="arithmatex">\(OV\)</span></th>
+<th>Outcome</th>
+<th><span class="arithmatex">\(F(X)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(SOV\)</span></td>
+<td><span class="arithmatex">\(\gamma_1\gamma_2\gamma_3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(SVO\)</span></td>
+<td><span class="arithmatex">\(\gamma_1\gamma_2(1-\gamma_3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td>impossible</td>
+<td><span class="arithmatex">\(\gamma_1(1-\gamma_2)\gamma_3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(VSO\)</span></td>
+<td><span class="arithmatex">\(\gamma_1(1-\gamma_2)(1-\gamma_3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(OSV\)</span></td>
+<td><span class="arithmatex">\((1-\gamma_1)\gamma_2\gamma_3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td>impossible</td>
+<td><span class="arithmatex">\((1-\gamma_1)\gamma_2(1-\gamma_3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\prec\)</span></td>
+<td><span class="arithmatex">\(OVS\)</span></td>
+<td><span class="arithmatex">\((1-\gamma_1)(1-\gamma_2)\gamma_3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(\succ\)</span></td>
+<td><span class="arithmatex">\(VOS\)</span></td>
+<td><span class="arithmatex">\((1-\gamma_1)(1-\gamma_2)(1-\gamma_3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The two impossible rows are removed from the actual probability distribution.</p>
+<p>Then we normalize over the remaining six possible orders.</p>
+<h3 id="15-normalizing-the-word-order-model">15. Normalizing the Word-Order Model<a class="headerlink" href="#15-normalizing-the-word-order-model" title="Permanent link">&para;</a></h3>
+<p>To get a proper probability distribution, we calculate:</p>
+<div class="arithmatex">\[
+Z=\sum_X F(X)
+\]</div>
+<p>where <span class="arithmatex">\(X\)</span> ranges only over the six possible word orders:</p>
+<div class="arithmatex">\[
+SOV, SVO, VSO, OSV, OVS, VOS
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+P(X)=\frac{F(X)}{Z}
+\]</div>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(SOV)=\frac{F(SOV)}{Z}
+\]</div>
+<p>That is:</p>
+<div class="arithmatex">\[
+P(SOV)=\frac{\gamma_1\gamma_2\gamma_3}{Z}
+\]</div>
+<p>This turns the unnormalized scores into proper probabilities.</p>
+<h3 id="16-normalizing-constant-in-this-example">16. Normalizing Constant in This Example<a class="headerlink" href="#16-normalizing-constant-in-this-example" title="Permanent link">&para;</a></h3>
+<p>Levy notes that if all eight logical combinations were possible, the total mass would be 1.</p>
+<p>But two combinations are impossible.</p>
+<p>So the normalizing constant can be written as:</p>
+<div class="arithmatex">\[
+Z=1-F(X_3)-F(X_6)
+\]</div>
+<p>where <span class="arithmatex">\(X_3\)</span> and <span class="arithmatex">\(X_6\)</span> are the two impossible combinations.</p>
+<p>This means:</p>
+<blockquote>
+<p>The total possible mass is 1, but we subtract the mass assigned to impossible outcomes.</p>
+</blockquote>
+<p>Then we divide the six possible word-order scores by this remaining mass.</p>
+<h3 id="17-why-this-model-is-interesting">17. Why This Model Is Interesting<a class="headerlink" href="#17-why-this-model-is-interesting" title="Permanent link">&para;</a></h3>
+<p>A fully general multinomial model over six word orders would require five independent parameters.</p>
+<p>But Levy’s constituent-order model uses only three parameters:</p>
+<div class="arithmatex">\[
+\gamma_1,\gamma_2,\gamma_3
+\]</div>
+<p>This makes the model simpler.</p>
+<p>The model does not freely assign a separate probability to every word order.</p>
+<p>Instead, it explains word-order probability using pairwise precedence preferences.</p>
+<p>This is useful because it connects probabilities to linguistic structure.</p>
+<h3 id="18-empirical-frequencies-of-word-orders">18. Empirical Frequencies of Word Orders<a class="headerlink" href="#18-empirical-frequencies-of-word-orders" title="Permanent link">&para;</a></h3>
+<p>Levy compares the model with empirical frequencies from the World Atlas of Language Structures.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th style="text-align: right;"><span class="arithmatex">\(SOV\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(SVO\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(VSO\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(OSV\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(OVS\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(VOS\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of languages</td>
+<td style="text-align: right;">566</td>
+<td style="text-align: right;">488</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Relative frequency</td>
+<td style="text-align: right;">0.476</td>
+<td style="text-align: right;">0.410</td>
+<td style="text-align: right;">0.080</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">0.003</td>
+</tr>
+<tr>
+<td>Model probability</td>
+<td style="text-align: right;">0.414</td>
+<td style="text-align: right;">0.414</td>
+<td style="text-align: right;">0.103</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.011</td>
+</tr>
+</tbody>
+</table>
+<p>The model probabilities use:</p>
+<div class="arithmatex">\[
+\gamma_1=0.9
+\]</div>
+<div class="arithmatex">\[
+\gamma_2=0.8
+\]</div>
+<div class="arithmatex">\[
+\gamma_3=0.5
+\]</div>
+<p>These values encode the following ideas:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\gamma_1\)</span></td>
+<td style="text-align: right;">0.9</td>
+<td>strong preference for <span class="arithmatex">\(S \prec O\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\gamma_2\)</span></td>
+<td style="text-align: right;">0.8</td>
+<td>strong preference for <span class="arithmatex">\(S \prec V\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\gamma_3\)</span></td>
+<td style="text-align: right;">0.5</td>
+<td>no strong preference between <span class="arithmatex">\(O \prec V\)</span> and <span class="arithmatex">\(V \prec O\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The model is not perfect, but it captures the broad pattern:</p>
+<ul>
+<li>subject-initial orders are common;</li>
+<li><span class="arithmatex">\(VSO\)</span> is less common;</li>
+<li>object-initial orders are rare.</li>
+</ul>
+<h3 id="19-important-conceptual-point">19. Important Conceptual Point<a class="headerlink" href="#19-important-conceptual-point" title="Permanent link">&para;</a></h3>
+<p>The parameters:</p>
+<div class="arithmatex">\[
+\gamma_1,\gamma_2,\gamma_3
+\]</div>
+<p>look like probabilities.</p>
+<p>But after normalization, they may not exactly equal the actual marginal probabilities of the corresponding precedence relations in the final distribution.</p>
+<p>Why?</p>
+<p>Because normalization changes the distribution.</p>
+<p>Also, the possible word orders are constrained: not all combinations of pairwise preferences are logically possible.</p>
+<p>So we should treat the <span class="arithmatex">\(\gamma_i\)</span> values as <strong>preference parameters</strong>, not necessarily as direct observed probabilities.</p>
+<h3 id="20-connection-to-rsa-and-probabilistic-pragmatics">20. Connection to RSA and Probabilistic Pragmatics<a class="headerlink" href="#20-connection-to-rsa-and-probabilistic-pragmatics" title="Permanent link">&para;</a></h3>
+<p>The idea of unnormalized probability is very important in RSA.</p>
+<p>In RSA, we often compute a score first.</p>
+<p>For example, a pragmatic listener may be defined as:</p>
+<div class="arithmatex">\[
+P_{L_1}(s|u) \propto P_{S_1}(u|s)P(s)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The listener’s posterior belief about state <span class="arithmatex">\(s\)</span> is proportional to the speaker’s probability of producing utterance <span class="arithmatex">\(u\)</span> in state <span class="arithmatex">\(s\)</span>, times the prior probability of <span class="arithmatex">\(s\)</span>.</p>
+</blockquote>
+<p>The right-hand side gives an unnormalized score.</p>
+<p>To get a proper probability distribution, we normalize over all possible states:</p>
+<div class="arithmatex">\[
+P_{L_1}(s|u) =
+\frac{P_{S_1}(u|s)P(s)}
+{\sum_{s'}P_{S_1}(u|s')P(s')}
+\]</div>
+<p>Here the denominator is the normalizing constant.</p>
+<p>So the logic is the same:</p>
+<div class="highlight"><pre><span></span><code>score first
+normalize second
+</code></pre></div>
+<h3 id="21-key-terms">21. Key Terms<a class="headerlink" href="#21-key-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normalized probability distribution</td>
+<td>a probability distribution whose total probability is 1</td>
+</tr>
+<tr>
+<td>unnormalized probability distribution</td>
+<td>a non-negative scoring function whose total mass is not necessarily 1</td>
+</tr>
+<tr>
+<td>improper distribution</td>
+<td>another name for an unnormalized distribution</td>
+</tr>
+<tr>
+<td>proper distribution</td>
+<td>a normalized probability distribution</td>
+</tr>
+<tr>
+<td>normalizing constant</td>
+<td>the total mass used to rescale scores into probabilities</td>
+</tr>
+<tr>
+<td>partition function</td>
+<td>another name for the normalizing constant</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\propto\)</span></td>
+<td>“is proportional to”</td>
+</tr>
+<tr>
+<td>precedence relation</td>
+<td>an ordering relation such as <span class="arithmatex">\(S \prec O\)</span></td>
+</tr>
+<tr>
+<td>parameter</td>
+<td>a value controlling a model</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\gamma_i\)</span></td>
+<td>a pairwise word-order preference parameter</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

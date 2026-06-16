@@ -1,0 +1,2209 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-8-normalized-distributions/">
+      
+      
+        <link rel="next" href="../2-10-normal-distribution/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.9 Expected Values and Variance - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#29-expected-values-and-variance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.9 Expected Values and Variance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#29-expected-values-and-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 Expected Values and Variance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.9 Expected Values and Variance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-why-this-section-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why This Section Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-expected-value-basic-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Expected Value: Basic Idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-expected-value-for-a-discrete-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Expected Value for a Discrete Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-simple-discrete-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Simple Discrete Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-expected-value-of-a-bernoulli-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Expected Value of a Bernoulli Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-intuition-for-the-bernoulli-expected-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Intuition for the Bernoulli Expected Value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-expected-value-for-a-continuous-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Expected Value for a Continuous Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-expected-value-of-a-uniform-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Expected Value of a Uniform Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-variance-basic-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Variance: Basic Idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-why-we-square-the-deviation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Why We Square the Deviation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-alternative-formula-for-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Alternative Formula for Variance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-standard-deviation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Standard Deviation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-variance-of-a-bernoulli-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Variance of a Bernoulli Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-understanding-bernoulli-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Understanding Bernoulli Variance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-variance-of-a-uniform-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Variance of a Uniform Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-rescaling-a-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Rescaling a Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-example-of-rescaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Example of Rescaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-expected-value-vs-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Expected Value vs. Variance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-linguistic-interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Linguistic Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Key Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.9 Expected Values and Variance</h1>
+
+<h2 id="29-expected-values-and-variance">2.9 Expected Values and Variance<a class="headerlink" href="#29-expected-values-and-variance" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-this-section-matters">1. Why This Section Matters<a class="headerlink" href="#1-why-this-section-matters" title="Permanent link">&para;</a></h3>
+<p>These two ideas answer different questions.</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Main Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expected value</td>
+<td>Where is the center of the distribution?</td>
+</tr>
+<tr>
+<td>Variance</td>
+<td>How spread out is the distribution?</td>
+</tr>
+</tbody>
+</table>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>Expected value tells us the average or central tendency.
+
+Variance tells us how much the values vary around that average.
+</code></pre></div>
+<h3 id="2-expected-value-basic-idea">2. Expected Value: Basic Idea<a class="headerlink" href="#2-expected-value-basic-idea" title="Permanent link">&para;</a></h3>
+<p>The <strong>expected value</strong> of a random variable <span class="arithmatex">\(X\)</span> is also called the:</p>
+<ul>
+<li>expectation</li>
+<li>mean</li>
+<li>average</li>
+<li>long-run average</li>
+</ul>
+<p>It can be written in several ways:</p>
+<div class="arithmatex">\[
+E(X)
+\]</div>
+<div class="arithmatex">\[
+E[X]
+\]</div>
+<div class="arithmatex">\[
+\langle X \rangle
+\]</div>
+<div class="arithmatex">\[
+\mu
+\]</div>
+<p>All of these refer to the same basic idea:</p>
+<blockquote>
+<p>The expected value is the average value of a random variable, weighted by probability.</p>
+</blockquote>
+<p>This does not always mean that the random variable will actually take that value.</p>
+<p>It means that if we repeated the random process many times, the average result would approach the expected value.</p>
+<h3 id="3-expected-value-for-a-discrete-random-variable">3. Expected Value for a Discrete Random Variable<a class="headerlink" href="#3-expected-value-for-a-discrete-random-variable" title="Permanent link">&para;</a></h3>
+<p>For a discrete random variable <span class="arithmatex">\(X\)</span>, the expected value is:</p>
+<div class="arithmatex">\[
+E(X)=\sum_i x_i P(X=x_i)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Multiply each possible value by its probability, and then add all the results together.</p>
+</blockquote>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X\)</span></td>
+<td>random variable</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_i\)</span></td>
+<td>one possible value of <span class="arithmatex">\(X\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(X=x_i)\)</span></td>
+<td>probability that <span class="arithmatex">\(X\)</span> takes value <span class="arithmatex">\(x_i\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_i\)</span></td>
+<td>add over all possible values</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(E(X)\)</span></td>
+<td>expected value of <span class="arithmatex">\(X\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The formula can be understood as:</p>
+<div class="highlight"><pre><span></span><code>expected value = value × probability, added over all possible values
+</code></pre></div>
+<h3 id="4-simple-discrete-example">4. Simple Discrete Example<a class="headerlink" href="#4-simple-discrete-example" title="Permanent link">&para;</a></h3>
+<p>Suppose a random variable <span class="arithmatex">\(X\)</span> has three possible values.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="arithmatex">\(x_i\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(P(X=x_i)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(x_iP(X=x_i)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+</tbody>
+</table>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(X)=1 \times 0.2 + 2 \times 0.3 + 3 \times 0.5
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+E(X)=0.2+0.6+1.5
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+E(X)=2.3
+\]</div>
+<p>The expected value is:</p>
+<div class="arithmatex">\[
+2.3
+\]</div>
+<p>Notice that <span class="arithmatex">\(X\)</span> can only take the values 1, 2, or 3.</p>
+<p>It cannot actually take the value 2.3.</p>
+<p>So expected value is not necessarily a possible outcome.</p>
+<p>It is the probability-weighted average.</p>
+<h3 id="5-expected-value-of-a-bernoulli-random-variable">5. Expected Value of a Bernoulli Random Variable<a class="headerlink" href="#5-expected-value-of-a-bernoulli-random-variable" title="Permanent link">&para;</a></h3>
+<p>A Bernoulli random variable has two possible values:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>failure</td>
+<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
+</tr>
+<tr>
+<td>success</td>
+<td style="text-align: right;"><span class="arithmatex">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>If the success probability is <span class="arithmatex">\(\pi\)</span>, then:</p>
+<div class="arithmatex">\[
+P(X=1)=\pi
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(X=0)=1-\pi
+\]</div>
+<p>The expected value is:</p>
+<div class="arithmatex">\[
+E(X)=0 \times P(X=0) + 1 \times P(X=1)
+\]</div>
+<p>Substitute the probabilities:</p>
+<div class="arithmatex">\[
+E(X)=0 \times (1-\pi) + 1 \times \pi
+\]</div>
+<p>The first term becomes zero:</p>
+<div class="arithmatex">\[
+0 \times (1-\pi)=0
+\]</div>
+<p>The second term is:</p>
+<div class="arithmatex">\[
+1 \times \pi = \pi
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+E(X)=\pi
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The expected value of a Bernoulli random variable is its probability of success.</p>
+</blockquote>
+<h3 id="6-intuition-for-the-bernoulli-expected-value">6. Intuition for the Bernoulli Expected Value<a class="headerlink" href="#6-intuition-for-the-bernoulli-expected-value" title="Permanent link">&para;</a></h3>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+\pi=0.7
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+P(X=1)=0.7
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(X=0)=0.3
+\]</div>
+<p>The expected value is:</p>
+<div class="arithmatex">\[
+E(X)=0 \times 0.3 + 1 \times 0.7
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+E(X)=0.7
+\]</div>
+<p>This means that if we repeat the Bernoulli trial many times, the average value of <span class="arithmatex">\(X\)</span> will be close to 0.7.</p>
+<p>For example, if we run 100 trials, we expect about 70 successes.</p>
+<h3 id="7-expected-value-for-a-continuous-random-variable">7. Expected Value for a Continuous Random Variable<a class="headerlink" href="#7-expected-value-for-a-continuous-random-variable" title="Permanent link">&para;</a></h3>
+<p>For a continuous random variable, we use an integral instead of a sum.</p>
+<p>The expected value is:</p>
+<div class="arithmatex">\[
+E(X)=\int_{-\infty}^{\infty} x p(x)dx
+\]</div>
+<p>This is the continuous version of:</p>
+<div class="arithmatex">\[
+E(X)=\sum_i x_i P(X=x_i)
+\]</div>
+<p>The difference is:</p>
+<table>
+<thead>
+<tr>
+<th>Discrete Case</th>
+<th>Continuous Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add using a sum</td>
+<td>add using an integral</td>
+</tr>
+<tr>
+<td>uses PMF</td>
+<td>uses PDF</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(X=x_i)\)</span></td>
+<td><span class="arithmatex">\(p(x)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_i x_iP(X=x_i)\)</span></td>
+<td><span class="arithmatex">\(\int_{-\infty}^{\infty} xp(x)dx\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x\)</span></td>
+<td>possible value of the random variable</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(p(x)\)</span></td>
+<td>probability density at <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(dx\)</span></td>
+<td>tiny interval width</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(xp(x)\)</span></td>
+<td>value weighted by density</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\int\)</span></td>
+<td>continuous summation</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(E(X)\)</span></td>
+<td>expected value</td>
+</tr>
+</tbody>
+</table>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>For continuous variables, expected value is the center of the distribution,
+computed by accumulating value × density over the whole real line.
+</code></pre></div>
+<h3 id="8-expected-value-of-a-uniform-distribution">8. Expected Value of a Uniform Distribution<a class="headerlink" href="#8-expected-value-of-a-uniform-distribution" title="Permanent link">&para;</a></h3>
+<p>For a uniform distribution on the interval:</p>
+<div class="arithmatex">\[
+[a,b]
+\]</div>
+<p>all values between <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> have equal density.</p>
+<p>The expected value is exactly in the middle of the interval:</p>
+<div class="arithmatex">\[
+E(X)=\frac{a+b}{2}
+\]</div>
+<p>For example, suppose:</p>
+<div class="arithmatex">\[
+X \sim U(0,10)
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(X)=\frac{0+10}{2}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+E(X)=5
+\]</div>
+<p>This makes sense because the distribution is evenly spread from 0 to 10.</p>
+<p>The center is 5.</p>
+<h3 id="9-variance-basic-idea">9. Variance: Basic Idea<a class="headerlink" href="#9-variance-basic-idea" title="Permanent link">&para;</a></h3>
+<p>The <strong>variance</strong> measures how spread out a random variable is.</p>
+<p>Expected value tells us the center.</p>
+<p>Variance tells us how far values tend to be from the center.</p>
+<p>The variance is defined as:</p>
+<div class="arithmatex">\[
+Var(X)=E[(X-E(X))^2]
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Variance is the expected squared distance from the mean.</p>
+</blockquote>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(E(X)\)</span></td>
+<td>mean of <span class="arithmatex">\(X\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X-E(X)\)</span></td>
+<td>deviation from the mean</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((X-E(X))^2\)</span></td>
+<td>squared deviation</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(E[(X-E(X))^2]\)</span></td>
+<td>average squared deviation</td>
+</tr>
+</tbody>
+</table>
+<p>In plain language:</p>
+<div class="highlight"><pre><span></span><code>1. Find the mean.
+2. Measure how far each value is from the mean.
+3. Square those distances.
+4. Take the average of the squared distances.
+</code></pre></div>
+<h3 id="10-why-we-square-the-deviation">10. Why We Square the Deviation<a class="headerlink" href="#10-why-we-square-the-deviation" title="Permanent link">&para;</a></h3>
+<p>If we simply averaged deviations:</p>
+<div class="arithmatex">\[
+X-E(X)
+\]</div>
+<p>positive and negative deviations would cancel each other out.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Value</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Deviation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-3</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>The deviations are:</p>
+<div class="arithmatex">\[
+-3
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+3
+\]</div>
+<p>If we add them:</p>
+<div class="arithmatex">\[
+-3+3=0
+\]</div>
+<p>This would incorrectly suggest no variation.</p>
+<p>So we square the deviations:</p>
+<div class="arithmatex">\[
+(-3)^2=9
+\]</div>
+<div class="arithmatex">\[
+3^2=9
+\]</div>
+<p>Now both deviations contribute positively to the measure of spread.</p>
+<h3 id="11-alternative-formula-for-variance">11. Alternative Formula for Variance<a class="headerlink" href="#11-alternative-formula-for-variance" title="Permanent link">&para;</a></h3>
+<p>Variance can also be written as:</p>
+<div class="arithmatex">\[
+Var(X)=E[X^2]-E[X]^2
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Variance equals the expected value of <span class="arithmatex">\(X^2\)</span> minus the square of the expected value of <span class="arithmatex">\(X\)</span>.</p>
+</blockquote>
+<p>The formula is useful because it is often easier to calculate.</p>
+<p>The two forms are equivalent:</p>
+<div class="arithmatex">\[
+Var(X)=E[(X-E(X))^2]
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+Var(X)=E[X^2]-E[X]^2
+\]</div>
+<p>The first formula is more intuitive.</p>
+<p>The second formula is often more convenient for computation.</p>
+<h3 id="12-standard-deviation">12. Standard Deviation<a class="headerlink" href="#12-standard-deviation" title="Permanent link">&para;</a></h3>
+<p>Variance is often denoted:</p>
+<div class="arithmatex">\[
+\sigma^2
+\]</div>
+<p>The positive square root of variance is called the <strong>standard deviation</strong>:</p>
+<div class="arithmatex">\[
+\sigma = \sqrt{Var(X)}
+\]</div>
+<p>The difference is:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>variance</td>
+<td>average squared deviation</td>
+</tr>
+<tr>
+<td>standard deviation</td>
+<td>typical deviation in original units</td>
+</tr>
+</tbody>
+</table>
+<p>Variance uses squared units.</p>
+<p>Standard deviation returns to the original unit of measurement.</p>
+<p>For example, if <span class="arithmatex">\(X\)</span> is measured in seconds, variance is measured in squared seconds, but standard deviation is measured in seconds.</p>
+<h3 id="13-variance-of-a-bernoulli-random-variable">13. Variance of a Bernoulli Random Variable<a class="headerlink" href="#13-variance-of-a-bernoulli-random-variable" title="Permanent link">&para;</a></h3>
+<p>For a Bernoulli random variable:</p>
+<div class="arithmatex">\[
+X \in {0,1}
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(X=1)=\pi
+\]</div>
+<div class="arithmatex">\[
+P(X=0)=1-\pi
+\]</div>
+<p>We already know:</p>
+<div class="arithmatex">\[
+E(X)=\pi
+\]</div>
+<p>Using the definition:</p>
+<div class="arithmatex">\[
+Var(X)=E[(X-E(X))^2]
+\]</div>
+<p>we get:</p>
+<div class="arithmatex">\[
+Var(X)=E[(X-\pi)^2]
+\]</div>
+<p>Because <span class="arithmatex">\(X\)</span> has only two values, we sum over <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(1\)</span>:</p>
+<div class="arithmatex">\[
+Var(X)=\sum_{x \in {0,1}}(x-\pi)^2P(X=x)
+\]</div>
+<p>Now calculate each part.</p>
+<p>When:</p>
+<div class="arithmatex">\[
+x=0
+\]</div>
+<p>the squared deviation is:</p>
+<div class="arithmatex">\[
+(0-\pi)^2=\pi^2
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(X=0)=1-\pi
+\]</div>
+<p>So the first part is:</p>
+<div class="arithmatex">\[
+\pi^2(1-\pi)
+\]</div>
+<p>When:</p>
+<div class="arithmatex">\[
+x=1
+\]</div>
+<p>the squared deviation is:</p>
+<div class="arithmatex">\[
+(1-\pi)^2
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+P(X=1)=\pi
+\]</div>
+<p>So the second part is:</p>
+<div class="arithmatex">\[
+(1-\pi)^2\pi
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+Var(X)=\pi^2(1-\pi)+(1-\pi)^2\pi
+\]</div>
+<p>Factor out:</p>
+<div class="arithmatex">\[
+\pi(1-\pi)
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+Var(X)=\pi(1-\pi)[\pi+(1-\pi)]
+\]</div>
+<p>Since:</p>
+<div class="arithmatex">\[
+\pi+(1-\pi)=1
+\]</div>
+<p>we get:</p>
+<div class="arithmatex">\[
+Var(X)=\pi(1-\pi)
+\]</div>
+<p>So the variance of a Bernoulli random variable is:</p>
+<div class="arithmatex">\[
+Var(X)=\pi(1-\pi)
+\]</div>
+<h3 id="14-understanding-bernoulli-variance">14. Understanding Bernoulli Variance<a class="headerlink" href="#14-understanding-bernoulli-variance" title="Permanent link">&para;</a></h3>
+<p>The Bernoulli variance is:</p>
+<div class="arithmatex">\[
+Var(X)=\pi(1-\pi)
+\]</div>
+<p>This value depends on <span class="arithmatex">\(\pi\)</span>.</p>
+<p>If:</p>
+<div class="arithmatex">\[
+\pi=0
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+Var(X)=0(1-0)=0
+\]</div>
+<p>There is no variation because the outcome is always 0.</p>
+<p>If:</p>
+<div class="arithmatex">\[
+\pi=1
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+Var(X)=1(1-1)=0
+\]</div>
+<p>There is no variation because the outcome is always 1.</p>
+<p>If:</p>
+<div class="arithmatex">\[
+\pi=0.5
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+Var(X)=0.5(1-0.5)
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(X)=0.5 \times 0.5=0.25
+\]</div>
+<p>This is the maximum variance.</p>
+<p>The intuition is:</p>
+<div class="highlight"><pre><span></span><code>When π = 0 or π = 1, the outcome is certain.
+
+When π = 0.5, the outcome is most uncertain.
+
+So the variance is largest at π = 0.5.
+</code></pre></div>
+<h3 id="15-variance-of-a-uniform-distribution">15. Variance of a Uniform Distribution<a class="headerlink" href="#15-variance-of-a-uniform-distribution" title="Permanent link">&para;</a></h3>
+<p>For a uniform distribution on:</p>
+<div class="arithmatex">\[
+[a,b]
+\]</div>
+<p>the variance is:</p>
+<div class="arithmatex">\[
+Var(X)=\frac{(b-a)^2}{12}
+\]</div>
+<p>The width of the interval is:</p>
+<div class="arithmatex">\[
+b-a
+\]</div>
+<p>So the variance depends on how wide the interval is.</p>
+<p>If the interval is narrow, the variance is small.</p>
+<p>If the interval is wide, the variance is large.</p>
+<p>For example, suppose:</p>
+<div class="arithmatex">\[
+X \sim U(0,12)
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+Var(X)=\frac{(12-0)^2}{12}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(X)=\frac{144}{12}
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+Var(X)=12
+\]</div>
+<p>The standard deviation is:</p>
+<div class="arithmatex">\[
+\sigma=\sqrt{12}
+\]</div>
+<p>which is approximately:</p>
+<div class="arithmatex">\[
+3.46
+\]</div>
+<h3 id="16-rescaling-a-random-variable">16. Rescaling a Random Variable<a class="headerlink" href="#16-rescaling-a-random-variable" title="Permanent link">&para;</a></h3>
+<p>Suppose we define a new random variable:</p>
+<div class="arithmatex">\[
+Y=a+bX
+\]</div>
+<p>This means that <span class="arithmatex">\(Y\)</span> is a linear transformation of <span class="arithmatex">\(X\)</span>.</p>
+<p>The variance changes according to:</p>
+<div class="arithmatex">\[
+Var(Y)=b^2Var(X)
+\]</div>
+<p>The constant <span class="arithmatex">\(a\)</span> does not affect variance.</p>
+<p>Why?</p>
+<p>Because adding <span class="arithmatex">\(a\)</span> only shifts all values by the same amount.</p>
+<p>It changes the location, but not the spread.</p>
+<p>The multiplier <span class="arithmatex">\(b\)</span> does affect variance.</p>
+<p>If we multiply <span class="arithmatex">\(X\)</span> by <span class="arithmatex">\(b\)</span>, then distances from the mean are also multiplied by <span class="arithmatex">\(b\)</span>.</p>
+<p>Because variance uses squared deviations, the variance is multiplied by:</p>
+<div class="arithmatex">\[
+b^2
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(a+bX)=b^2Var(X)
+\]</div>
+<hr />
+<p><strong>Variance Under a Linear Transformation</strong></p>
+<p>Suppose we define a new random variable:</p>
+<div class="arithmatex">\[
+Y = a + bX
+\]</div>
+<p>This means that <span class="arithmatex">\(Y\)</span> is a linear transformation of <span class="arithmatex">\(X\)</span>.</p>
+<p>The variance changes according to:</p>
+<div class="arithmatex">\[
+Var(Y)=b^2Var(X)
+\]</div>
+<p>This equation means:</p>
+<ul>
+<li><span class="arithmatex">\(a\)</span> shifts the distribution left or right;</li>
+<li><span class="arithmatex">\(b\)</span> stretches or shrinks the distribution;</li>
+<li>variance measures <strong>squared distance from the mean</strong>.</li>
+</ul>
+<p>The mean of <span class="arithmatex">\(Y\)</span> is:</p>
+<div class="arithmatex">\[
+E(Y)=a+bE(X)
+\]</div>
+<p>So the deviation of <span class="arithmatex">\(Y\)</span> from its mean is:</p>
+<div class="arithmatex">\[
+Y-E(Y)
+\]</div>
+<p>Substitute <span class="arithmatex">\(Y=a+bX\)</span>:</p>
+<div class="arithmatex">\[
+Y-E(Y)=(a+bX)-(a+bE(X))
+\]</div>
+<p>The two <span class="arithmatex">\(a\)</span> terms cancel:</p>
+<div class="arithmatex">\[
+Y-E(Y)=bX-bE(X)
+\]</div>
+<p>Factor out <span class="arithmatex">\(b\)</span>:</p>
+<div class="arithmatex">\[
+Y-E(Y)=b(X-E(X))
+\]</div>
+<p>Variance squares this deviation:</p>
+<div class="arithmatex">\[
+Var(Y)=E[(Y-E(Y))^2]
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(Y)=E[[b(X-E(X))]^2]
+\]</div>
+<p>Because the whole expression is squared, <span class="arithmatex">\(b\)</span> becomes <span class="arithmatex">\(b^2\)</span>:</p>
+<div class="arithmatex">\[
+Var(Y)=E[b^2(X-E(X))^2]
+\]</div>
+<p>Since <span class="arithmatex">\(b^2\)</span> is a constant, it can be moved outside the expectation:</p>
+<div class="arithmatex">\[
+Var(Y)=b^2E[(X-E(X))^2]
+\]</div>
+<p>But:</p>
+<div class="arithmatex">\[
+E[(X-E(X))^2]=Var(X)
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+Var(Y)=b^2Var(X)
+\]</div>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>Adding a changes location, not spread.
+
+Multiplying by b changes the distance from the mean.
+
+Because variance uses squared distance, the effect of b becomes b².
+</code></pre></div>
+<hr />
+<h3 id="17-example-of-rescaling">17. Example of Rescaling<a class="headerlink" href="#17-example-of-rescaling" title="Permanent link">&para;</a></h3>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+Var(X)=4
+\]</div>
+<p>and we define:</p>
+<div class="arithmatex">\[
+Y=3+2X
+\]</div>
+<p>Here:</p>
+<div class="arithmatex">\[
+a=3
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+b=2
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+Var(Y)=2^2Var(X)
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(Y)=4 \times 4
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+Var(Y)=16
+\]</div>
+<p>The addition of 3 does not affect the variance.</p>
+<p>Only the multiplication by 2 affects the variance.</p>
+<h3 id="18-expected-value-vs-variance">18. Expected Value vs. Variance<a class="headerlink" href="#18-expected-value-vs-variance" title="Permanent link">&para;</a></h3>
+<p>Expected value and variance describe different aspects of a distribution.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>What It Measures</th>
+<th>Question Answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>expected value</td>
+<td>center</td>
+<td>Where is the distribution located?</td>
+</tr>
+<tr>
+<td>variance</td>
+<td>spread</td>
+<td>How much do values vary around the center?</td>
+</tr>
+<tr>
+<td>standard deviation</td>
+<td>spread in original units</td>
+<td>What is the typical distance from the mean?</td>
+</tr>
+</tbody>
+</table>
+<p>Two distributions can have the same expected value but different variances.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th style="text-align: right;">Mean</th>
+<th>Spread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>values close to 5</td>
+<td style="text-align: right;">5</td>
+<td>small variance</td>
+</tr>
+<tr>
+<td>values far from 5</td>
+<td style="text-align: right;">5</td>
+<td>large variance</td>
+</tr>
+</tbody>
+</table>
+<p>So the mean alone is not enough.</p>
+<p>We also need variance to understand the distribution.</p>
+<h3 id="19-linguistic-interpretation">19. Linguistic Interpretation<a class="headerlink" href="#19-linguistic-interpretation" title="Permanent link">&para;</a></h3>
+<p>In linguistic modeling, expected value and variance are useful whenever we model uncertain quantities.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Random Variable</th>
+<th>Expected Value</th>
+<th>Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reaction time</td>
+<td>average processing time</td>
+<td>variability in processing time</td>
+</tr>
+<tr>
+<td>word duration</td>
+<td>average duration</td>
+<td>variability in pronunciation</td>
+</tr>
+<tr>
+<td>number of correct responses</td>
+<td>expected accuracy</td>
+<td>variability across trials</td>
+</tr>
+<tr>
+<td>rating score</td>
+<td>average rating</td>
+<td>variability in judgments</td>
+</tr>
+<tr>
+<td>word frequency</td>
+<td>expected frequency</td>
+<td>variability across corpus samples</td>
+</tr>
+</tbody>
+</table>
+<p>For example, if <span class="arithmatex">\(X\)</span> is reaction time, then:</p>
+<div class="arithmatex">\[
+E(X)
+\]</div>
+<p>is the average reaction time.</p>
+<p>And:</p>
+<div class="arithmatex">\[
+Var(X)
+\]</div>
+<p>tells us how much reaction times vary around the average.</p>
+<p>A small variance means responses are consistent.</p>
+<p>A large variance means responses are widely spread.</p>
+<hr />
+<h3 id="20-key-terms">20. Key Terms<a class="headerlink" href="#20-key-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>expected value</td>
+<td>probability-weighted average of a random variable</td>
+</tr>
+<tr>
+<td>expectation</td>
+<td>another name for expected value</td>
+</tr>
+<tr>
+<td>mean</td>
+<td>another name for expected value</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mu\)</span></td>
+<td>common symbol for the mean</td>
+</tr>
+<tr>
+<td>variance</td>
+<td>expected squared deviation from the mean</td>
+</tr>
+<tr>
+<td>deviation</td>
+<td>distance from the mean</td>
+</tr>
+<tr>
+<td>squared deviation</td>
+<td>deviation multiplied by itself</td>
+</tr>
+<tr>
+<td>standard deviation</td>
+<td>square root of variance</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma^2\)</span></td>
+<td>common symbol for variance</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma\)</span></td>
+<td>common symbol for standard deviation</td>
+</tr>
+<tr>
+<td>rescaling</td>
+<td>transforming a random variable by <span class="arithmatex">\(Y=a+bX\)</span></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

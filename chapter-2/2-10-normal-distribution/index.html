@@ -1,0 +1,1918 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-9-expectation-variance/">
+      
+      
+        <link rel="next" href="../2-11-estimating-probability-densities/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.10 Normal Distribution - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#210-the-normal-distribution" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.10 Normal Distribution
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#210-the-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 The Normal Distribution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.10 The Normal Distribution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-why-the-normal-distribution-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why the Normal Distribution Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-two-parameters-of-the-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Two Parameters of the Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-notation-for-the-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Notation for the Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-probability-density-function-of-the-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Probability Density Function of the Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-component-1-the-normalizing-constant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Component 1: The Normalizing Constant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-component-2-the-scaling-factor-2sigma2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Component 2: The Scaling Factor \(2\sigma^2\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-component-3-the-squared-distance-x-mu2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Component 3: The Squared Distance \((x-\mu)^2\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-why-density-decreases-away-from-the-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Why Density Decreases Away from the Mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-what-does-exp-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. What Does \(\exp\) Mean?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-shape-of-the-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Shape of the Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-example-changing-the-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Example: Changing the Mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-example-changing-the-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Example: Changing the Variance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-the-cdf-of-the-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. The CDF of the Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-interval-probabilities-for-the-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Interval Probabilities for the Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-phonetics-example-f1-of-the-vowel-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Phonetics Example: F1 of the Vowel \([i]\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-the-question-in-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. The Question in the Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-why-f26705" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Why \(F(267)=0.5\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-calculating-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Calculating the Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-understanding-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Understanding the Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-standard-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Standard Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-pdf-of-the-standard-normal-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. PDF of the Standard Normal Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-why-the-standard-normal-distribution-is-useful" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Why the Standard Normal Distribution Is Useful
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Key Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.10 Normal Distribution</h1>
+
+<h2 id="210-the-normal-distribution">2.10 The Normal Distribution<a class="headerlink" href="#210-the-normal-distribution" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-the-normal-distribution-matters">1. Why the Normal Distribution Matters<a class="headerlink" href="#1-why-the-normal-distribution-matters" title="Permanent link">&para;</a></h3>
+<p>The <strong>normal distribution</strong> is one of the most important continuous probability distributions.</p>
+<p>It is often used when values cluster around a central point, with fewer values appearing far away from that center.</p>
+<p>In many fields, including linguistics, psychology, phonetics, and statistics, many measurements are often modeled with a normal distribution.</p>
+<p>Examples include:</p>
+<div class="highlight"><pre><span></span><code>reaction times
+vowel formant frequencies
+speech duration
+test scores
+rating judgments
+measurement errors
+</code></pre></div>
+<p>The normal distribution is also called the <strong>Gaussian distribution</strong>.</p>
+<p>Its shape is often described as a <strong>bell-shaped curve</strong>.</p>
+<h3 id="2-two-parameters-of-the-normal-distribution">2. Two Parameters of the Normal Distribution<a class="headerlink" href="#2-two-parameters-of-the-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>A normal distribution is characterized by two parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\mu\)</span></td>
+<td>mean / expected value</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma^2\)</span></td>
+<td>variance</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma\)</span></td>
+<td>standard deviation</td>
+</tr>
+</tbody>
+</table>
+<p>The mean <span class="arithmatex">\(\mu\)</span> controls the <strong>center</strong> of the distribution.</p>
+<p>The variance <span class="arithmatex">\(\sigma^2\)</span> controls the <strong>spread</strong> of the distribution.</p>
+<p>The standard deviation <span class="arithmatex">\(\sigma\)</span> is the square root of the variance:</p>
+<div class="arithmatex">\[
+\sigma = \sqrt{\sigma^2}
+\]</div>
+<p>So if:</p>
+<div class="arithmatex">\[
+\sigma^2 = 4
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+\sigma = 2
+\]</div>
+<h3 id="3-notation-for-the-normal-distribution">3. Notation for the Normal Distribution<a class="headerlink" href="#3-notation-for-the-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>If a random variable <span class="arithmatex">\(X\)</span> follows a normal distribution with mean <span class="arithmatex">\(\mu\)</span> and variance <span class="arithmatex">\(\sigma^2\)</span>, we write:</p>
+<div class="arithmatex">\[
+X \sim N(\mu,\sigma^2)
+\]</div>
+<p>This is read as:</p>
+<div class="highlight"><pre><span></span><code>X is normally distributed with mean μ and variance σ².
+</code></pre></div>
+<p>For example:</p>
+<div class="arithmatex">\[
+X \sim N(0,1)
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>X follows a normal distribution with mean 0 and variance 1.
+</code></pre></div>
+<h3 id="4-probability-density-function-of-the-normal-distribution">4. Probability Density Function of the Normal Distribution<a class="headerlink" href="#4-probability-density-function-of-the-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>The probability density function of the normal distribution is:</p>
+<div class="arithmatex">\[
+p(x)=\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left[
+-\frac{(x-\mu)^2}{2\sigma^2}
+\right]
+\]</div>
+<p>This formula may look intimidating at first, but it can be understood piece by piece.</p>
+<p>The formula has three main components:</p>
+<ol>
+<li>a normalizing constant;</li>
+<li>a scaling factor determined by the variance;</li>
+<li>the squared distance of <span class="arithmatex">\(x\)</span> from the mean.</li>
+</ol>
+<h3 id="5-component-1-the-normalizing-constant">5. Component 1: The Normalizing Constant<a class="headerlink" href="#5-component-1-the-normalizing-constant" title="Permanent link">&para;</a></h3>
+<p>The first part is:</p>
+<div class="arithmatex">\[
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\]</div>
+<p>This is the <strong>normalizing constant</strong>.</p>
+<p>Its job is to make sure that the total area under the density curve equals 1.</p>
+<p>For any probability density function, we need:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x)dx = 1
+\]</div>
+<p>So this constant makes the normal distribution a proper probability distribution.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>The normalizing constant adjusts the height of the curve
+so that the total area under the curve is exactly 1.
+</code></pre></div>
+<h3 id="6-component-2-the-scaling-factor-2sigma2">6. Component 2: The Scaling Factor <span class="arithmatex">\(2\sigma^2\)</span><a class="headerlink" href="#6-component-2-the-scaling-factor-2sigma2" title="Permanent link">&para;</a></h3>
+<p>Inside the exponential part, we have:</p>
+<div class="arithmatex">\[
+2\sigma^2
+\]</div>
+<p>This appears in the denominator:</p>
+<div class="arithmatex">\[
+-\frac{(x-\mu)^2}{2\sigma^2}
+\]</div>
+<p>The term <span class="arithmatex">\(\sigma^2\)</span> is the variance.</p>
+<p>It controls how widely spread out the distribution is.</p>
+<p>If <span class="arithmatex">\(\sigma^2\)</span> is large, the denominator is large. This makes the negative exponent smaller in size, so the density decreases more slowly as <span class="arithmatex">\(x\)</span> moves away from the mean.</p>
+<p>The result is a wider and flatter curve.</p>
+<p>If <span class="arithmatex">\(\sigma^2\)</span> is small, the denominator is small. This makes the negative exponent larger in size, so the density decreases more quickly as <span class="arithmatex">\(x\)</span> moves away from the mean.</p>
+<p>The result is a narrower and taller curve.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>Large variance → wide, flat normal curve
+
+Small variance → narrow, tall normal curve
+</code></pre></div>
+<h3 id="7-component-3-the-squared-distance-x-mu2">7. Component 3: The Squared Distance <span class="arithmatex">\((x-\mu)^2\)</span><a class="headerlink" href="#7-component-3-the-squared-distance-x-mu2" title="Permanent link">&para;</a></h3>
+<p>The numerator inside the exponential is:</p>
+<div class="arithmatex">\[
+(x-\mu)^2
+\]</div>
+<p>This measures how far <span class="arithmatex">\(x\)</span> is from the mean <span class="arithmatex">\(\mu\)</span>.</p>
+<p>The expression:</p>
+<div class="arithmatex">\[
+x-\mu
+\]</div>
+<p>is the distance from <span class="arithmatex">\(x\)</span> to the mean.</p>
+<p>The expression:</p>
+<div class="arithmatex">\[
+(x-\mu)^2
+\]</div>
+<p>is the squared distance.</p>
+<p>Because it is squared, values above and below the mean are treated symmetrically.</p>
+<p>For example, suppose:</p>
+<div class="arithmatex">\[
+\mu=0
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+x=2
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+x=-2
+\]</div>
+<p>are equally far from the mean.</p>
+<p>Both have squared distance:</p>
+<div class="arithmatex">\[
+(2-0)^2=4
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+(-2-0)^2=4
+\]</div>
+<p>So the normal distribution is symmetric around its mean.</p>
+<h3 id="8-why-density-decreases-away-from-the-mean">8. Why Density Decreases Away from the Mean<a class="headerlink" href="#8-why-density-decreases-away-from-the-mean" title="Permanent link">&para;</a></h3>
+<p>The exponent in the normal distribution is:</p>
+<div class="arithmatex">\[
+-\frac{(x-\mu)^2}{2\sigma^2}
+\]</div>
+<p>The negative sign is important.</p>
+<p>When <span class="arithmatex">\(x\)</span> is close to <span class="arithmatex">\(\mu\)</span>, the squared distance is small.</p>
+<p>So the exponent is close to 0.</p>
+<p>Since:</p>
+<div class="arithmatex">\[
+\exp(0)=1
+\]</div>
+<p>the density is high near the mean.</p>
+<p>When <span class="arithmatex">\(x\)</span> is far from <span class="arithmatex">\(\mu\)</span>, the squared distance is large.</p>
+<p>Then the exponent becomes a large negative number.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+\exp(-4)
+\]</div>
+<p>is much smaller than:</p>
+<div class="arithmatex">\[
+\exp(-1)
+\]</div>
+<p>So the density gets smaller as <span class="arithmatex">\(x\)</span> moves farther away from the mean.</p>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>The farther x is from the mean,
+the lower its probability density becomes.
+</code></pre></div>
+<h3 id="9-what-does-exp-mean">9. What Does <span class="arithmatex">\(\exp\)</span> Mean?<a class="headerlink" href="#9-what-does-exp-mean" title="Permanent link">&para;</a></h3>
+<p>The expression:</p>
+<div class="arithmatex">\[
+\exp[x]
+\]</div>
+<p>means:</p>
+<div class="arithmatex">\[
+e^x
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+\exp\left[
+-\frac{(x-\mu)^2}{2\sigma^2}
+\right]
+\]</div>
+<p>means:</p>
+<div class="arithmatex">\[
+e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+\]</div>
+<p>The notation <span class="arithmatex">\(\exp[\cdot]\)</span> is often used when the exponent is long or complex.</p>
+<p>It makes the formula easier to read.</p>
+<h3 id="10-shape-of-the-normal-distribution">10. Shape of the Normal Distribution<a class="headerlink" href="#10-shape-of-the-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>The normal distribution has several important shape properties.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bell-shaped</td>
+<td>highest in the middle, lower at the sides</td>
+</tr>
+<tr>
+<td>symmetric</td>
+<td>left and right sides mirror each other</td>
+</tr>
+<tr>
+<td>centered at <span class="arithmatex">\(\mu\)</span></td>
+<td>the peak is at the mean</td>
+</tr>
+<tr>
+<td>spread controlled by <span class="arithmatex">\(\sigma^2\)</span></td>
+<td>larger variance means wider curve</td>
+</tr>
+<tr>
+<td>total area equals 1</td>
+<td>it is a proper probability density</td>
+</tr>
+</tbody>
+</table>
+<p>The mean determines where the curve is located.</p>
+<p>The variance determines how spread out the curve is.</p>
+<h3 id="11-example-changing-the-mean">11. Example: Changing the Mean<a class="headerlink" href="#11-example-changing-the-mean" title="Permanent link">&para;</a></h3>
+<p>Suppose we compare two normal distributions:</p>
+<div class="arithmatex">\[
+X_1 \sim N(0,1)
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+X_2 \sim N(2,1)
+\]</div>
+<p>They have the same variance:</p>
+<div class="arithmatex">\[
+\sigma^2=1
+\]</div>
+<p>but different means:</p>
+<div class="arithmatex">\[
+\mu=0
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+\mu=2
+\]</div>
+<p>The second distribution has the same shape as the first one, but it is shifted to the right.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>Changing μ moves the curve left or right.
+</code></pre></div>
+<h3 id="12-example-changing-the-variance">12. Example: Changing the Variance<a class="headerlink" href="#12-example-changing-the-variance" title="Permanent link">&para;</a></h3>
+<p>Suppose we compare:</p>
+<div class="arithmatex">\[
+X_1 \sim N(0,1)
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+X_2 \sim N(0,2)
+\]</div>
+<p>They have the same mean:</p>
+<div class="arithmatex">\[
+\mu=0
+\]</div>
+<p>but different variances.</p>
+<p>The distribution with variance 2 is more spread out.</p>
+<p>Now compare:</p>
+<div class="arithmatex">\[
+X_3 \sim N(0,0.5)
+\]</div>
+<p>This distribution has smaller variance, so it is narrower and taller.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>Changing σ² changes the spread of the curve.
+</code></pre></div>
+<h3 id="13-the-cdf-of-the-normal-distribution">13. The CDF of the Normal Distribution<a class="headerlink" href="#13-the-cdf-of-the-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>The cumulative distribution function, or CDF, is:</p>
+<div class="arithmatex">\[
+F(x)=P(X \le x)
+\]</div>
+<p>For a continuous random variable, it is calculated as:</p>
+<div class="arithmatex">\[
+F(x)=\int_{-\infty}^{x}p(t)dt
+\]</div>
+<p>For the normal distribution, the CDF does not have a simple closed-form expression.</p>
+<p>This means:</p>
+<blockquote>
+<p>We usually cannot write the normal CDF as a simple formula using elementary functions.</p>
+</blockquote>
+<p>Instead, we calculate it numerically.</p>
+<p>Most statistical software can compute normal CDF values.</p>
+<p>Examples include:</p>
+<div class="highlight"><pre><span></span><code>R
+Python
+Excel
+SPSS
+JASP
+Jamovi
+</code></pre></div>
+<h3 id="14-interval-probabilities-for-the-normal-distribution">14. Interval Probabilities for the Normal Distribution<a class="headerlink" href="#14-interval-probabilities-for-the-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>For a continuous random variable, probability is calculated over intervals.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(a \le X \le b)
+\]</div>
+<p>For the normal distribution, this is:</p>
+<div class="arithmatex">\[
+P(a \le X \le b)=\int_a^b p(x)dx
+\]</div>
+<p>Using the CDF, we can write:</p>
+<div class="arithmatex">\[
+P(a \le X \le b)=F(b)-F(a)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The probability that <span class="arithmatex">\(X\)</span> falls between <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> is the cumulative probability up to <span class="arithmatex">\(b\)</span> minus the cumulative probability up to <span class="arithmatex">\(a\)</span>.</p>
+</blockquote>
+<h3 id="15-phonetics-example-f1-of-the-vowel-i">15. Phonetics Example: F1 of the Vowel <span class="arithmatex">\([i]\)</span><a class="headerlink" href="#15-phonetics-example-f1-of-the-vowel-i" title="Permanent link">&para;</a></h3>
+<p>Levy gives an example from phonetics.</p>
+<p>Suppose we record an adult male native speaker of American English pronouncing the vowel:</p>
+<div class="arithmatex">\[
+[i]
+\]</div>
+<p>The F1 formant frequency of this vowel may be modeled as normally distributed with:</p>
+<div class="arithmatex">\[
+\mu=267
+\]</div>
+<p>and standard deviation:</p>
+<div class="arithmatex">\[
+\sigma=36.9
+\]</div>
+<p>So we can write:</p>
+<div class="arithmatex">\[
+F1 \sim N(267,36.9^2)
+\]</div>
+<p>Here:</p>
+<ul>
+<li><span class="arithmatex">\(267\)</span> Hz is the mean F1 frequency;</li>
+<li><span class="arithmatex">\(36.9\)</span> Hz is the standard deviation;</li>
+<li><span class="arithmatex">\(36.9^2\)</span> is the variance.</li>
+</ul>
+<h3 id="16-the-question-in-the-example">16. The Question in the Example<a class="headerlink" href="#16-the-question-in-the-example" title="Permanent link">&para;</a></h3>
+<p>The question is:</p>
+<blockquote>
+<p>What is the probability that the F1 frequency falls between 225 Hz and 267 Hz?</p>
+</blockquote>
+<p>In mathematical form:</p>
+<div class="arithmatex">\[
+P(225 \le F1 \le 267)
+\]</div>
+<p>Because <span class="arithmatex">\(F1\)</span> is continuous, we compute this probability using an integral:</p>
+<div class="arithmatex">\[
+P(225 \le F1 \le 267)=\int_{225}^{267}p(x)dx
+\]</div>
+<p>Using the CDF:</p>
+<div class="arithmatex">\[
+P(225 \le F1 \le 267)=F(267)-F(225)
+\]</div>
+<h3 id="17-why-f26705">17. Why <span class="arithmatex">\(F(267)=0.5\)</span><a class="headerlink" href="#17-why-f26705" title="Permanent link">&para;</a></h3>
+<p>The normal distribution is symmetric around its mean.</p>
+<p>Here the mean is:</p>
+<div class="arithmatex">\[
+\mu=267
+\]</div>
+<p>So exactly half of the probability is below 267, and half is above 267.</p>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+F(267)=0.5
+\]</div>
+<p>This is true for any normal distribution:</p>
+<div class="arithmatex">\[
+F(\mu)=0.5
+\]</div>
+<p>because the mean is the center of the symmetric distribution.</p>
+<h3 id="18-calculating-the-example">18. Calculating the Example<a class="headerlink" href="#18-calculating-the-example" title="Permanent link">&para;</a></h3>
+<p>We want:</p>
+<div class="arithmatex">\[
+P(225 \le F1 \le 267)
+\]</div>
+<p>Using the CDF:</p>
+<div class="arithmatex">\[
+P(225 \le F1 \le 267)=F(267)-F(225)
+\]</div>
+<p>From statistical software:</p>
+<div class="arithmatex">\[
+F(267)=0.5
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+F(225)=0.12
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(225 \le F1 \le 267)=0.5-0.12
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+P(225 \le F1 \le 267)=0.38
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>There is a 38% probability that the F1 frequency falls between 225 Hz and 267 Hz.</p>
+</blockquote>
+<h3 id="19-understanding-the-result">19. Understanding the Result<a class="headerlink" href="#19-understanding-the-result" title="Permanent link">&para;</a></h3>
+<p>The interval:</p>
+<div class="arithmatex">\[
+[225,267]
+\]</div>
+<p>is below the mean but not extremely far below it.</p>
+<p>Because the mean is:</p>
+<div class="arithmatex">\[
+267
+\]</div>
+<p>and the standard deviation is:</p>
+<div class="arithmatex">\[
+36.9
+\]</div>
+<p>the lower bound 225 is about:</p>
+<div class="arithmatex">\[
+267-225=42
+\]</div>
+<p>Hz below the mean.</p>
+<p>This is a little more than one standard deviation:</p>
+<div class="arithmatex">\[
+\frac{42}{36.9}\approx 1.14
+\]</div>
+<p>So the interval from 225 to 267 covers the region from about 1.14 standard deviations below the mean up to the mean.</p>
+<p>That region contains about 38% of the distribution.</p>
+<h3 id="20-standard-normal-distribution">20. Standard Normal Distribution<a class="headerlink" href="#20-standard-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>A normal distribution with mean 0 and variance 1 is called the <strong>standard normal distribution</strong>.</p>
+<p>It is written as:</p>
+<div class="arithmatex">\[
+X \sim N(0,1)
+\]</div>
+<p>A random variable following this distribution is called a <strong>standard normal random variable</strong>.</p>
+<p>For the standard normal distribution:</p>
+<div class="arithmatex">\[
+\mu=0
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+\sigma^2=1
+\]</div>
+<p>Since:</p>
+<div class="arithmatex">\[
+\sigma^2=1
+\]</div>
+<p>we also have:</p>
+<div class="arithmatex">\[
+\sigma=1
+\]</div>
+<h3 id="21-pdf-of-the-standard-normal-distribution">21. PDF of the Standard Normal Distribution<a class="headerlink" href="#21-pdf-of-the-standard-normal-distribution" title="Permanent link">&para;</a></h3>
+<p>The normal PDF is:</p>
+<div class="arithmatex">\[
+p(x)=\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left[
+-\frac{(x-\mu)^2}{2\sigma^2}
+\right]
+\]</div>
+<p>For the standard normal distribution:</p>
+<div class="arithmatex">\[
+\mu=0
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+\sigma^2=1
+\]</div>
+<p>Substitute these values into the formula:</p>
+<div class="arithmatex">\[
+p(x)=\frac{1}{\sqrt{2\pi}}
+\exp\left[
+-\frac{x^2}{2}
+\right]
+\]</div>
+<p>This can also be written as:</p>
+<div class="arithmatex">\[
+p(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}
+\]</div>
+<h3 id="22-why-the-standard-normal-distribution-is-useful">22. Why the Standard Normal Distribution Is Useful<a class="headerlink" href="#22-why-the-standard-normal-distribution-is-useful" title="Permanent link">&para;</a></h3>
+<p>The standard normal distribution is useful because any normal random variable can be converted into a standard normal random variable.</p>
+<p>If:</p>
+<div class="arithmatex">\[
+X \sim N(\mu,\sigma^2)
+\]</div>
+<p>then we can define:</p>
+<div class="arithmatex">\[
+Z=\frac{X-\mu}{\sigma}
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+Z \sim N(0,1)
+\]</div>
+<p>This process is called <strong>standardization</strong>.</p>
+<p>It tells us how many standard deviations a value is from the mean.</p>
+<p>For example, if:</p>
+<div class="arithmatex">\[
+X=225
+\]</div>
+<div class="arithmatex">\[
+\mu=267
+\]</div>
+<div class="arithmatex">\[
+\sigma=36.9
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+Z=\frac{225-267}{36.9}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Z=\frac{-42}{36.9}
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+Z\approx -1.14
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>225 Hz is about 1.14 standard deviations below the mean.</p>
+</blockquote>
+<h3 id="23-key-terms">23. Key Terms<a class="headerlink" href="#23-key-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normal distribution</td>
+<td>continuous bell-shaped distribution</td>
+</tr>
+<tr>
+<td>Gaussian distribution</td>
+<td>another name for the normal distribution</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mu\)</span></td>
+<td>mean / expected value</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma^2\)</span></td>
+<td>variance</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma\)</span></td>
+<td>standard deviation</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>probability density function</td>
+</tr>
+<tr>
+<td>CDF</td>
+<td>cumulative distribution function</td>
+</tr>
+<tr>
+<td>normalizing constant</td>
+<td>factor that makes total area equal to 1</td>
+</tr>
+<tr>
+<td>exponential function</td>
+<td>function involving <span class="arithmatex">\(e^x\)</span></td>
+</tr>
+<tr>
+<td>standard normal distribution</td>
+<td>normal distribution with mean 0 and variance 1</td>
+</tr>
+<tr>
+<td>standardization</td>
+<td>converting a normal variable to standard normal form</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(Z\)</span>-score</td>
+<td>number of standard deviations from the mean</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

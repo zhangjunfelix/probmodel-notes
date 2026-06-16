@@ -1,0 +1,2485 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../3-2-marginalization/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>3.1 Joint Probability - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#31-joint-probability-mass-and-density-functions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.1 Joint Probability
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-2/" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-from-univariate-to-multivariate-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. From Univariate to Multivariate Probability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-we-need-joint-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why We Need Joint Distributions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-basic-idea-of-a-joint-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Basic Idea of a Joint Distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-joint-probability-mass-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Joint Probability Mass Function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-a-simple-discrete-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. A Simple Discrete Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-joint-probability-density-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Joint Probability Density Function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-continuous-joint-probability-as-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Continuous Joint Probability as Volume
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-does-volume-under-the-surface-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Does “Volume Under the Surface” Mean?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-general-notation-for-joint-densities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. General Notation for Joint Densities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reading-the-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reading the Notation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-discrete-continuous-and-mixed-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Discrete, Continuous, and Mixed Cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-joint-cumulative-distribution-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Joint Cumulative Distribution Function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-meaning-of-the-joint-cdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Meaning of the Joint CDF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-visual-intuition-for-the-joint-cdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Visual Intuition for the Joint CDF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-probability-of-a-rectangular-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Probability of a Rectangular Region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-help-probability-of-a-rectangular-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual Help: Probability of a Rectangular Region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-the-rectangle-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. The Rectangle Formula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-why-the-rectangle-formula-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Why the Rectangle Formula Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-visual-explanation-of-inclusion-and-exclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Visual Explanation of Inclusion and Exclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-connection-to-the-one-dimensional-cdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Connection to the One-Dimensional CDF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-general-rectangle-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. General Rectangle Formula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-vowel-formant-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Vowel Formant Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-joint-probability-and-linguistic-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Joint Probability and Linguistic Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-connection-to-rsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Connection to RSA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-important-distinction-joint-vs-conditional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Important Distinction: Joint vs. Conditional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-important-distinction-joint-vs-marginal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Important Distinction: Joint vs. Marginal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="31-joint-probability-mass-and-density-functions">3.1 Joint Probability Mass and Density Functions<a class="headerlink" href="#31-joint-probability-mass-and-density-functions" title="Permanent link">&para;</a></h1>
+<h3 id="1-from-univariate-to-multivariate-probability">1. From Univariate to Multivariate Probability<a class="headerlink" href="#1-from-univariate-to-multivariate-probability" title="Permanent link">&para;</a></h3>
+<p>In Chapter 2, we mainly studied <strong>univariate probability</strong>.</p>
+<p>This means that we considered <strong>one random variable</strong> at a time.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>X = the F1 value of a vowel
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>X = the number of times a word appears
+</code></pre></div>
+<p>A random variable maps outcomes in a sample space to real numbers:</p>
+<div class="arithmatex">\[
+X:\Omega \rightarrow \mathbb{R}
+\]</div>
+<p>But sometimes one number is not enough.</p>
+<p>For example, a vowel is often described by more than one acoustic measurement.</p>
+<p>We may need both:</p>
+<div class="highlight"><pre><span></span><code>F1 = first formant
+
+F2 = second formant
+</code></pre></div>
+<p>So instead of one random variable, we need two random variables:</p>
+<div class="arithmatex">\[
+X = F1
+\]</div>
+<div class="arithmatex">\[
+Y = F2
+\]</div>
+<p>Now we are interested in the probability of two values together.</p>
+<p>This leads to <strong>joint probability</strong>.</p>
+<h3 id="2-why-we-need-joint-distributions">2. Why We Need Joint Distributions<a class="headerlink" href="#2-why-we-need-joint-distributions" title="Permanent link">&para;</a></h3>
+<p>Suppose we study the vowel /æ/.</p>
+<p>A single vowel token may have:</p>
+<div class="highlight"><pre><span></span><code>F1 = 700 Hz
+
+F2 = 1700 Hz
+</code></pre></div>
+<p>The vowel is not fully described by F1 alone.</p>
+<p>It is also not fully described by F2 alone.</p>
+<p>We want to ask questions such as:</p>
+<div class="highlight"><pre><span></span><code>What is the probability that F1 is around 700 Hz
+and F2 is around 1700 Hz?
+</code></pre></div>
+<p>This is a question about the <strong>joint behavior</strong> of two variables.</p>
+<p>So we need a probability distribution over pairs of values:</p>
+<div class="arithmatex">\[
+(X,Y)
+\]</div>
+<p>instead of just one value:</p>
+<div class="arithmatex">\[
+X
+\]</div>
+<h3 id="3-basic-idea-of-a-joint-distribution">3. Basic Idea of a Joint Distribution<a class="headerlink" href="#3-basic-idea-of-a-joint-distribution" title="Permanent link">&para;</a></h3>
+<p>A <strong>joint distribution</strong> describes how two or more random variables behave together.</p>
+<p>For two random variables <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, the joint distribution tells us probabilities for combinations such as:</p>
+<div class="arithmatex">\[
+X=x,\quad Y=y
+\]</div>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>X = F1
+
+Y = F2
+</code></pre></div>
+<p>Then the joint distribution describes values like:</p>
+<div class="highlight"><pre><span></span><code>F1 = 500 Hz and F2 = 1000 Hz
+
+F1 = 600 Hz and F2 = 1200 Hz
+
+F1 = 700 Hz and F2 = 1500 Hz
+</code></pre></div>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>A joint distribution is a probability distribution over combinations of values.
+</code></pre></div>
+<h3 id="4-joint-probability-mass-function">4. Joint Probability Mass Function<a class="headerlink" href="#4-joint-probability-mass-function" title="Permanent link">&para;</a></h3>
+<p>If all random variables are <strong>discrete</strong>, we use a <strong>joint probability mass function</strong>.</p>
+<p>For two discrete random variables <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, we write:</p>
+<div class="arithmatex">\[
+P(X=x,Y=y)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>the probability that X equals x and Y equals y
+</code></pre></div>
+<p>For example, suppose:</p>
+<div class="highlight"><pre><span></span><code>X = syntactic role of the first noun phrase
+
+Y = syntactic role of the second noun phrase
+</code></pre></div>
+<p>Then we might ask:</p>
+<div class="arithmatex">\[
+P(X=\text{subject},Y=\text{object})
+\]</div>
+<p>This is a joint probability because it concerns two variables at the same time.</p>
+<h3 id="5-a-simple-discrete-example">5. A Simple Discrete Example<a class="headerlink" href="#5-a-simple-discrete-example" title="Permanent link">&para;</a></h3>
+<p>Suppose we toss two coins.</p>
+<p>Let:</p>
+<div class="highlight"><pre><span></span><code>X = outcome of the first coin
+
+Y = outcome of the second coin
+</code></pre></div>
+<p>Each variable can take two values:</p>
+<div class="highlight"><pre><span></span><code>H = heads
+
+T = tails
+</code></pre></div>
+<p>The possible joint outcomes are:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(X\)</span></th>
+<th><span class="arithmatex">\(Y\)</span></th>
+<th>Joint outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td>H</td>
+<td><span class="arithmatex">\((H,H)\)</span></td>
+</tr>
+<tr>
+<td>H</td>
+<td>T</td>
+<td><span class="arithmatex">\((H,T)\)</span></td>
+</tr>
+<tr>
+<td>T</td>
+<td>H</td>
+<td><span class="arithmatex">\((T,H)\)</span></td>
+</tr>
+<tr>
+<td>T</td>
+<td>T</td>
+<td><span class="arithmatex">\((T,T)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>If the coins are fair, then:</p>
+<div class="arithmatex">\[
+P(X=H,Y=H)=\frac{1}{4}
+\]</div>
+<div class="arithmatex">\[
+P(X=H,Y=T)=\frac{1}{4}
+\]</div>
+<div class="arithmatex">\[
+P(X=T,Y=H)=\frac{1}{4}
+\]</div>
+<div class="arithmatex">\[
+P(X=T,Y=T)=\frac{1}{4}
+\]</div>
+<p>This whole table is a joint probability mass function.</p>
+<h3 id="6-joint-probability-density-function">6. Joint Probability Density Function<a class="headerlink" href="#6-joint-probability-density-function" title="Permanent link">&para;</a></h3>
+<p>If all random variables are <strong>continuous</strong>, we use a <strong>joint probability density function</strong>.</p>
+<p>For two continuous random variables <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, we write:</p>
+<div class="arithmatex">\[
+p(X=x,Y=y)
+\]</div>
+<p>or simply:</p>
+<div class="arithmatex">\[
+p(x,y)
+\]</div>
+<p>This is called a <strong>joint density</strong>.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>X = F1 of a vowel
+
+Y = F2 of a vowel
+</code></pre></div>
+<p>Then:</p>
+<div class="arithmatex">\[
+p(x,y)
+\]</div>
+<p>describes the density around the point:</p>
+<div class="arithmatex">\[
+(F1=x,F2=y)
+\]</div>
+<p>Important:</p>
+<div class="highlight"><pre><span></span><code>For continuous variables, p(x,y) is density, not direct probability.
+</code></pre></div>
+<p>So:</p>
+<div class="arithmatex">\[
+p(500,1000)
+\]</div>
+<p>is not the probability that:</p>
+<div class="arithmatex">\[
+F1=500,\quad F2=1000
+\]</div>
+<p>Rather, it is the density at that point.</p>
+<p>To get probability, we need an area or region.</p>
+<h3 id="7-continuous-joint-probability-as-volume">7. Continuous Joint Probability as Volume<a class="headerlink" href="#7-continuous-joint-probability-as-volume" title="Permanent link">&para;</a></h3>
+<p>For one continuous variable, probability is area under a curve.</p>
+<p>For two continuous variables, probability is volume under a surface.</p>
+<p>One variable:</p>
+<div class="highlight"><pre><span></span><code>probability = area under density curve
+</code></pre></div>
+<p>Two variables:</p>
+<div class="highlight"><pre><span></span><code>probability = volume under density surface
+</code></pre></div>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(480 \le X \le 530,\ 940 \le Y \le 1020)
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>the probability that X is between 480 and 530
+and Y is between 940 and 1020
+</code></pre></div>
+<p>This probability corresponds to the volume under the joint density surface over that rectangular region.</p>
+<hr />
+<h3 id="what-does-volume-under-the-surface-mean">What Does “Volume Under the Surface” Mean?<a class="headerlink" href="#what-does-volume-under-the-surface-mean" title="Permanent link">&para;</a></h3>
+<p>For two continuous variables, we have:</p>
+<div class="arithmatex">\[
+X = F1
+\]</div>
+<div class="arithmatex">\[
+Y = F2
+\]</div>
+<p>The joint density is:</p>
+<div class="arithmatex">\[
+p(x,y)
+\]</div>
+<p>This means that every point <span class="arithmatex">\((x,y)\)</span> has a <strong>density height</strong>.</p>
+<p>So the graph has three dimensions:</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X\)</span> axis</td>
+<td>value of <span class="arithmatex">\(X\)</span>, for example F1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(Y\)</span> axis</td>
+<td>value of <span class="arithmatex">\(Y\)</span>, for example F2</td>
+</tr>
+<tr>
+<td>height</td>
+<td>density value <span class="arithmatex">\(p(x,y)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>So we can imagine the joint density as a surface above the <span class="arithmatex">\(X\)</span>-<span class="arithmatex">\(Y\)</span> plane:</p>
+<div class="highlight"><pre><span></span><code>                 height = p(x,y)
+                       ^
+                       |
+                       |          density surface
+                       |             /\
+                       |            /  \
+                       |           /    \
+                       |          /      \
+                       |_________/________\________ X
+                      /
+                     /
+                    Y
+````
+
+Now suppose we want:
+
+$$
+P(480 \le X \le 530,\ 940 \le Y \le 1020)
+$$
+
+This first selects a rectangle on the bottom plane:
+
+```text 
+Bottom X-Y plane:
+
+        Y
+        ^
+1020 ---|       +---------+
+        |       | target  |
+ 940 ---|-------+---------+
+        |
+        +-------|---------|----&gt; X
+               480       530
+</code></pre></div>
+<p>But probability is not just this flat rectangle.</p>
+<p>We must look at the density surface <strong>above</strong> this rectangle.</p>
+<p>Imagine lifting the rectangle upward until it reaches the density surface.
+The space between the rectangle and the surface is the <strong>volume</strong>.</p>
+<div class="highlight"><pre><span></span><code>                 height = p(x,y)
+                       ^
+                       |
+                       |          density surface
+                       |             /\
+                       |            /██\
+                       |           /████\
+                       |          /██████\
+                       |_________/████████\________ X
+                      /          ████████
+                     /          ████████
+                    Y          target rectangle
+</code></pre></div>
+<p>The shaded block-like region is the probability.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+P(480 \le X \le 530,\ 940 \le Y \le 1020)
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>the total density above the rectangle where <span class="arithmatex">\(480 \le X \le 530\)</span> and <span class="arithmatex">\(940 \le Y \le 1020\)</span>.</p>
+</blockquote>
+<p>Mathematically:</p>
+<div class="arithmatex">\[
+P(480 \le X \le 530,\ 940 \le Y \le 1020) =
+\int_{480}^{530}
+\int_{940}^{1020}
+p(x,y) dy dx
+\]</div>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>area of the base rectangle
+×
+density height above that rectangle
+=
+probability volume
+</code></pre></div>
+<p>If the density is roughly constant over the rectangle, we can think approximately:</p>
+<div class="arithmatex">\[
+\text{probability}
+\approx
+\text{base area}
+\times
+\text{average density height}
+\]</div>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>If the base rectangle is wide and the density is high,
+the volume is large.
+
+If the base rectangle is small or the density is low,
+the volume is small.
+</code></pre></div>
+<p>A useful analogy is a small box:</p>
+<div class="highlight"><pre><span></span><code>             density height
+                  ↑
+                  |
+              +-------+
+             /       /|
+            /       / |
+           +-------+  |
+           |       |  |
+           |       |  |
+           |       | /
+           +-------+
+        base rectangle
+</code></pre></div>
+<p>The <strong>bottom</strong> of the box is the region of <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> values.</p>
+<p>The <strong>height</strong> of the box is density.</p>
+<p>The <strong>volume</strong> of the box is probability.</p>
+<p>So:</p>
+<div class="highlight"><pre><span></span><code>one variable:
+probability = area under a curve
+
+two variables:
+probability = volume under a surface
+</code></pre></div>
+<!--
+![Continuous Joint Probability as Volume](../assets/images/jointprobasvolume.png)
+-->
+
+<p align="center">
+  <img src="../assets/images/jointprobasvolume.png" alt="Continuous Joint Probability as Volume" width="600px">
+</p>
+
+<p><strong>Continuous Joint Probability as Volume(GPT5.5)</strong></p>
+<hr />
+<h3 id="8-general-notation-for-joint-densities">8. General Notation for Joint Densities<a class="headerlink" href="#8-general-notation-for-joint-densities" title="Permanent link">&para;</a></h3>
+<p>For several random variables:</p>
+<div class="arithmatex">\[
+X_1,X_2,\ldots,X_N
+\]</div>
+<p>the joint density can be written as:</p>
+<div class="arithmatex">\[
+p(X_1=x_1,X_2=x_2,\ldots,X_N=x_N)
+\]</div>
+<p>For short, we often write:</p>
+<div class="arithmatex">\[
+p(x_1,x_2,\ldots,x_N)
+\]</div>
+<p>This shorter notation is common because the random variables are usually clear from context.</p>
+<p>For two variables, this becomes:</p>
+<div class="arithmatex">\[
+p(X=x,Y=y)
+\]</div>
+<p>or simply:</p>
+<div class="arithmatex">\[
+p(x,y)
+\]</div>
+<p>For three variables, this becomes:</p>
+<div class="arithmatex">\[
+p(X=x,Y=y,Z=z)
+\]</div>
+<p>or simply:</p>
+<div class="arithmatex">\[
+p(x,y,z)
+\]</div>
+<h3 id="9-reading-the-notation">9. Reading the Notation<a class="headerlink" href="#9-reading-the-notation" title="Permanent link">&para;</a></h3>
+<p>The expression:</p>
+<div class="arithmatex">\[
+p(X_1=x_1,X_2=x_2,\ldots,X_N=x_N)
+\]</div>
+<p>can be read as:</p>
+<div class="highlight"><pre><span></span><code>the joint probability or density
+that X1 takes value x1,
+X2 takes value x2,
+and so on
+</code></pre></div>
+<p>The expression:</p>
+<div class="arithmatex">\[
+p(x_1,x_2,\ldots,x_N)
+\]</div>
+<p>is a shorter way to say the same thing.</p>
+<p>The difference is only notational.</p>
+<p>Long version:</p>
+<div class="arithmatex">\[
+p(X_1=x_1,X_2=x_2)
+\]</div>
+<p>Short version:</p>
+<div class="arithmatex">\[
+p(x_1,x_2)
+\]</div>
+<h3 id="10-discrete-continuous-and-mixed-cases">10. Discrete, Continuous, and Mixed Cases<a class="headerlink" href="#10-discrete-continuous-and-mixed-cases" title="Permanent link">&para;</a></h3>
+<p>There are three common cases.</p>
+<table>
+<thead>
+<tr>
+<th>Type of variables</th>
+<th>Function</th>
+<th>How to get probabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all discrete</td>
+<td>joint PMF</td>
+<td>sum probabilities</td>
+</tr>
+<tr>
+<td>all continuous</td>
+<td>joint PDF</td>
+<td>integrate density</td>
+</tr>
+<tr>
+<td>mixed discrete and continuous</td>
+<td>joint density</td>
+<td>sum over discrete dimensions and integrate over continuous dimensions</td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Discrete + discrete:
+sum over possible values.
+
+Continuous + continuous:
+integrate over regions.
+
+Discrete + continuous:
+sum over the discrete part and integrate over the continuous part.
+</code></pre></div>
+<p>In many discussions, Levy uses the term <strong>joint density</strong> broadly.</p>
+<p>This can include both probability mass functions and probability density functions, depending on the variables involved.</p>
+<h3 id="11-joint-cumulative-distribution-function">11. Joint Cumulative Distribution Function<a class="headerlink" href="#11-joint-cumulative-distribution-function" title="Permanent link">&para;</a></h3>
+<p>For a single random variable, the cumulative distribution function is:</p>
+<div class="arithmatex">\[
+F(x)=P(X\le x)
+\]</div>
+<p>This gives the probability that <span class="arithmatex">\(X\)</span> falls at or below <span class="arithmatex">\(x\)</span>.</p>
+<p>For multiple random variables, we use the <strong>joint cumulative distribution function</strong>.</p>
+<p>For two variables:</p>
+<div class="arithmatex">\[
+F(x,y)=P(X\le x,Y\le y)
+\]</div>
+<p>For many variables:</p>
+<div class="arithmatex">\[
+F(x_1,\ldots,x_N)=P(X_1\le x_1,\ldots,X_N\le x_N)
+\]</div>
+<p>This is the probability that all variables fall below their specified values.</p>
+<h3 id="12-meaning-of-the-joint-cdf">12. Meaning of the Joint CDF<a class="headerlink" href="#12-meaning-of-the-joint-cdf" title="Permanent link">&para;</a></h3>
+<p>For two variables:</p>
+<div class="arithmatex">\[
+F(x,y)=P(X\le x,Y\le y)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>X is at or below x
+and
+Y is at or below y
+</code></pre></div>
+<p>For example:</p>
+<div class="arithmatex">\[
+F(530,1020)
+\]</div>
+<p>means:</p>
+<div class="arithmatex">\[
+P(X\le 530,Y\le 1020)
+\]</div>
+<p>If:</p>
+<div class="highlight"><pre><span></span><code>X = F1
+
+Y = F2
+</code></pre></div>
+<p>then:</p>
+<div class="arithmatex">\[
+F(530,1020)
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>the probability that F1 is at most 530 Hz
+and F2 is at most 1020 Hz
+</code></pre></div>
+<h3 id="13-visual-intuition-for-the-joint-cdf">13. Visual Intuition for the Joint CDF<a class="headerlink" href="#13-visual-intuition-for-the-joint-cdf" title="Permanent link">&para;</a></h3>
+<p>For one variable, the CDF is:</p>
+<div class="arithmatex">\[
+F(x)=P(X\le x)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>all values from the far left up to x
+````
+
+Visually:
+
+```text 
+X-axis:
+
+&lt;====================|
+                     x
+
+shaded part = X ≤ x
+</code></pre></div>
+<p>For two variables, the joint CDF is:</p>
+<div class="arithmatex">\[
+F(x,y)=P(X\le x,Y\le y)
+\]</div>
+<p>This means that <strong>both conditions must be true</strong>:</p>
+<div class="highlight"><pre><span></span><code>X must be at or below x
+
+Y must be at or below y
+</code></pre></div>
+<p>So the joint CDF covers a <strong>rectangle</strong> on the <span class="arithmatex">\(X\)</span>-<span class="arithmatex">\(Y\)</span> plane.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+F(530,1020)
+\]</div>
+<p>means:</p>
+<div class="arithmatex">\[
+P(F1\le 530,F2\le 1020)
+\]</div>
+<p>This includes all points whose <span class="arithmatex">\(F1\)</span> value is no greater than 530 and whose <span class="arithmatex">\(F2\)</span> value is no greater than 1020.</p>
+<p>Visually:</p>
+<div class="highlight"><pre><span></span><code>        F2
+        ^
+        |
+1020 ---+████████████
+        |████████████
+        |████████████
+        |████████████
+        |
+        +------------+------------&gt; F1
+                     530
+</code></pre></div>
+<p>The shaded rectangle represents:</p>
+<div class="arithmatex">\[
+F(530,1020)
+\]</div>
+<p>That is:</p>
+<div class="highlight"><pre><span></span><code>all points below 1020 on the F2 axis
+and
+all points to the left of 530 on the F1 axis
+</code></pre></div>
+<p>So the key idea is:</p>
+<div class="highlight"><pre><span></span><code>One-variable CDF:
+area to the left of x
+
+Two-variable joint CDF:
+rectangle down-left from the point (x,y)
+</code></pre></div>
+<p>In this example, the point is:</p>
+<div class="arithmatex">\[
+(530,1020)
+\]</div>
+<p>The joint CDF includes the entire down-left region from that point:</p>
+<div class="highlight"><pre><span></span><code>        F2
+        ^
+        |
+1020 ---+████████████  ← boundary for F2
+        |████████████
+        |████████████
+        |████████████
+        |
+        +------------+------------&gt; F1
+                     530
+                     ↑
+              boundary for F1
+</code></pre></div>
+<h3 id="14-probability-of-a-rectangular-region">14. Probability of a Rectangular Region<a class="headerlink" href="#14-probability-of-a-rectangular-region" title="Permanent link">&para;</a></h3>
+<p>Often, we do not want the probability of everything below a point.</p>
+<p>Instead, we want the probability of a rectangle.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(480 \le X \le 530,\ 940 \le Y \le 1020)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>X is between 480 and 530
+and
+Y is between 940 and 1020
+</code></pre></div>
+<p>If <span class="arithmatex">\(X\)</span> is F1 and <span class="arithmatex">\(Y\)</span> is F2, this means:</p>
+<div class="highlight"><pre><span></span><code>F1 is between 480 Hz and 530 Hz
+and
+F2 is between 940 Hz and 1020 Hz
+</code></pre></div>
+<p>This is a rectangular region in two-dimensional space.</p>
+<hr />
+<h3 id="visual-help-probability-of-a-rectangular-region">Visual Help: Probability of a Rectangular Region<a class="headerlink" href="#visual-help-probability-of-a-rectangular-region" title="Permanent link">&para;</a></h3>
+<p>For the joint CDF, we looked at everything <strong>down-left from one point</strong>.</p>
+<p>But sometimes we want only a <strong>smaller rectangular region</strong>.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(480 \le X \le 530,\ 940 \le Y \le 1020)
+\]</div>
+<p>This means that the point must satisfy two conditions:</p>
+<div class="highlight"><pre><span></span><code>X must fall between 480 and 530
+
+Y must fall between 940 and 1020
+</code></pre></div>
+<p>Visually, this selects a rectangle on the <span class="arithmatex">\(X\)</span>-<span class="arithmatex">\(Y\)</span> plane:</p>
+<div class="highlight"><pre><span></span><code>        Y
+        ^
+        |
+1020 ---+          +---------+
+        |          |         |
+        |          | target  |
+        |          | region  |
+ 940 ---+----------+---------+
+        |
+        |
+        +----------+---------+--------&gt; X
+                  480       530
+</code></pre></div>
+<p>The shaded version is:</p>
+<div class="highlight"><pre><span></span><code>        Y
+        ^
+        |
+1020 ---+          █████████
+        |          █████████
+        |          █████████
+        |          █████████
+ 940 ---+----------█████████
+        |
+        |
+        +----------+---------+--------&gt; X
+                  480       530
+</code></pre></div>
+<p>This rectangle includes only the points where:</p>
+<div class="arithmatex">\[
+480 \le X \le 530
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+940 \le Y \le 1020
+\]</div>
+<p>If:</p>
+<div class="arithmatex">\[
+X=F1
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+Y=F2
+\]</div>
+<p>then the rectangle means:</p>
+<div class="highlight"><pre><span></span><code>F1 is between 480 Hz and 530 Hz
+
+F2 is between 940 Hz and 1020 Hz
+</code></pre></div>
+<p>So the target region is not everything below one point.
+It is only the box-shaped area between two <span class="arithmatex">\(X\)</span> boundaries and two <span class="arithmatex">\(Y\)</span> boundaries.</p>
+<div class="highlight"><pre><span></span><code>left boundary   = X = 480
+right boundary  = X = 530
+lower boundary  = Y = 940
+upper boundary  = Y = 1020
+</code></pre></div>
+<p>The main idea is:</p>
+<div class="highlight"><pre><span></span><code>A rectangular region is selected by two limits for X
+and two limits for Y.
+</code></pre></div>
+<hr />
+<h3 id="15-the-rectangle-formula">15. The Rectangle Formula<a class="headerlink" href="#15-the-rectangle-formula" title="Permanent link">&para;</a></h3>
+<p>The probability of the rectangle:</p>
+<div class="arithmatex">\[
+480 \le X \le 530
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+940 \le Y \le 1020
+\]</div>
+<p>is:</p>
+<div class="arithmatex">\[
+P(480 \le X \le 530,\ 940 \le Y \le 1020)
+\]</div>
+<p>This can be computed from the joint CDF as:</p>
+<div class="arithmatex">\[
+F(530,1020)-F(530,940)-F(480,1020)+F(480,940)
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+P(480 \le X \le 530,\ 940 \le Y \le 1020) =
+F(530,1020)-F(530,940)-F(480,1020)+F(480,940)
+\]</div>
+<p>This formula is very important.</p>
+<p>It is the two-dimensional version of subtracting cumulative probabilities.</p>
+<hr />
+<h3 id="16-why-the-rectangle-formula-works">16. Why the Rectangle Formula Works<a class="headerlink" href="#16-why-the-rectangle-formula-works" title="Permanent link">&para;</a></h3>
+<p>The formula is:</p>
+<div class="arithmatex">\[
+F(530,1020)-F(530,940)-F(480,1020)+F(480,940)
+\]</div>
+<p>To understand it, think of four corners of a rectangle.</p>
+<table>
+<thead>
+<tr>
+<th>Corner</th>
+<th>CDF value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>upper right</td>
+<td><span class="arithmatex">\(F(530,1020)\)</span></td>
+<td>everything below 530 and 1020</td>
+</tr>
+<tr>
+<td>lower right</td>
+<td><span class="arithmatex">\(F(530,940)\)</span></td>
+<td>region below 530 and below 940</td>
+</tr>
+<tr>
+<td>upper left</td>
+<td><span class="arithmatex">\(F(480,1020)\)</span></td>
+<td>region below 480 and below 1020</td>
+</tr>
+<tr>
+<td>lower left</td>
+<td><span class="arithmatex">\(F(480,940)\)</span></td>
+<td>region below 480 and below 940</td>
+</tr>
+</tbody>
+</table>
+<p>We start with:</p>
+<div class="arithmatex">\[
+F(530,1020)
+\]</div>
+<p>This includes too much.</p>
+<p>It includes the target rectangle, but also includes areas below and to the left.</p>
+<p>So we subtract:</p>
+<div class="arithmatex">\[
+F(530,940)
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+F(480,1020)
+\]</div>
+<p>But the lower-left region has been subtracted twice.</p>
+<p>Therefore, we add it back once:</p>
+<div class="arithmatex">\[
++F(480,940)
+\]</div>
+<p>This is called an <strong>inclusion-exclusion</strong> pattern.</p>
+<h3 id="17-visual-explanation-of-inclusion-and-exclusion">17. Visual Explanation of Inclusion and Exclusion<a class="headerlink" href="#17-visual-explanation-of-inclusion-and-exclusion" title="Permanent link">&para;</a></h3>
+<p>We want only the middle rectangle:</p>
+<div class="highlight"><pre><span></span><code>        Y
+        ^
+1020 ---|       +---------+
+        |       | target  |
+ 940 ---|-------+---------+
+        |
+        +-------|---------|----&gt; X
+               480       530
+</code></pre></div>
+<p>Start with the big rectangle up to the upper-right corner:</p>
+<div class="arithmatex">\[
+F(530,1020)
+\]</div>
+<div class="highlight"><pre><span></span><code>        Y
+        ^
+1020 ---|████████████
+        |████████████
+ 940 ---|████████████
+        |████████████
+        +-------------&gt; X
+              530
+</code></pre></div>
+<p>Subtract the part below <span class="arithmatex">\(Y=940\)</span>:</p>
+<div class="arithmatex">\[
+-F(530,940)
+\]</div>
+<p>Subtract the part left of <span class="arithmatex">\(X=480\)</span>:</p>
+<div class="arithmatex">\[
+-F(480,1020)
+\]</div>
+<p>But the lower-left part was subtracted twice, so add it back:</p>
+<div class="arithmatex">\[
++F(480,940)
+\]</div>
+<p>Final result:</p>
+<div class="highlight"><pre><span></span><code>        Y
+        ^
+1020 ---|       █████
+        |       █████
+ 940 ---|-------█████
+        |
+        +-------|----|----&gt; X
+               480  530
+</code></pre></div>
+<p>This is exactly the target region.</p>
+<p align="center">
+  <img src="../assets/images/probasrect.png" alt="" width="600px">
+</p>
+
+<h3 id="18-connection-to-the-one-dimensional-cdf">18. Connection to the One-Dimensional CDF<a class="headerlink" href="#18-connection-to-the-one-dimensional-cdf" title="Permanent link">&para;</a></h3>
+<p>For one variable, we have:</p>
+<div class="arithmatex">\[
+P(a\le X\le b)=F(b)-F(a)
+\]</div>
+<p>For two variables, we need four terms:</p>
+<div class="arithmatex">\[
+P(a\le X\le b,\ c\le Y\le d) =
+F(b,d)-F(b,c)-F(a,d)+F(a,c)
+\]</div>
+<p>The two-dimensional formula is just a generalized version of the one-dimensional formula.</p>
+<p>Compare:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one variable</td>
+<td><span class="arithmatex">\(P(a\le X\le b)=F(b)-F(a)\)</span></td>
+</tr>
+<tr>
+<td>two variables</td>
+<td><span class="arithmatex">\(P(a\le X\le b,\ c\le Y\le d)=F(b,d)-F(b,c)-F(a,d)+F(a,c)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The logic is the same:</p>
+<div class="highlight"><pre><span></span><code>Use cumulative probabilities,
+subtract unwanted regions,
+and add back regions that were subtracted too many times.
+</code></pre></div>
+<h3 id="19-general-rectangle-formula">19. General Rectangle Formula<a class="headerlink" href="#19-general-rectangle-formula" title="Permanent link">&para;</a></h3>
+<p>For two random variables <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, the general formula is:</p>
+<div class="arithmatex">\[
+P(a\le X\le b,\ c\le Y\le d) = 
+F(b,d)-F(b,c)-F(a,d)+F(a,c)
+\]</div>
+<p>Where:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a\)</span></td>
+<td>lower bound for <span class="arithmatex">\(X\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td>upper bound for <span class="arithmatex">\(X\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(c\)</span></td>
+<td>lower bound for <span class="arithmatex">\(Y\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(d\)</span></td>
+<td>upper bound for <span class="arithmatex">\(Y\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(F(b,d)\)</span></td>
+<td>CDF at upper-right corner</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(F(b,c)\)</span></td>
+<td>CDF at lower-right corner</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(F(a,d)\)</span></td>
+<td>CDF at upper-left corner</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(F(a,c)\)</span></td>
+<td>CDF at lower-left corner</td>
+</tr>
+</tbody>
+</table>
+<h3 id="20-vowel-formant-example">20. Vowel Formant Example<a class="headerlink" href="#20-vowel-formant-example" title="Permanent link">&para;</a></h3>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+X=F1
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+Y=F2
+\]</div>
+<p>We want the probability that a vowel token lies in this region:</p>
+<div class="arithmatex">\[
+480 \le F1 \le 530
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+940 \le F2 \le 1020
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+P(480 \le F1 \le 530,\ 940 \le F2 \le 1020)
+\]</div>
+<p>is calculated as:</p>
+<div class="arithmatex">\[
+F(530,1020)-F(530,940)-F(480,1020)+F(480,940)
+\]</div>
+<p>This gives the probability that the vowel token falls inside the rectangular acoustic region.</p>
+<h3 id="21-joint-probability-and-linguistic-data">21. Joint Probability and Linguistic Data<a class="headerlink" href="#21-joint-probability-and-linguistic-data" title="Permanent link">&para;</a></h3>
+<p>Joint probability is useful in linguistics because many linguistic objects are multidimensional.</p>
+<p>Examples:</p>
+<table>
+<thead>
+<tr>
+<th>Linguistic object</th>
+<th>Random variables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vowel token</td>
+<td>F1, F2</td>
+</tr>
+<tr>
+<td>word</td>
+<td>frequency, length</td>
+</tr>
+<tr>
+<td>sentence</td>
+<td>length, syntactic complexity</td>
+</tr>
+<tr>
+<td>speaker</td>
+<td>age, dialect, speech rate</td>
+</tr>
+<tr>
+<td>utterance</td>
+<td>literal meaning, pragmatic meaning</td>
+</tr>
+<tr>
+<td>experimental response</td>
+<td>response choice, reaction time</td>
+</tr>
+</tbody>
+</table>
+<p>For example, in phonetics:</p>
+<div class="arithmatex">\[
+p(F1,F2)
+\]</div>
+<p>describes the joint density of vowel formants.</p>
+<p>In psycholinguistics:</p>
+<div class="arithmatex">\[
+p(\text{response},\text{reaction time})
+\]</div>
+<p>could describe both what response a participant gives and how long they take.</p>
+<p>In RSA:</p>
+<div class="arithmatex">\[
+P(s,u)
+\]</div>
+<p>could describe a joint distribution over states and utterances.</p>
+<h3 id="22-connection-to-rsa">22. Connection to RSA<a class="headerlink" href="#22-connection-to-rsa" title="Permanent link">&para;</a></h3>
+<p>In RSA models, we often reason about multiple variables at once.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>s = state
+
+u = utterance
+</code></pre></div>
+<p>A joint probability could be written as:</p>
+<div class="arithmatex">\[
+P(s,u)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>the probability of state s and utterance u occurring together
+</code></pre></div>
+<p>From a joint distribution, we can later derive important quantities such as:</p>
+<blockquote>
+<p>$ P(s)  $ <br />
+<span class="arithmatex">\(P(u)\)</span>   <br />
+$P(s \mid u)  $ <br />
+$P(u \mid s) $   </p>
+</blockquote>
+<p>This is why joint probability is central to probabilistic pragmatics.</p>
+<p>A listener wants to infer:</p>
+<div class="arithmatex">\[
+P(s \mid u)
+\]</div>
+<p>But this conditional probability is closely related to the joint probability:</p>
+<div class="arithmatex">\[
+P(s,u)
+\]</div>
+<p>because:</p>
+<div class="arithmatex">\[
+P(s \mid u)=\frac{P(s,u)}{P(u)}
+\]</div>
+<p>So joint probability helps connect states, utterances, and interpretations.</p>
+<h3 id="23-important-distinction-joint-vs-conditional">23. Important Distinction: Joint vs. Conditional<a class="headerlink" href="#23-important-distinction-joint-vs-conditional" title="Permanent link">&para;</a></h3>
+<p>Joint probability:</p>
+<div class="arithmatex">\[
+P(X=x,Y=y)
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>X has value x and Y has value y
+</code></pre></div>
+<p>Conditional probability:</p>
+<div class="arithmatex">\[
+P(X=x \mid Y=y)
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>the probability that X has value x,
+given that Y has value y
+</code></pre></div>
+<p>They are related, but they are not the same.</p>
+<p>The relationship is:</p>
+<div class="arithmatex">\[
+P(X=x,Y=y)=P(X=x \mid Y=y)P(Y=y)
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+P(X=x,Y=y)=P(Y=y \mid X=x)P(X=x)
+\]</div>
+<p>This relationship will become very important in later sections.</p>
+<h3 id="24-important-distinction-joint-vs-marginal">24. Important Distinction: Joint vs. Marginal<a class="headerlink" href="#24-important-distinction-joint-vs-marginal" title="Permanent link">&para;</a></h3>
+<p>A joint distribution concerns multiple variables.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(X=x,Y=y)
+\]</div>
+<p>A marginal distribution concerns only one variable.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(X=x)
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+P(Y=y)
+\]</div>
+<p>The marginal distribution can be obtained from the joint distribution.</p>
+<p>For discrete variables:</p>
+<div class="arithmatex">\[
+P(X=x)=\sum_y P(X=x,Y=y)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>To get the probability of X=x,
+sum over all possible values of Y.
+</code></pre></div>
+<p>For continuous variables:</p>
+<div class="arithmatex">\[
+p(x)=\int p(x,y)dy
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>To get the density of X,
+integrate over all possible values of Y.
+</code></pre></div>
+<p>This process is called <strong>marginalization</strong>.</p>
+<hr />
+<p>The term <strong>marginalization</strong> comes from an old way of writing probability tables.</p>
+<p>Suppose we have a joint probability table for two variables, <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(X\)</span> / <span class="arithmatex">\(Y\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(Y=1\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(Y=2\)</span></th>
+<th style="text-align: right;">Row total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X=1\)</span></td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X=2\)</span></td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.70</td>
+</tr>
+<tr>
+<td>Column total</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p>The inside cells are <strong>joint probabilities</strong>:</p>
+<div class="arithmatex">\[
+P(X=x,Y=y)
+\]</div>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(X=1,Y=2)=0.20
+\]</div>
+<p>But if we only care about <span class="arithmatex">\(X\)</span>, we sum across the values of <span class="arithmatex">\(Y\)</span>:</p>
+<div class="arithmatex">\[
+P(X=1)=P(X=1,Y=1)+P(X=1,Y=2)
+\]</div>
+<div class="arithmatex">\[
+P(X=1)=0.10+0.20=0.30
+\]</div>
+<p>This result appears in the <strong>margin</strong> of the table, in the row total column.</p>
+<p>That is why it is called <strong>marginalization</strong>.</p>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>joint probabilities are inside the table
+
+marginal probabilities are in the margins of the table
+</code></pre></div>
+<p>So when we say:</p>
+<div class="arithmatex">\[
+P(X=x)=\sum_y P(X=x,Y=y)
+\]</div>
+<p>we are “summing out” <span class="arithmatex">\(Y\)</span> to get the probability of <span class="arithmatex">\(X\)</span> alone.</p>
+<p>In plain English:</p>
+<div class="highlight"><pre><span></span><code>Marginalization means removing one variable by adding over all its possible values.
+</code></pre></div>
+<p>For continuous variables, we do the same idea with integration:</p>
+<div class="arithmatex">\[
+p(x)=\int p(x,y)dy
+\]</div>
+<p>Here we “integrate out” <span class="arithmatex">\(Y\)</span> to get the marginal density of <span class="arithmatex">\(X\)</span>.</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2707 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-11-estimating-probability-densities/">
+      
+      
+        <link rel="next" href="../../chapter-3/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.12 Surprisal and Entropy - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#212-surprisal-entropy-and-relative-entropy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.12 Surprisal and Entropy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#212-surprisal-entropy-and-relative-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.12 Surprisal, Entropy, and Relative Entropy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.12 Surprisal, Entropy, and Relative Entropy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-why-this-section-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why This Section Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-probability-and-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Probability and Uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-information-and-surprise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Information and Surprise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-surprisal-basic-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Surprisal: Basic Definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-why-the-formula-uses-frac1px" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Why the Formula Uses \(\frac{1}{P(x)}\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-why-surprisal-uses-log-base-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Why Surprisal Uses Log Base 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-surprisal-as-minimum-coding-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Surprisal as Minimum Coding Length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-simple-word-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Simple Word Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-surprisal-and-word-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Surprisal and Word Prediction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-brown-corpus-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Brown Corpus Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-from-surprisal-to-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. From Surprisal to Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-entropy-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Entropy: Definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-components-of-the-entropy-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Components of the Entropy Formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-example-fair-coin-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Example: Fair Coin Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-example-biased-coin-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Example: Biased Coin Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-entropy-and-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Entropy and Uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-visual-intuition-for-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Visual Intuition for Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-entropy-in-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Entropy in Language
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-first-words-and-second-words-in-a-sentence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. First Words and Second Words in a Sentence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-part-of-speech-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Part-of-Speech Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-cross-entropy-basic-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Cross Entropy: Basic Idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-components-of-cross-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Components of Cross Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-entropy-vs-cross-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Entropy vs. Cross Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-simple-example-of-cross-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Simple Example of Cross Entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-relative-entropy-kl-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Relative Entropy / KL Divergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-components-of-kl-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Components of KL Divergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-simple-kl-divergence-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Simple KL Divergence Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-important-properties-of-kl-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Important Properties of KL Divergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-why-kl-divergence-can-be-infinite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. Why KL Divergence Can Be Infinite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#30-pos-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. POS Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-visual-summary-surprisal-entropy-cross-entropy-kl-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. Visual Summary: Surprisal, Entropy, Cross Entropy, KL Divergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-conceptual-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Conceptual Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-a-step-by-step-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        33. A Step-by-Step Relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-connection-to-language-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        34. Connection to Language Modeling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-connection-to-rsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        35. Connection to RSA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        36. Key Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.12 Surprisal and Entropy</h1>
+
+<h2 id="212-surprisal-entropy-and-relative-entropy">2.12 Surprisal, Entropy, and Relative Entropy<a class="headerlink" href="#212-surprisal-entropy-and-relative-entropy" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-this-section-matters">1. Why This Section Matters<a class="headerlink" href="#1-why-this-section-matters" title="Permanent link">&para;</a></h3>
+<p>Probability can be understood as a way to measure <strong>uncertainty</strong>.</p>
+<p>If an event is very predictable, we are not surprised when it happens.</p>
+<p>If an event is very unlikely, we are very surprised when it happens.</p>
+<p>Section 2.12 introduces several important concepts from <strong>information theory</strong>:</p>
+<div class="highlight"><pre><span></span><code>surprisal
+entropy
+cross entropy
+relative entropy
+KL divergence
+</code></pre></div>
+<p>These concepts help us answer questions such as:</p>
+<div class="highlight"><pre><span></span><code>How surprising is this word?
+
+How uncertain is this distribution?
+
+How much information does an outcome give us?
+
+How different are two probability distributions?
+</code></pre></div>
+<p>In language modeling, these ideas are important because language comprehension often involves prediction.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>The more unexpected a word is,
+the more information it carries.
+</code></pre></div>
+<h3 id="2-probability-and-uncertainty">2. Probability and Uncertainty<a class="headerlink" href="#2-probability-and-uncertainty" title="Permanent link">&para;</a></h3>
+<p>If we are very uncertain about an outcome, the probability mass is spread across many possible outcomes.</p>
+<p>If we are very certain about an outcome, most of the probability mass is concentrated on one outcome.</p>
+<p>Compare these two distributions:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Distribution A</th>
+<th style="text-align: right;">Distribution B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x_1\)</span></td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_2\)</span></td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_3\)</span></td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_4\)</span></td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+</tbody>
+</table>
+<p>Distribution A is less uncertain.</p>
+<p>One outcome is very likely:</p>
+<div class="arithmatex">\[
+P(x_1)=0.90
+\]</div>
+<p>Distribution B is more uncertain.</p>
+<p>All outcomes are equally likely:</p>
+<div class="arithmatex">\[
+P(x_1)=P(x_2)=P(x_3)=P(x_4)=0.25
+\]</div>
+<p>The concepts in this section quantify this intuition.</p>
+<h3 id="3-information-and-surprise">3. Information and Surprise<a class="headerlink" href="#3-information-and-surprise" title="Permanent link">&para;</a></h3>
+<p>When we learn the actual outcome of an uncertain event, we gain information.</p>
+<p>The amount of information depends on how unexpected the outcome was.</p>
+<p>If an outcome was already very likely, it gives little new information.</p>
+<p>If an outcome was unlikely, it gives much more information.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>high probability  → low surprisal
+
+low probability   → high surprisal
+</code></pre></div>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th style="text-align: right;">Probability</th>
+<th></th>
+<th>Intuition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>common word appears</td>
+<td style="text-align: right;">high</td>
+<td></td>
+<td>not very surprising</td>
+</tr>
+<tr>
+<td>rare word appears</td>
+<td style="text-align: right;">low</td>
+<td></td>
+<td>very surprising</td>
+</tr>
+<tr>
+<td>fair coin lands heads</td>
+<td style="text-align: right;">0.5</td>
+<td></td>
+<td>moderately surprising</td>
+</tr>
+<tr>
+<td>very unlikely event occurs</td>
+<td style="text-align: right;">0.001</td>
+<td></td>
+<td>highly surprising</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="4-surprisal-basic-definition">4. Surprisal: Basic Definition<a class="headerlink" href="#4-surprisal-basic-definition" title="Permanent link">&para;</a></h3>
+<p>The <strong>surprisal</strong> of an outcome <span class="arithmatex">\(x\)</span> is defined as:</p>
+<div class="arithmatex">\[
+I(x)=\log_2 \frac{1}{P(x)}
+\]</div>
+<p>This is equivalent to:</p>
+<div class="arithmatex">\[
+I(x)=-\log_2 P(x)
+\]</div>
+<p>Here:</p>
+<ul>
+<li><span class="arithmatex">\(I(x)\)</span> = surprisal of outcome <span class="arithmatex">\(x\)</span>;</li>
+<li><span class="arithmatex">\(P(x)\)</span> = probability of outcome <span class="arithmatex">\(x\)</span>;</li>
+<li><span class="arithmatex">\(\log_2\)</span> = logarithm with base 2.</li>
+</ul>
+<p>The unit of surprisal is the <strong>bit</strong>.</p>
+<h3 id="5-why-the-formula-uses-frac1px">5. Why the Formula Uses <span class="arithmatex">\(\frac{1}{P(x)}\)</span><a class="headerlink" href="#5-why-the-formula-uses-frac1px" title="Permanent link">&para;</a></h3>
+<p>The formula is:</p>
+<div class="arithmatex">\[
+I(x)=\log_2 \frac{1}{P(x)}
+\]</div>
+<p>If <span class="arithmatex">\(P(x)\)</span> is large, then:</p>
+<div class="arithmatex">\[
+\frac{1}{P(x)}
+\]</div>
+<p>is small.</p>
+<p>If <span class="arithmatex">\(P(x)\)</span> is small, then:</p>
+<div class="arithmatex">\[
+\frac{1}{P(x)}
+\]</div>
+<p>is large.</p>
+<p>So rare events produce larger surprisal.</p>
+<p>Example:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="arithmatex">\(P(x)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(\frac{1}{P(x)}\)</span></th>
+<th style="text-align: right;">Surprisal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0 bits</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{2}\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1 bit</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{4}\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2 bits</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{8}\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3 bits</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{16}\)</span></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4 bits</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern is:</p>
+<div class="highlight"><pre><span></span><code>Every time probability is cut in half,
+surprisal increases by 1 bit.
+</code></pre></div>
+<h3 id="6-why-surprisal-uses-log-base-2">6. Why Surprisal Uses Log Base 2<a class="headerlink" href="#6-why-surprisal-uses-log-base-2" title="Permanent link">&para;</a></h3>
+<p>Surprisal is measured in <strong>bits</strong>.</p>
+<p>A bit is the amount of information conveyed by the outcome of a fair two-way choice.</p>
+<p>For example, a fair coin has two equally likely outcomes:</p>
+<div class="highlight"><pre><span></span><code>Heads
+Tails
+</code></pre></div>
+<p>Each outcome has probability:</p>
+<div class="arithmatex">\[
+P(x)=\frac{1}{2}
+\]</div>
+<p>So the surprisal is:</p>
+<div class="arithmatex">\[
+I(x)=\log_2 \frac{1}{1/2}
+\]</div>
+<div class="arithmatex">\[
+=\log_2 2
+\]</div>
+<div class="arithmatex">\[
+=1
+\]</div>
+<p>Therefore, one fair coin flip gives 1 bit of information.</p>
+<hr />
+<p><strong>mathematics behind </strong>log base 2****:</p>
+<p><strong>1. Definition</strong></p>
+<p>The logarithm base 2 of a positive number <span class="arithmatex">\(x\)</span> is the power to which 2 must be raised to get <span class="arithmatex">\(x\)</span>:</p>
+<div class="arithmatex">\[
+\log_2(x) = y \quad \Longleftrightarrow \quad 2^y = x
+\]</div>
+<p><strong>Example:</strong></p>
+<ul>
+<li><span class="arithmatex">\(\log_2 8 = 3\)</span> because <span class="arithmatex">\(2^3 = 8\)</span></li>
+<li><span class="arithmatex">\(\log_2 0.5 = -1\)</span> because <span class="arithmatex">\(2^{-1} = 0.5\)</span></li>
+</ul>
+<p><strong>2. Properties of Logarithms</strong></p>
+<p><strong>Product rule</strong></p>
+<div class="arithmatex">\[
+\log_2(xy) = \log_2 x + \log_2 y
+\]</div>
+<p><strong>Quotient rule</strong></p>
+<div class="arithmatex">\[
+\log_2\frac{x}{y} = \log_2 x - \log_2 y
+\]</div>
+<p><strong>Power rule</strong></p>
+<div class="arithmatex">\[
+\log_2(x^k) = k \log_2 x
+\]</div>
+<p><strong>Inverse property</strong></p>
+<div class="arithmatex">\[
+2^{\log_2 x} = x
+\]</div>
+<p><strong>3. Conversion to Other Bases</strong></p>
+<p>If you know natural logarithms (base <span class="arithmatex">\(e\)</span>):</p>
+<div class="arithmatex">\[
+\log_2 x = \frac{\ln x}{\ln 2}
+\]</div>
+<p>This is useful in computation because most calculators have <span class="arithmatex">\(\ln\)</span> (natural log) but not <span class="arithmatex">\(\log_2\)</span>.</p>
+<p><strong>4. Interpretation in Information Theory</strong></p>
+<ul>
+<li><span class="arithmatex">\(\log_2 x\)</span> is used to measure <strong>bits of information</strong>.</li>
+<li>One bit corresponds to a <strong>binary choice</strong> (two equally likely outcomes).</li>
+<li>For example, if an event has probability <span class="arithmatex">\(P(x) = 1/8\)</span>, the surprisal is:</li>
+</ul>
+<div class="arithmatex">\[
+I(x) = -\log_2 P(x) = -\log_2(1/8) = 3 \text{ bits}
+\]</div>
+<blockquote>
+<p>This means it takes 3 binary questions (yes/no) to identify the outcome in an optimal encoding.</p>
+</blockquote>
+<hr />
+<h3 id="7-surprisal-as-minimum-coding-length">7. Surprisal as Minimum Coding Length<a class="headerlink" href="#7-surprisal-as-minimum-coding-length" title="Permanent link">&para;</a></h3>
+<p>Surprisal can also be interpreted as a coding cost.</p>
+<p>The surprisal of an event is the minimum number of bits required to encode or communicate that event, assuming we know the underlying probability distribution.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>common outcomes can be encoded with short codes
+
+rare outcomes require longer codes
+</code></pre></div>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome Type</th>
+<th>Probability</th>
+<th></th>
+<th>Code Length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>very common</td>
+<td>high</td>
+<td></td>
+<td>short</td>
+</tr>
+<tr>
+<td>very rare</td>
+<td>low</td>
+<td></td>
+<td>long</td>
+</tr>
+</tbody>
+</table>
+<p>This is why surprisal connects probability with information.</p>
+<h3 id="8-simple-word-example">8. Simple Word Example<a class="headerlink" href="#8-simple-word-example" title="Permanent link">&para;</a></h3>
+<p>Suppose a word has probability:</p>
+<div class="arithmatex">\[
+P(\text{the})=\frac{1}{8}
+\]</div>
+<p>Then its surprisal is:</p>
+<div class="arithmatex">\[
+I(\text{the})=\log_2 \frac{1}{1/8}
+\]</div>
+<div class="arithmatex">\[
+=\log_2 8
+\]</div>
+<div class="arithmatex">\[
+=3
+\]</div>
+<p>So observing this word gives:</p>
+<div class="arithmatex">\[
+3
+\]</div>
+<p>bits of information.</p>
+<p>Now suppose another word has probability:</p>
+<div class="arithmatex">\[
+P(\text{therefore})=\frac{1}{64}
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+I(\text{therefore})=\log_2 64
+\]</div>
+<div class="arithmatex">\[
+=6
+\]</div>
+<p>So the rarer word carries more information.</p>
+<h3 id="9-surprisal-and-word-prediction">9. Surprisal and Word Prediction<a class="headerlink" href="#9-surprisal-and-word-prediction" title="Permanent link">&para;</a></h3>
+<p>In language comprehension, surprisal can be used to describe how unexpected a word is in context.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>The cat drank the ...
+</code></pre></div>
+<p>A likely continuation is:</p>
+<div class="highlight"><pre><span></span><code>milk
+</code></pre></div>
+<p>An unlikely continuation is:</p>
+<div class="highlight"><pre><span></span><code>democracy
+</code></pre></div>
+<p>If the probability of <code>milk</code> is high, its surprisal is low.</p>
+<p>If the probability of <code>democracy</code> is low, its surprisal is high.</p>
+<p>In psycholinguistics, higher surprisal is often associated with greater processing difficulty.</p>
+<h3 id="10-brown-corpus-example">10. Brown Corpus Example<a class="headerlink" href="#10-brown-corpus-example" title="Permanent link">&para;</a></h3>
+<p>Levy discusses the relative frequencies of words appearing as the first word and second word of sentences in the parsed Brown corpus.</p>
+<p>The idea is:</p>
+<ol>
+<li>Estimate word probabilities from relative frequencies.</li>
+<li>Use those probabilities to calculate surprisal.</li>
+<li>Compare how much information different words convey.</li>
+</ol>
+<p>If a frequent word appears as the first word of a sentence, it has lower surprisal.</p>
+<p>If a rare word appears, it has higher surprisal.</p>
+<p>In the Brown corpus example, even the ten most common first words convey fewer than 6 bits of information.</p>
+<p>This means that these common words are relatively predictable compared with the many possible words that could occur.</p>
+<h3 id="11-from-surprisal-to-entropy">11. From Surprisal to Entropy<a class="headerlink" href="#11-from-surprisal-to-entropy" title="Permanent link">&para;</a></h3>
+<p>Surprisal measures the information content of one outcome.</p>
+<p>Entropy measures the average surprisal of the whole distribution.</p>
+<p>In other words:</p>
+<div class="highlight"><pre><span></span><code>surprisal = information from one outcome
+
+entropy = expected information from the distribution
+</code></pre></div>
+<p>Entropy answers the question:</p>
+<blockquote>
+<p>On average, how much information do we get when we observe an outcome from this distribution?</p>
+</blockquote>
+<h3 id="12-entropy-definition">12. Entropy: Definition<a class="headerlink" href="#12-entropy-definition" title="Permanent link">&para;</a></h3>
+<p>The entropy of a discrete random variable <span class="arithmatex">\(X\)</span> is:</p>
+<div class="arithmatex">\[
+H(X)=\sum_x P(x)\log_2 \frac{1}{P(x)}
+\]</div>
+<p>This can also be written as:</p>
+<div class="arithmatex">\[
+H(X)=-\sum_x P(x)\log_2 P(x)
+\]</div>
+<p>These two formulas are equivalent because:</p>
+<div class="arithmatex">\[
+\log_2 \frac{1}{P(x)}=-\log_2 P(x)
+\]</div>
+<p>The entropy is the expected surprisal.</p>
+<p>So we can also write:</p>
+<div class="arithmatex">\[
+H(X)=E[I(X)]
+\]</div>
+<h3 id="13-components-of-the-entropy-formula">13. Components of the Entropy Formula<a class="headerlink" href="#13-components-of-the-entropy-formula" title="Permanent link">&para;</a></h3>
+<p>The formula is:</p>
+<div class="arithmatex">\[
+H(X)=\sum_x P(x)\log_2 \frac{1}{P(x)}
+\]</div>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(H(X)\)</span></td>
+<td>entropy of random variable <span class="arithmatex">\(X\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x\)</span></td>
+<td>one possible outcome</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(x)\)</span></td>
+<td>probability of outcome <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\log_2 \frac{1}{P(x)}\)</span></td>
+<td>surprisal of outcome <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(x)\log_2 \frac{1}{P(x)}\)</span></td>
+<td>probability-weighted surprisal</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_x\)</span></td>
+<td>add over all possible outcomes</td>
+</tr>
+</tbody>
+</table>
+<p>In plain language:</p>
+<div class="highlight"><pre><span></span><code>Entropy = probability-weighted average surprisal.
+</code></pre></div>
+<h3 id="14-example-fair-coin-entropy">14. Example: Fair Coin Entropy<a class="headerlink" href="#14-example-fair-coin-entropy" title="Permanent link">&para;</a></h3>
+<p>A fair coin has two outcomes:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heads</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td>Tails</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>The entropy is:</p>
+<div class="arithmatex">\[
+H(X)=
+0.5\log_2\frac{1}{0.5}
++
+0.5\log_2\frac{1}{0.5}
+\]</div>
+<p>Since:</p>
+<div class="arithmatex">\[
+\frac{1}{0.5}=2
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+\log_2 2=1
+\]</div>
+<p>we get:</p>
+<div class="arithmatex">\[
+H(X)=0.5 \times 1 + 0.5 \times 1
+\]</div>
+<div class="arithmatex">\[
+H(X)=1
+\]</div>
+<p>So a fair coin has entropy:</p>
+<div class="arithmatex">\[
+1 \text{ bit}
+\]</div>
+<p>This means that each fair coin flip gives 1 bit of information on average.</p>
+<h3 id="15-example-biased-coin-entropy">15. Example: Biased Coin Entropy<a class="headerlink" href="#15-example-biased-coin-entropy" title="Permanent link">&para;</a></h3>
+<p>Now suppose the coin is biased.</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heads</td>
+<td style="text-align: right;">0.9</td>
+</tr>
+<tr>
+<td>Tails</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+</tbody>
+</table>
+<p>The entropy is:</p>
+<div class="arithmatex">\[
+H(X)=
+0.9\log_2\frac{1}{0.9}
++
+0.1\log_2\frac{1}{0.1}
+\]</div>
+<p>Approximate values:</p>
+<div class="arithmatex">\[
+\log_2\frac{1}{0.9}\approx 0.152
+\]</div>
+<div class="arithmatex">\[
+\log_2\frac{1}{0.1}\approx 3.322
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+H(X)\approx 0.9 \times 0.152 + 0.1 \times 3.322
+\]</div>
+<div class="arithmatex">\[
+H(X)\approx 0.137 + 0.332
+\]</div>
+<div class="arithmatex">\[
+H(X)\approx 0.469
+\]</div>
+<p>The biased coin has entropy about:</p>
+<div class="arithmatex">\[
+0.469 \text{ bits}
+\]</div>
+<p>This is lower than the fair coin entropy.</p>
+<p>Why?</p>
+<p>Because the biased coin is more predictable.</p>
+<h3 id="16-entropy-and-uncertainty">16. Entropy and Uncertainty<a class="headerlink" href="#16-entropy-and-uncertainty" title="Permanent link">&para;</a></h3>
+<p>Entropy is highest when the distribution is most uncertain.</p>
+<p>For two outcomes, entropy is highest when both outcomes have probability:</p>
+<div class="arithmatex">\[
+0.5
+\]</div>
+<p>Entropy is lowest when one outcome has probability 1 and the other has probability 0.</p>
+<p>Compare:</p>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th style="text-align: right;">Entropy</th>
+<th></th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\((0.5, 0.5)\)</span></td>
+<td style="text-align: right;">1 bit</td>
+<td></td>
+<td>maximum uncertainty</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((0.9, 0.1)\)</span></td>
+<td style="text-align: right;">0.469 bits</td>
+<td></td>
+<td>lower uncertainty</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((1.0, 0.0)\)</span></td>
+<td style="text-align: right;">0 bits</td>
+<td></td>
+<td>no uncertainty</td>
+</tr>
+</tbody>
+</table>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>More uncertainty → higher entropy
+
+Less uncertainty → lower entropy
+</code></pre></div>
+<h3 id="17-visual-intuition-for-entropy">17. Visual Intuition for Entropy<a class="headerlink" href="#17-visual-intuition-for-entropy" title="Permanent link">&para;</a></h3>
+<p>Consider two probability distributions.</p>
+<p>Low entropy:</p>
+<div class="highlight"><pre><span></span><code>Outcome probabilities:
+
+A: ██████████ 0.90
+B: █          0.10
+</code></pre></div>
+<p>High entropy:</p>
+<div class="highlight"><pre><span></span><code>Outcome probabilities:
+
+A: █████ 0.50
+B: █████ 0.50
+</code></pre></div>
+<p>In the first distribution, we can predict <span class="arithmatex">\(A\)</span> most of the time.</p>
+<p>In the second distribution, we are maximally uncertain.</p>
+<p>So the second distribution has higher entropy.</p>
+<h3 id="18-entropy-in-language">18. Entropy in Language<a class="headerlink" href="#18-entropy-in-language" title="Permanent link">&para;</a></h3>
+<p>Entropy is useful for measuring uncertainty in language.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>entropy of possible next words
+entropy of possible parts of speech
+entropy of possible syntactic structures
+entropy of possible referents
+</code></pre></div>
+<p>If there are many possible next words and their probabilities are spread out, entropy is high.</p>
+<p>If one next word is very likely, entropy is low.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>I drink a cup of ...
+</code></pre></div>
+<p>The next word is relatively predictable.</p>
+<p>Possible continuation:</p>
+<div class="highlight"><pre><span></span><code>tea
+coffee
+water
+</code></pre></div>
+<p>Entropy is relatively low.</p>
+<p>But in:</p>
+<div class="highlight"><pre><span></span><code>The committee discussed ...
+</code></pre></div>
+<p>many different continuations are possible.</p>
+<p>Entropy is higher.</p>
+<h3 id="19-first-words-and-second-words-in-a-sentence">19. First Words and Second Words in a Sentence<a class="headerlink" href="#19-first-words-and-second-words-in-a-sentence" title="Permanent link">&para;</a></h3>
+<p>Levy compares entropy for first words and second words in the Brown corpus.</p>
+<p>The word-level entropy values are:</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th style="text-align: right;">Entropy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first word</td>
+<td style="text-align: right;">7.21</td>
+</tr>
+<tr>
+<td>second word</td>
+<td style="text-align: right;">9.51</td>
+</tr>
+</tbody>
+</table>
+<p>The second word has higher entropy.</p>
+<p>This suggests that there is more uncertainty about the second word than about the first word.</p>
+<p>However, Levy notes that these values should be treated cautiously because the data are sparse.</p>
+<p>Many words occur only a few times, and many possible words do not appear at all.</p>
+<h3 id="20-part-of-speech-entropy">20. Part-of-Speech Entropy<a class="headerlink" href="#20-part-of-speech-entropy" title="Permanent link">&para;</a></h3>
+<p>Levy also compares entropy for parts of speech of the first and second words.</p>
+<p>The POS-level entropy values are:</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th style="text-align: right;">Entropy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first-word POS</td>
+<td style="text-align: right;">3.33</td>
+</tr>
+<tr>
+<td>second-word POS</td>
+<td style="text-align: right;">3.8</td>
+</tr>
+</tbody>
+</table>
+<p>Again, the second-word position has higher entropy.</p>
+<p>But the difference is smaller than at the word level.</p>
+<p>Why?</p>
+<p>Part-of-speech categories are much fewer than word types.</p>
+<p>So POS distributions are less sparse and less detailed than word distributions.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>Word-level prediction is more specific.
+
+POS-level prediction is more general.
+</code></pre></div>
+<h3 id="21-cross-entropy-basic-idea">21. Cross Entropy: Basic Idea<a class="headerlink" href="#21-cross-entropy-basic-idea" title="Permanent link">&para;</a></h3>
+<p>Entropy uses one probability distribution.</p>
+<p>But sometimes we need to compare two probability distributions.</p>
+<p>Suppose we have two distributions over the same outcomes:</p>
+<div class="highlight"><pre><span></span><code>P = true distribution
+Q = guess distribution
+</code></pre></div>
+<p>The <strong>cross entropy</strong> of <span class="arithmatex">\(P\)</span> relative to <span class="arithmatex">\(Q\)</span> is:</p>
+<div class="arithmatex">\[
+H(P,Q)=\sum_x P(x)\log_2\frac{1}{Q(x)}
+\]</div>
+<p>This measures:</p>
+<blockquote>
+<p>How many bits are needed on average to encode outcomes drawn from <span class="arithmatex">\(P\)</span>, if we use <span class="arithmatex">\(Q\)</span> as our model or guess?</p>
+</blockquote>
+<h3 id="22-components-of-cross-entropy">22. Components of Cross Entropy<a class="headerlink" href="#22-components-of-cross-entropy" title="Permanent link">&para;</a></h3>
+<p>The formula is:</p>
+<div class="arithmatex">\[
+H(P,Q)=\sum_x P(x)\log_2\frac{1}{Q(x)}
+\]</div>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(P(x)\)</span></td>
+<td>true probability of outcome <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(Q(x)\)</span></td>
+<td>guessed or model probability of outcome <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\log_2 \frac{1}{Q(x)}\)</span></td>
+<td>code length assigned by the guess distribution</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(x)\log_2 \frac{1}{Q(x)}\)</span></td>
+<td>true-frequency-weighted coding cost</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(H(P,Q)\)</span></td>
+<td>average coding cost when using <span class="arithmatex">\(Q\)</span> for data from <span class="arithmatex">\(P\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The important distinction is:</p>
+<div class="highlight"><pre><span></span><code>P tells us how often events really occur.
+
+Q tells us what probabilities our model assumes.
+</code></pre></div>
+<h3 id="23-entropy-vs-cross-entropy">23. Entropy vs. Cross Entropy<a class="headerlink" href="#23-entropy-vs-cross-entropy" title="Permanent link">&para;</a></h3>
+<p>Entropy:</p>
+<div class="arithmatex">\[
+H(P)=\sum_x P(x)\log_2\frac{1}{P(x)}
+\]</div>
+<p>Cross entropy:</p>
+<div class="arithmatex">\[
+H(P,Q)=\sum_x P(x)\log_2\frac{1}{Q(x)}
+\]</div>
+<p>The difference is:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Uses True Distribution</th>
+<th>Uses Guess Distribution</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>entropy</td>
+<td><span class="arithmatex">\(P\)</span></td>
+<td><span class="arithmatex">\(P\)</span></td>
+<td>best possible average coding cost</td>
+</tr>
+<tr>
+<td>cross entropy</td>
+<td><span class="arithmatex">\(P\)</span></td>
+<td><span class="arithmatex">\(Q\)</span></td>
+<td>average coding cost when using wrong model</td>
+</tr>
+</tbody>
+</table>
+<p>Entropy is the ideal case.</p>
+<p>Cross entropy is what happens when we use a guessed distribution <span class="arithmatex">\(Q\)</span> instead of the true distribution <span class="arithmatex">\(P\)</span>.</p>
+<h3 id="24-simple-example-of-cross-entropy">24. Simple Example of Cross Entropy<a class="headerlink" href="#24-simple-example-of-cross-entropy" title="Permanent link">&para;</a></h3>
+<p>Suppose the true distribution is:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;"><span class="arithmatex">\(P(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(A\)</span></td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(B\)</span></td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>But our guessed distribution is:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;"><span class="arithmatex">\(Q(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(A\)</span></td>
+<td style="text-align: right;">0.9</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(B\)</span></td>
+<td style="text-align: right;">0.1</td>
+</tr>
+</tbody>
+</table>
+<p>The cross entropy is:</p>
+<div class="arithmatex">\[
+H(P,Q)=
+0.5\log_2\frac{1}{0.9}
++
+0.5\log_2\frac{1}{0.1}
+\]</div>
+<p>Approximate values:</p>
+<div class="arithmatex">\[
+\log_2\frac{1}{0.9}\approx 0.152
+\]</div>
+<div class="arithmatex">\[
+\log_2\frac{1}{0.1}\approx 3.322
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+H(P,Q)\approx 0.5 \times 0.152 + 0.5 \times 3.322
+\]</div>
+<div class="arithmatex">\[
+H(P,Q)\approx 0.076 + 1.661
+\]</div>
+<div class="arithmatex">\[
+H(P,Q)\approx 1.737
+\]</div>
+<p>The entropy of the true distribution <span class="arithmatex">\(P\)</span> is:</p>
+<div class="arithmatex">\[
+H(P)=1
+\]</div>
+<p>So using <span class="arithmatex">\(Q\)</span> instead of <span class="arithmatex">\(P\)</span> requires more bits on average.</p>
+<h3 id="25-relative-entropy-kl-divergence">25. Relative Entropy / KL Divergence<a class="headerlink" href="#25-relative-entropy-kl-divergence" title="Permanent link">&para;</a></h3>
+<p>The <strong>relative entropy</strong> is also called the <strong>Kullback-Leibler divergence</strong>, or <strong>KL divergence</strong>.</p>
+<p>It measures how much worse it is to use <span class="arithmatex">\(Q\)</span> instead of <span class="arithmatex">\(P\)</span>.</p>
+<p>It is defined as:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)=\sum_x P(x)\log_2\frac{P(x)}{Q(x)}
+\]</div>
+<p>It can also be understood as:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)=H(P,Q)-H(P)
+\]</div>
+<p>So:</p>
+<div class="highlight"><pre><span></span><code>KL divergence = cross entropy - entropy
+</code></pre></div>
+<p>In simple terms:</p>
+<blockquote>
+<p>KL divergence is the extra number of bits needed when we encode data from <span class="arithmatex">\(P\)</span> using the guess distribution <span class="arithmatex">\(Q\)</span>.</p>
+</blockquote>
+<h3 id="26-components-of-kl-divergence">26. Components of KL Divergence<a class="headerlink" href="#26-components-of-kl-divergence" title="Permanent link">&para;</a></h3>
+<p>The formula is:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)=\sum_x P(x)\log_2\frac{P(x)}{Q(x)}
+\]</div>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(P\)</span></td>
+<td>true or reference distribution</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(Q\)</span></td>
+<td>guess or model distribution</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(x)\)</span></td>
+<td>true probability of outcome <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(Q(x)\)</span></td>
+<td>guessed probability of outcome <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\frac{P(x)}{Q(x)}\)</span></td>
+<td>ratio between true and guessed probabilities</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\log_2\frac{P(x)}{Q(x)}\)</span></td>
+<td>log difference between <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(Q\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(D(P \Vert Q)\)</span></td>
+<td>penalty for using <span class="arithmatex">\(Q\)</span> when data come from <span class="arithmatex">\(P\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The symbol:</p>
+<div class="arithmatex">\[
+\Vert
+\]</div>
+<p>is read as:</p>
+<div class="highlight"><pre><span></span><code>relative to
+</code></pre></div>
+<p>So:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)
+\]</div>
+<p>can be read as:</p>
+<div class="highlight"><pre><span></span><code>KL divergence from Q to P
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>the penalty for using Q to approximate P
+</code></pre></div>
+<h3 id="27-simple-kl-divergence-example">27. Simple KL Divergence Example<a class="headerlink" href="#27-simple-kl-divergence-example" title="Permanent link">&para;</a></h3>
+<p>Using the previous example:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align: right;"><span class="arithmatex">\(P(x)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(Q(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(A\)</span></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.9</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(B\)</span></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+</tbody>
+</table>
+<p>We already calculated:</p>
+<div class="arithmatex">\[
+H(P,Q)\approx 1.737
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+H(P)=1
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)=H(P,Q)-H(P)
+\]</div>
+<div class="arithmatex">\[
+D(P \Vert Q)=1.737-1
+\]</div>
+<div class="arithmatex">\[
+D(P \Vert Q)=0.737
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Using <span class="arithmatex">\(Q\)</span> instead of <span class="arithmatex">\(P\)</span> costs about 0.737 extra bits per outcome on average.</p>
+</blockquote>
+<h3 id="28-important-properties-of-kl-divergence">28. Important Properties of KL Divergence<a class="headerlink" href="#28-important-properties-of-kl-divergence" title="Permanent link">&para;</a></h3>
+<p>KL divergence has several important properties.</p>
+<p>First:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)\ge 0
+\]</div>
+<p>It is never negative.</p>
+<p>Second:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)=0
+\]</div>
+<p>only when:</p>
+<div class="arithmatex">\[
+P=Q
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>There is no penalty only when the guessed distribution is exactly the same as the true distribution.</p>
+</blockquote>
+<p>Third, KL divergence is not symmetric.</p>
+<p>Usually:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)\ne D(Q \Vert P)
+\]</div>
+<p>This means that the direction matters.</p>
+<p>Using <span class="arithmatex">\(Q\)</span> to approximate <span class="arithmatex">\(P\)</span> is not necessarily the same as using <span class="arithmatex">\(P\)</span> to approximate <span class="arithmatex">\(Q\)</span>.</p>
+<h3 id="29-why-kl-divergence-can-be-infinite">29. Why KL Divergence Can Be Infinite<a class="headerlink" href="#29-why-kl-divergence-can-be-infinite" title="Permanent link">&para;</a></h3>
+<p>KL divergence can become infinite if <span class="arithmatex">\(Q(x)=0\)</span> for an outcome that has positive probability under <span class="arithmatex">\(P\)</span>.</p>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+P(x)&gt;0
+\]</div>
+<p>but:</p>
+<div class="arithmatex">\[
+Q(x)=0
+\]</div>
+<p>Then the ratio is:</p>
+<div class="arithmatex">\[
+\frac{P(x)}{Q(x)}
+\]</div>
+<p>which involves division by zero.</p>
+<p>This means the model <span class="arithmatex">\(Q\)</span> says that outcome <span class="arithmatex">\(x\)</span> is impossible, but the true distribution <span class="arithmatex">\(P\)</span> says it can happen.</p>
+<p>In coding terms:</p>
+<div class="highlight"><pre><span></span><code>Q assigns no code to an event that can actually occur.
+</code></pre></div>
+<p>So the penalty becomes infinite.</p>
+<p>This is why zero probabilities can be dangerous in probabilistic modeling.</p>
+<h3 id="30-pos-example">30. POS Example<a class="headerlink" href="#30-pos-example" title="Permanent link">&para;</a></h3>
+<p>Levy compares two distributions over part-of-speech tags:</p>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(P_1\)</span></td>
+<td>POS distribution for first words</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P_2\)</span></td>
+<td>POS distribution for second words</td>
+</tr>
+</tbody>
+</table>
+<p>He reports:</p>
+<div class="arithmatex">\[
+D(P_1 \Vert P_2)=0.92
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>If we use the second-word POS distribution <span class="arithmatex">\(P_2\)</span> to encode or predict first-word POS tags from <span class="arithmatex">\(P_1\)</span>, we pay an extra cost of 0.92 bits on average.</p>
+</blockquote>
+<p>This is a large difference relative to the entropy values of the distributions.</p>
+<p>It indicates that the POS distributions for first and second words are quite different.</p>
+<h3 id="31-visual-summary-surprisal-entropy-cross-entropy-kl-divergence">31. Visual Summary: Surprisal, Entropy, Cross Entropy, KL Divergence<a class="headerlink" href="#31-visual-summary-surprisal-entropy-cross-entropy-kl-divergence" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>One outcome:
+----------------
+Surprisal
+How surprising is this outcome?
+
+
+One distribution:
+----------------
+Entropy
+How uncertain is this distribution on average?
+
+
+Two distributions:
+----------------
+Cross entropy
+How costly is it to use Q to encode data from P?
+
+
+Two distributions:
+----------------
+KL divergence
+How many extra bits do we pay for using Q instead of P?
+</code></pre></div>
+<h3 id="32-conceptual-comparison">32. Conceptual Comparison<a class="headerlink" href="#32-conceptual-comparison" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+<th>Main Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>surprisal</td>
+<td><span class="arithmatex">\(I(x)=\log_2\frac{1}{P(x)}\)</span></td>
+<td>How surprising is one outcome?</td>
+</tr>
+<tr>
+<td>entropy</td>
+<td><span class="arithmatex">\(H(X)=\sum_x P(x)\log_2\frac{1}{P(x)}\)</span></td>
+<td>How uncertain is one distribution?</td>
+</tr>
+<tr>
+<td>cross entropy</td>
+<td><span class="arithmatex">\(H(P,Q)=\sum_x P(x)\log_2\frac{1}{Q(x)}\)</span></td>
+<td>How costly is it to use <span class="arithmatex">\(Q\)</span> for data from <span class="arithmatex">\(P\)</span>?</td>
+</tr>
+<tr>
+<td>KL divergence</td>
+<td><span class="arithmatex">\(D(P \Vert Q)=\sum_x P(x)\log_2\frac{P(x)}{Q(x)}\)</span></td>
+<td>How much worse is <span class="arithmatex">\(Q\)</span> than <span class="arithmatex">\(P\)</span>?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-a-step-by-step-relationship">33. A Step-by-Step Relationship<a class="headerlink" href="#33-a-step-by-step-relationship" title="Permanent link">&para;</a></h3>
+<p>The four concepts are connected.</p>
+<p><strong>Step 1: Surprisal</strong></p>
+<p>For one outcome:</p>
+<div class="arithmatex">\[
+I(x)=\log_2\frac{1}{P(x)}
+\]</div>
+<p><strong>Step 2: Entropy</strong></p>
+<p>Average surprisal under the true distribution:</p>
+<div class="arithmatex">\[
+H(P)=\sum_x P(x)\log_2\frac{1}{P(x)}
+\]</div>
+<p><strong>Step 3: Cross Entropy</strong></p>
+<p>Average surprisal when using a guessed distribution <span class="arithmatex">\(Q\)</span>:</p>
+<div class="arithmatex">\[
+H(P,Q)=\sum_x P(x)\log_2\frac{1}{Q(x)}
+\]</div>
+<p><strong>Step 4: KL Divergence</strong></p>
+<p>Extra cost of using <span class="arithmatex">\(Q\)</span> instead of <span class="arithmatex">\(P\)</span>:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)=H(P,Q)-H(P)
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+D(P \Vert Q)=\sum_x P(x)\log_2\frac{P(x)}{Q(x)}
+\]</div>
+<h3 id="34-connection-to-language-modeling">34. Connection to Language Modeling<a class="headerlink" href="#34-connection-to-language-modeling" title="Permanent link">&para;</a></h3>
+<p>These concepts are central to probabilistic models of language.</p>
+<p>In language modeling:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Linguistic Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>surprisal</td>
+<td>unexpectedness of a word</td>
+</tr>
+<tr>
+<td>entropy</td>
+<td>uncertainty about the next word</td>
+</tr>
+<tr>
+<td>cross entropy</td>
+<td>how well a model predicts language data</td>
+</tr>
+<tr>
+<td>KL divergence</td>
+<td>how different two linguistic distributions are</td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>A highly predictable word has low surprisal.
+
+A context with many possible continuations has high entropy.
+
+A bad language model has high cross entropy.
+
+Two genres with very different word distributions have high KL divergence.
+</code></pre></div>
+<h3 id="35-connection-to-rsa">35. Connection to RSA<a class="headerlink" href="#35-connection-to-rsa" title="Permanent link">&para;</a></h3>
+<p>In RSA and probabilistic pragmatics, these concepts are also useful.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>RSA Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>surprisal</td>
+<td>how unexpected an utterance or interpretation is</td>
+</tr>
+<tr>
+<td>entropy</td>
+<td>listener uncertainty over possible states</td>
+</tr>
+<tr>
+<td>cross entropy</td>
+<td>cost of using one model to approximate another</td>
+</tr>
+<tr>
+<td>KL divergence</td>
+<td>difference between prior and posterior beliefs</td>
+</tr>
+</tbody>
+</table>
+<p>For instance, after hearing an utterance, a listener may become less uncertain about the intended state.</p>
+<p>This can be understood as a reduction in entropy.</p>
+<p>If the posterior distribution is very different from the prior distribution, the utterance has strongly changed the listener’s beliefs.</p>
+<h3 id="36-key-terms">36. Key Terms<a class="headerlink" href="#36-key-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>information theory</td>
+<td>mathematical study of information, uncertainty, and communication</td>
+</tr>
+<tr>
+<td>surprisal</td>
+<td>information content of a single outcome</td>
+</tr>
+<tr>
+<td>Shannon information content</td>
+<td>another name for surprisal</td>
+</tr>
+<tr>
+<td>self-information</td>
+<td>another name for surprisal</td>
+</tr>
+<tr>
+<td>bit</td>
+<td>unit of information based on log base 2</td>
+</tr>
+<tr>
+<td>entropy</td>
+<td>expected surprisal of a distribution</td>
+</tr>
+<tr>
+<td>uncertainty</td>
+<td>degree to which outcomes are unpredictable</td>
+</tr>
+<tr>
+<td>cross entropy</td>
+<td>average coding cost when using guess distribution <span class="arithmatex">\(Q\)</span> for data from true distribution <span class="arithmatex">\(P\)</span></td>
+</tr>
+<tr>
+<td>relative entropy</td>
+<td>another name for KL divergence</td>
+</tr>
+<tr>
+<td>KL divergence</td>
+<td>penalty for using <span class="arithmatex">\(Q\)</span> to approximate <span class="arithmatex">\(P\)</span></td>
+</tr>
+<tr>
+<td>source coding theorem</td>
+<td>theorem about limits of data compression</td>
+</tr>
+<tr>
+<td>noisy channel theorem</td>
+<td>theorem about limits of reliable communication through noise</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

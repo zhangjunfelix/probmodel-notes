@@ -1,0 +1,2931 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-10-normal-distribution/">
+      
+      
+        <link rel="next" href="../2-12-surprisal-entropy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.11 Estimating Probability Densities - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#211-estimating-probability-densities" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.11 Estimating Probability Densities
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#211-estimating-probability-densities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 Estimating Probability Densities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.11 Estimating Probability Densities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-why-this-section-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why This Section Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-what-does-estimating-a-probability-density-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What Does “Estimating a Probability Density” Mean?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-relative-frequency-estimation-for-discrete-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Relative-Frequency Estimation for Discrete Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-bernoulli-example-english-binomial-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bernoulli Example: English Binomial Order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-general-formula-for-relative-frequency-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. General Formula for Relative-Frequency Estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-relative-frequency-estimation-for-multinomial-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Relative-Frequency Estimation for Multinomial Outcomes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-why-relative-frequency-estimation-is-intuitive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Why Relative-Frequency Estimation Is Intuitive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-why-relative-frequency-fails-for-continuous-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Why Relative Frequency Fails for Continuous Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-data-sparsity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Data Sparsity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-histograms-for-continuous-density-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Histograms for Continuous Density Estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-histogram-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Histogram Calculation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-weaknesses-of-histograms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Weaknesses of Histograms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-kernel-density-estimation-basic-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Kernel Density Estimation: Basic Idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-what-is-a-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. What Is a Kernel?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-kde-with-one-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. KDE with One Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-kde-with-many-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. KDE with Many Observations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-normal-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Normal Kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-understanding-the-normal-kernel-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Understanding the Normal-Kernel Formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Bandwidth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-normal-kernel-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Normal Kernel Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-rectangular-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Rectangular Kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-kde-and-non-zero-density" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. KDE and Non-Zero Density
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-non-parametric-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Non-Parametric Estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-kde-for-discrete-densities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. KDE for Discrete Densities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-example-cvc-lexical-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Example: CVC Lexical Forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-string-edit-distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. String-Edit Distance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-discrete-kernel-based-on-similarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Discrete Kernel Based on Similarity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-why-the-kernel-uses-propto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Why the Kernel Uses \(\propto\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-what-kde-does-for-unattested-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. What KDE Does for Unattested Forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#30-kde-and-exemplar-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. KDE and Exemplar Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-core-components-of-an-exemplar-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. Core Components of an Exemplar Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-criticism-of-exemplar-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Criticism of Exemplar Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-evaluating-estimated-probability-densities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        33. Evaluating Estimated Probability Densities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-classification-accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        34. Classification Accuracy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-formula-for-classification-accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        35. Formula for Classification Accuracy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-held-out-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        36. Held-Out Evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-example-of-held-out-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        37. Example of Held-Out Evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-cross-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        38. Cross-Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-k-fold-cross-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        39. \(k\)-Fold Cross-Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#40-leave-one-out-cross-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        40. Leave-One-Out Cross-Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-why-classification-accuracy-is-limited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        41. Why Classification Accuracy Is Limited
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-likelihood-based-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        42. Likelihood-Based Evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-likelihood-for-independent-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        43. Likelihood for Independent Observations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-why-we-use-log-likelihood" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        44. Why We Use Log-Likelihood
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-components-of-the-log-likelihood-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        45. Components of the Log-Likelihood Formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-training-likelihood-vs-held-out-likelihood" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        46. Training Likelihood vs. Held-Out Likelihood
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-overfitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        47. Overfitting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-bandwidth-and-overfitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        48. Bandwidth and Overfitting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#49-cross-validated-likelihood" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        49. Cross-Validated Likelihood
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#50-complexity-and-generalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        50. Complexity and Generalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#51-key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        51. Key Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.11 Estimating Probability Densities</h1>
+
+<h2 id="211-estimating-probability-densities">2.11 Estimating Probability Densities<a class="headerlink" href="#211-estimating-probability-densities" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-this-section-matters">1. Why This Section Matters<a class="headerlink" href="#1-why-this-section-matters" title="Permanent link">&para;</a></h3>
+<p>So far, we have studied definitions in probability theory and several important probability distributions.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Bernoulli distribution
+multinomial distribution
+uniform distribution
+normal distribution
+</code></pre></div>
+<p>In those cases, the probability distribution was usually given to us.</p>
+<p>But in real research, we often face a different situation.</p>
+<p>We have data, but we do not know the true probability distribution that generated the data.</p>
+<p>For example, we may observe:</p>
+<div class="highlight"><pre><span></span><code>word orders in a corpus
+reaction times in an experiment
+vowel formant frequencies
+phonological forms in a lexicon
+acceptability ratings
+</code></pre></div>
+<p>From these observations, we want to infer or estimate the probability distribution.</p>
+<p>This is the topic of <strong>statistical inference</strong>.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>Probability theory:
+Given a distribution, what data should we expect?
+
+Statistical inference:
+Given data, what distribution should we infer?
+</code></pre></div>
+<p>Section 2.11 introduces simple methods for estimating probability densities from observed data.</p>
+<h3 id="2-what-does-estimating-a-probability-density-mean">2. What Does “Estimating a Probability Density” Mean?<a class="headerlink" href="#2-what-does-estimating-a-probability-density-mean" title="Permanent link">&para;</a></h3>
+<p>To <strong>estimate a probability density</strong> means:</p>
+<blockquote>
+<p>Use observed data to construct an approximate probability distribution.</p>
+</blockquote>
+<p>Suppose we observe some data:</p>
+<div class="arithmatex">\[
+y_1, y_2, \dots, y_n
+\]</div>
+<p>We want to construct an estimated distribution:</p>
+<div class="arithmatex">\[
+\hat{P}
+\]</div>
+<p>or an estimated density:</p>
+<div class="arithmatex">\[
+\hat{p}(x)
+\]</div>
+<p>The hat symbol:</p>
+<div class="arithmatex">\[
+\hat{\ }
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>estimated
+</code></pre></div>
+<p>So:</p>
+<div class="arithmatex">\[
+\hat{P}
+\]</div>
+<p>means an estimated probability distribution.</p>
+<p>And:</p>
+<div class="arithmatex">\[
+\hat{p}(x)
+\]</div>
+<p>means an estimated probability density function.</p>
+<p>The estimate may not be the true underlying distribution. It is our best approximation based on the data we have observed.</p>
+<h3 id="3-relative-frequency-estimation-for-discrete-variables">3. Relative-Frequency Estimation for Discrete Variables<a class="headerlink" href="#3-relative-frequency-estimation-for-discrete-variables" title="Permanent link">&para;</a></h3>
+<p>The simplest method is <strong>relative-frequency estimation</strong>.</p>
+<p>This method is used for discrete outcomes.</p>
+<p>The basic idea is:</p>
+<div class="highlight"><pre><span></span><code>probability ≈ observed frequency
+</code></pre></div>
+<p>If an outcome occurs often in the data, we estimate that it has high probability.</p>
+<p>If it occurs rarely, we estimate that it has low probability.</p>
+<h3 id="4-bernoulli-example-english-binomial-order">4. Bernoulli Example: English Binomial Order<a class="headerlink" href="#4-bernoulli-example-english-binomial-order" title="Permanent link">&para;</a></h3>
+<p>Suppose we are interested in the English binomial:</p>
+<div class="highlight"><pre><span></span><code>principal and interest
+interest and principal
+</code></pre></div>
+<p>We define “success” as the order:</p>
+<div class="highlight"><pre><span></span><code>principal and interest
+</code></pre></div>
+<p>Suppose we collect 10 corpus tokens.</p>
+<p>Among them:</p>
+<div class="highlight"><pre><span></span><code>7 tokens = principal and interest
+3 tokens = interest and principal
+</code></pre></div>
+<p>The Bernoulli parameter is:</p>
+<div class="arithmatex">\[
+\pi
+\]</div>
+<p>This parameter represents the probability of success.</p>
+<p>Using relative-frequency estimation:</p>
+<div class="arithmatex">\[
+\hat{\pi}=\frac{7}{10}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+\hat{\pi}=0.7
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Based on the observed data, we estimate that the probability of the order “principal and interest” is 0.7.</p>
+</blockquote>
+<p>The hat in:</p>
+<div class="arithmatex">\[
+\hat{\pi}
+\]</div>
+<p>means that this is an estimate of the true parameter:</p>
+<div class="arithmatex">\[
+\pi
+\]</div>
+<p>The true value may or may not be exactly 0.7.</p>
+<h3 id="5-general-formula-for-relative-frequency-estimation">5. General Formula for Relative-Frequency Estimation<a class="headerlink" href="#5-general-formula-for-relative-frequency-estimation" title="Permanent link">&para;</a></h3>
+<p>Suppose we observe a discrete outcome <span class="arithmatex">\(x\)</span>.</p>
+<p>Let:</p>
+<ul>
+<li><span class="arithmatex">\(C(x)\)</span> = count of outcome <span class="arithmatex">\(x\)</span>;</li>
+<li><span class="arithmatex">\(N\)</span> = total number of observations.</li>
+</ul>
+<p>Then the relative-frequency estimate is:</p>
+<div class="arithmatex">\[
+\hat{P}(X=x)=\frac{C(x)}{N}
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Estimated probability equals count divided by total number of observations.</p>
+</blockquote>
+<p>For example, if an outcome occurs 20 times in 100 observations:</p>
+<div class="arithmatex">\[
+\hat{P}(X=x)=\frac{20}{100}=0.2
+\]</div>
+<h3 id="6-relative-frequency-estimation-for-multinomial-outcomes">6. Relative-Frequency Estimation for Multinomial Outcomes<a class="headerlink" href="#6-relative-frequency-estimation-for-multinomial-outcomes" title="Permanent link">&para;</a></h3>
+<p>Relative-frequency estimation can also be used for multinomial outcomes.</p>
+<p>A multinomial variable has more than two possible values.</p>
+<p>For example, in a corpus of German newspaper text, ordered pairs of grammatical functions may include:</p>
+<div class="highlight"><pre><span></span><code>&lt;SB, DO&gt;
+&lt;SB, IO&gt;
+&lt;DO, SB&gt;
+&lt;DO, IO&gt;
+&lt;IO, SB&gt;
+&lt;IO, DO&gt;
+</code></pre></div>
+<p>Here:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(SB\)</span></td>
+<td>subject</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(DO\)</span></td>
+<td>direct object</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(IO\)</span></td>
+<td>indirect object</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose the observed counts are:</p>
+<table>
+<thead>
+<tr>
+<th>Ordered Pair</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Relative Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\langle SB, DO \rangle\)</span></td>
+<td style="text-align: right;">478</td>
+<td style="text-align: right;">0.839</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\langle SB, IO \rangle\)</span></td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.104</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\langle DO, SB \rangle\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\langle DO, IO \rangle\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.005</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\langle IO, SB \rangle\)</span></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.035</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\langle IO, DO \rangle\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.016</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">570</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>For each outcome, we divide its count by the total:</p>
+<div class="arithmatex">\[
+\hat{P}(X=x)=\frac{C(x)}{570}
+\]</div>
+<p>For example:</p>
+<div class="arithmatex">\[
+\hat{P}(\langle SB,DO\rangle)=\frac{478}{570}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+\hat{P}(\langle SB,DO\rangle)\approx 0.839
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>In this corpus sample, the ordered pair <span class="arithmatex">\(\langle SB,DO\rangle\)</span> is much more frequent than the other ordered pairs.</p>
+</blockquote>
+<h3 id="7-why-relative-frequency-estimation-is-intuitive">7. Why Relative-Frequency Estimation Is Intuitive<a class="headerlink" href="#7-why-relative-frequency-estimation-is-intuitive" title="Permanent link">&para;</a></h3>
+<p>Relative-frequency estimation is intuitive because it directly reflects the data.</p>
+<p>If we see many examples of one outcome, we assign it high probability.</p>
+<p>If we see few examples, we assign it low probability.</p>
+<p>In plain language:</p>
+<div class="highlight"><pre><span></span><code>Count how often each outcome occurs.
+Divide by the total number of observations.
+Use the result as the estimated probability.
+</code></pre></div>
+<p>However, this method has limitations, especially when the outcome space is large or continuous.</p>
+<h3 id="8-why-relative-frequency-fails-for-continuous-variables">8. Why Relative Frequency Fails for Continuous Variables<a class="headerlink" href="#8-why-relative-frequency-fails-for-continuous-variables" title="Permanent link">&para;</a></h3>
+<p>Relative-frequency estimation works naturally for discrete variables.</p>
+<p>But it does not work well for continuous variables.</p>
+<p>Suppose <span class="arithmatex">\(X\)</span> is a continuous variable, such as:</p>
+<div class="highlight"><pre><span></span><code>F0 frequency
+reaction time
+speech duration
+formant frequency
+</code></pre></div>
+<p>If we treat every exact value as a separate outcome, we get a serious problem.</p>
+<p>For example, suppose we observe many F0 values close to:</p>
+<div class="arithmatex">\[
+119 \text{ Hz}
+\]</div>
+<p>but no observation is exactly:</p>
+<div class="arithmatex">\[
+119 \text{ Hz}
+\]</div>
+<p>Then relative-frequency estimation would give:</p>
+<div class="arithmatex">\[
+\hat{P}(F0=119)=0
+\]</div>
+<p>This is misleading because many observed values may be very close to 119 Hz.</p>
+<p>The problem is called <strong>data sparsity</strong>.</p>
+<h3 id="9-data-sparsity">9. Data Sparsity<a class="headerlink" href="#9-data-sparsity" title="Permanent link">&para;</a></h3>
+<p><strong>Data sparsity</strong> means that the number of possible outcomes is very large compared with the number of observations.</p>
+<p>For continuous variables, the number of possible exact values is infinite.</p>
+<p>So exact repetitions may be rare or impossible.</p>
+<p>This makes relative-frequency estimation unsuitable.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>For continuous variables, exact values are too specific.
+
+We need methods that estimate probability over regions or neighborhoods.
+</code></pre></div>
+<p>This motivates methods such as:</p>
+<div class="highlight"><pre><span></span><code>histograms
+kernel density estimation
+</code></pre></div>
+<h3 id="10-histograms-for-continuous-density-estimation">10. Histograms for Continuous Density Estimation<a class="headerlink" href="#10-histograms-for-continuous-density-estimation" title="Permanent link">&para;</a></h3>
+<p>A <strong>histogram</strong> estimates a continuous density by dividing the range of the variable into bins.</p>
+<p>The steps are:</p>
+<div class="highlight"><pre><span></span><code>1. Divide the range into K equally spaced bins.
+2. Count how many observations fall into each bin.
+3. Normalize the counts.
+4. Use the normalized bin heights as an estimate of density.
+</code></pre></div>
+<p>For example, suppose we measure F0 frequency.</p>
+<p>We may divide the range into 5 Hz bins:</p>
+<div class="highlight"><pre><span></span><code>95–100 Hz
+100–105 Hz
+105–110 Hz
+110–115 Hz
+...
+</code></pre></div>
+<p>Then we count how many observations fall into each bin.</p>
+<h3 id="11-histogram-calculation">11. Histogram Calculation<a class="headerlink" href="#11-histogram-calculation" title="Permanent link">&para;</a></h3>
+<p>Suppose we have 100 observations and one bin contains 10 observations.</p>
+<p>The relative frequency of that bin is:</p>
+<div class="arithmatex">\[
+\frac{10}{100}=0.1
+\]</div>
+<p>If the bin width is 5 Hz, then the estimated density height is:</p>
+<div class="arithmatex">\[
+\frac{0.1}{5}=0.02
+\]</div>
+<p>Why divide by bin width?</p>
+<p>Because for continuous densities:</p>
+<div class="highlight"><pre><span></span><code>probability = area
+</code></pre></div>
+<p>The area of a histogram bar is:</p>
+<div class="arithmatex">\[
+\text{height} \times \text{width}
+\]</div>
+<p>So if the probability mass in the bin is 0.1 and the width is 5, the height must be:</p>
+<div class="arithmatex">\[
+\frac{0.1}{5}=0.02
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+0.02 \times 5 = 0.1
+\]</div>
+<p>So the area of the bar equals the estimated probability for that bin.</p>
+<h3 id="12-weaknesses-of-histograms">12. Weaknesses of Histograms<a class="headerlink" href="#12-weaknesses-of-histograms" title="Permanent link">&para;</a></h3>
+<p>Histograms are useful, but they have two important weaknesses.</p>
+<p>First, a histogram can assign zero density to intervals where no observation occurs.</p>
+<p>This can be misleading.</p>
+<p>For example, if no observation falls between 150 and 155 Hz, the histogram may assign zero density to that interval, even if nearby values are common.</p>
+<p>Second, the shape of the histogram depends heavily on bin placement.</p>
+<p>For example, 5 Hz bins starting at 95 Hz may produce a different-looking histogram from 5 Hz bins starting at 94 Hz.</p>
+<p>So the estimate can be sensitive to arbitrary choices.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>Histograms are easy to understand,
+but they can be too rough and too dependent on bin choices.
+</code></pre></div>
+<h3 id="13-kernel-density-estimation-basic-idea">13. Kernel Density Estimation: Basic Idea<a class="headerlink" href="#13-kernel-density-estimation-basic-idea" title="Permanent link">&para;</a></h3>
+<p>A more flexible method is <strong>kernel density estimation</strong>, often abbreviated as <strong>KDE</strong>.</p>
+<p>The main idea is:</p>
+<blockquote>
+<p>Instead of putting each observation into one bin, place a small smooth distribution around each observation.</p>
+</blockquote>
+<p>Each observation contributes probability density to nearby values.</p>
+<p>Then we average all these small distributions.</p>
+<p>In plain language:</p>
+<div class="highlight"><pre><span></span><code>Each data point spreads some probability around itself.
+
+Nearby values receive more probability.
+
+Farther values receive less probability.
+</code></pre></div>
+<hr />
+<p><strong>Visual Aid: Histogram vs. Kernel Density Estimation</strong></p>
+<p>A histogram puts each observation into one bin.</p>
+<div class="highlight"><pre><span></span><code>Histogram idea:
+
+observation → goes into one box only
+
+[100-105] [105-110] [110-115] [115-120]
+    █         ███        ██        █
+</code></pre></div>
+<p>Kernel density estimation spreads probability around each observation.</p>
+<p>KDE idea:</p>
+<p>each observation creates a small smooth bump
+<div class="highlight"><pre><span></span><code>      /\        /\        /\
+     /  \      /  \      /  \
+----/----\----/----\----/----\----
+   x1        x2        x3
+</code></pre></div></p>
+<p>The final KDE is the average of all the bumps:</p>
+<p>many small bumps → one smooth density curve</p>
+<hr />
+<h3 id="14-what-is-a-kernel">14. What Is a Kernel?<a class="headerlink" href="#14-what-is-a-kernel" title="Permanent link">&para;</a></h3>
+<p>A <strong>kernel</strong> is a weighting function.</p>
+<p>It tells us how relevant one observation is to a point of interest.</p>
+<p>For an observation:</p>
+<div class="arithmatex">\[
+x_i
+\]</div>
+<p>the kernel gives a function:</p>
+<div class="arithmatex">\[
+K(x_i,x)
+\]</div>
+<p>This tells us how much density the observation <span class="arithmatex">\(x_i\)</span> contributes to the point <span class="arithmatex">\(x\)</span>.</p>
+<p>The kernel must distribute total probability mass 1.</p>
+<p>For a discrete space:</p>
+<div class="arithmatex">\[
+\sum_x K(x_i,x)=1
+\]</div>
+<p>For a continuous space:</p>
+<div class="arithmatex">\[
+\int_x K(x_i,x)dx=1
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Each observation contributes one full unit of probability mass, spread over the outcome space.</p>
+</blockquote>
+<h3 id="15-kde-with-one-observation">15. KDE with One Observation<a class="headerlink" href="#15-kde-with-one-observation" title="Permanent link">&para;</a></h3>
+<p>If we have only one observation:</p>
+<div class="arithmatex">\[
+x_1
+\]</div>
+<p>then the kernel density estimate is:</p>
+<div class="arithmatex">\[
+\hat{p}(X=x)=K(x_1,x)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The estimated density is just the kernel centered on the single observation.</p>
+</blockquote>
+<p>For example, if the observation is:</p>
+<div class="arithmatex">\[
+120 \text{ Hz}
+\]</div>
+<p>then KDE places a small distribution centered at 120 Hz.</p>
+<p>Values close to 120 Hz receive high density.</p>
+<p>Values far from 120 Hz receive low density.</p>
+<h3 id="16-kde-with-many-observations">16. KDE with Many Observations<a class="headerlink" href="#16-kde-with-many-observations" title="Permanent link">&para;</a></h3>
+<p>If we have observations:</p>
+<div class="arithmatex">\[
+x_1,x_2,\dots,x_n
+\]</div>
+<p>then the kernel density estimate at point <span class="arithmatex">\(x\)</span> is:</p>
+<div class="arithmatex">\[
+\hat{p}(x)=\frac{1}{n}\sum_{i=1}^{n}K(x_i,x)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The estimated density at <span class="arithmatex">\(x\)</span> is the average contribution from all observed data points.</p>
+</blockquote>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\hat{p}(x)\)</span></td>
+<td>estimated density at point <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(n\)</span></td>
+<td>number of observations</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_i\)</span></td>
+<td>the <span class="arithmatex">\(i\)</span>-th observation</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K(x_i,x)\)</span></td>
+<td>kernel contribution from observation <span class="arithmatex">\(x_i\)</span> to point <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_{i=1}^n\)</span></td>
+<td>add contributions from all observations</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\frac{1}{n}\)</span></td>
+<td>average the contributions</td>
+</tr>
+</tbody>
+</table>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>KDE = average of many small probability clouds,
+one cloud centered on each observation.
+</code></pre></div>
+<h3 id="17-normal-kernel">17. Normal Kernel<a class="headerlink" href="#17-normal-kernel" title="Permanent link">&para;</a></h3>
+<p>For continuous variables, a common kernel is the <strong>normal kernel</strong>.</p>
+<p>A normal kernel places a normal distribution around each observation.</p>
+<p>If the observation is:</p>
+<div class="arithmatex">\[
+x_i
+\]</div>
+<p>then the kernel is centered at:</p>
+<div class="arithmatex">\[
+x_i
+\]</div>
+<p>The bandwidth is often written as:</p>
+<div class="arithmatex">\[
+b
+\]</div>
+<p>The bandwidth controls the spread of each kernel.</p>
+<p>The KDE using a normal kernel is:</p>
+<div class="arithmatex">\[
+\hat{p}(X=x) = 
+\frac{1}{n\sqrt{2\pi b^2}}
+\sum_{i=1}^{n}
+\exp\left[
+-\frac{(x-x_i)^2}{2b^2}
+\right]
+\]</div>
+<p>This formula means:</p>
+<blockquote>
+<p>Put a normal curve around each observation <span class="arithmatex">\(x_i\)</span>, then average all the curves.</p>
+</blockquote>
+<h3 id="18-understanding-the-normal-kernel-formula">18. Understanding the Normal-Kernel Formula<a class="headerlink" href="#18-understanding-the-normal-kernel-formula" title="Permanent link">&para;</a></h3>
+<p>The formula is:</p>
+<div class="arithmatex">\[
+\hat{p}(X=x) =
+\frac{1}{n\sqrt{2\pi b^2}}
+\sum_{i=1}^{n}
+\exp\left[
+-\frac{(x-x_i)^2}{2b^2}
+\right]
+\]</div>
+<p>The main components are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x\)</span></td>
+<td>point where we estimate density</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_i\)</span></td>
+<td>one observed data point</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x-x_i\)</span></td>
+<td>distance between <span class="arithmatex">\(x\)</span> and observation <span class="arithmatex">\(x_i\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((x-x_i)^2\)</span></td>
+<td>squared distance</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td>bandwidth</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b^2\)</span></td>
+<td>variance of the kernel</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\exp[\cdot]\)</span></td>
+<td>exponential decay with distance</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_{i=1}^n\)</span></td>
+<td>add contributions from all observations</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\frac{1}{n}\)</span></td>
+<td>average over observations</td>
+</tr>
+</tbody>
+</table>
+<p>If <span class="arithmatex">\(x\)</span> is close to <span class="arithmatex">\(x_i\)</span>, then:</p>
+<div class="arithmatex">\[
+(x-x_i)^2
+\]</div>
+<p>is small.</p>
+<p>So the kernel contribution is large.</p>
+<p>If <span class="arithmatex">\(x\)</span> is far from <span class="arithmatex">\(x_i\)</span>, then:</p>
+<div class="arithmatex">\[
+(x-x_i)^2
+\]</div>
+<p>is large.</p>
+<p>So the kernel contribution is small.</p>
+<h3 id="19-bandwidth">19. Bandwidth<a class="headerlink" href="#19-bandwidth" title="Permanent link">&para;</a></h3>
+<p>The <strong>bandwidth</strong> controls how smooth the KDE is.</p>
+<p>For the normal kernel, the bandwidth is the standard deviation of the kernel.</p>
+<p>If the bandwidth is small:</p>
+<div class="highlight"><pre><span></span><code>each observation creates a narrow peak
+the density follows the data very closely
+the estimate may be too jagged
+</code></pre></div>
+<p>If the bandwidth is large:</p>
+<div class="highlight"><pre><span></span><code>each observation creates a wide bump
+the density becomes smoother
+the estimate may hide important details
+</code></pre></div>
+<p>So bandwidth controls the balance between:</p>
+<div class="highlight"><pre><span></span><code>fitting the data closely
+generalizing beyond the data
+</code></pre></div>
+<h3 id="20-normal-kernel-example">20. Normal Kernel Example<a class="headerlink" href="#20-normal-kernel-example" title="Permanent link">&para;</a></h3>
+<p>Suppose we have three observations:</p>
+<div class="arithmatex">\[
+100,\quad 110,\quad 120
+\]</div>
+<p>Using KDE, we place a small normal curve around each observation.</p>
+<p>The estimated density is the average of these three curves.</p>
+<p>At:</p>
+<div class="arithmatex">\[
+x=110
+\]</div>
+<p>the observation 110 contributes strongly.</p>
+<p>The observations 100 and 120 also contribute, but less strongly.</p>
+<p>At:</p>
+<div class="arithmatex">\[
+x=115
+\]</div>
+<p>both 110 and 120 contribute substantially.</p>
+<p>So KDE gives smooth density between observed values.</p>
+<p>This is why KDE avoids the problem of assigning zero density to gaps between observations.</p>
+<h3 id="21-rectangular-kernel">21. Rectangular Kernel<a class="headerlink" href="#21-rectangular-kernel" title="Permanent link">&para;</a></h3>
+<p>Another possible kernel is the <strong>rectangular kernel</strong>.</p>
+<p>A rectangular kernel spreads probability uniformly over a fixed interval around each observation.</p>
+<p>For example, if the bandwidth is:</p>
+<div class="arithmatex">\[
+b=20
+\]</div>
+<p>and the observation is:</p>
+<div class="arithmatex">\[
+x_i=120
+\]</div>
+<p>then the rectangular kernel spreads probability over an interval centered at 120.</p>
+<p>The idea is:</p>
+<div class="highlight"><pre><span></span><code>nearby values inside the window receive equal weight
+values outside the window receive zero weight
+</code></pre></div>
+<p>Compared with the normal kernel, the rectangular kernel is less smooth.</p>
+<h3 id="22-kde-and-non-zero-density">22. KDE and Non-Zero Density<a class="headerlink" href="#22-kde-and-non-zero-density" title="Permanent link">&para;</a></h3>
+<p>One advantage of KDE is that it usually gives non-zero density to values near observations.</p>
+<p>For example, even if no observed F0 value is exactly:</p>
+<div class="arithmatex">\[
+119 \text{ Hz}
+\]</div>
+<p>KDE may still assign positive density to 119 Hz if nearby observations exist.</p>
+<p>This is because nearby observations contribute density to 119 Hz.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>KDE generalizes from observed data to nearby unobserved values.
+</code></pre></div>
+<h3 id="23-non-parametric-estimation">23. Non-Parametric Estimation<a class="headerlink" href="#23-non-parametric-estimation" title="Permanent link">&para;</a></h3>
+<p>Histogram-based and kernel-based methods are often called <strong>non-parametric estimation</strong>.</p>
+<p>A non-parametric method does not assume a fixed simple family such as:</p>
+<div class="highlight"><pre><span></span><code>normal distribution
+uniform distribution
+Bernoulli distribution
+</code></pre></div>
+<p>Instead, the estimated density can become more complex as the amount of data increases.</p>
+<p>In density estimation:</p>
+<div class="highlight"><pre><span></span><code>Non-parametric estimation:
+the shape of the estimated distribution can grow more complex with more data.
+
+Parametric estimation:
+the distribution is restricted to a pre-specified family of models.
+</code></pre></div>
+<p>For example, if we assume that F0 values follow a normal distribution, then we estimate only the parameters:</p>
+<div class="arithmatex">\[
+\mu
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+\sigma^2
+\]</div>
+<p>That is parametric estimation.</p>
+<p>But if we use KDE, the shape is built directly from the data.</p>
+<p>That is non-parametric estimation.</p>
+<h3 id="24-kde-for-discrete-densities">24. KDE for Discrete Densities<a class="headerlink" href="#24-kde-for-discrete-densities" title="Permanent link">&para;</a></h3>
+<p>Kernel density estimation can also be used for discrete outcomes.</p>
+<p>This is useful when:</p>
+<div class="highlight"><pre><span></span><code>the number of possible outcomes is large
+the number of observations is relatively small
+many possible outcomes are unattested
+</code></pre></div>
+<p>This situation is common in language.</p>
+<p>For example, we may want to estimate probabilities over possible phonological forms.</p>
+<p>Some possible forms occur in the lexicon.</p>
+<p>Other possible forms do not occur, but they may still be phonologically plausible.</p>
+<p>A relative-frequency estimate would assign zero probability to unattested forms.</p>
+<p>KDE can avoid this by giving probability to forms similar to attested forms.</p>
+<h3 id="25-example-cvc-lexical-forms">25. Example: CVC Lexical Forms<a class="headerlink" href="#25-example-cvc-lexical-forms" title="Permanent link">&para;</a></h3>
+<p>Levy gives a toy example involving consonant-vowel-consonant forms.</p>
+<p>The phonemes are:</p>
+<div class="highlight"><pre><span></span><code>/t/, /p/, /k/, /æ/, /ʌ/, /ʊ/
+</code></pre></div>
+<p>The possible CVC forms include combinations such as:</p>
+<div class="highlight"><pre><span></span><code>/pæt/
+/tʊt/
+/kʌp/
+</code></pre></div>
+<p>There are 27 possible forms.</p>
+<p>Some occur in English.</p>
+<p>Others do not.</p>
+<p>The goal is to estimate a probability distribution over possible forms.</p>
+<h3 id="26-string-edit-distance">26. String-Edit Distance<a class="headerlink" href="#26-string-edit-distance" title="Permanent link">&para;</a></h3>
+<p>To define similarity between forms, Levy uses string-edit distance.</p>
+<p>For these three-phoneme sequences, the distance is simply:</p>
+<blockquote>
+<p>the number of positions at which two forms differ.</p>
+</blockquote>
+<p>For example:</p>
+<div class="arithmatex">\[
+D(\text{/pæt/}, \text{/tʊt/}) = 2
+\]</div>
+<p>Why?</p>
+<p>Compare the two strings:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Position</th>
+<th>/pæt/</th>
+<th>/tʊt/</th>
+<th>Same or Different</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>/p/</td>
+<td>/t/</td>
+<td>different</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>/æ/</td>
+<td>/ʊ/</td>
+<td>different</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>/t/</td>
+<td>/t/</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p>There are two different positions.</p>
+<h3 id="27-discrete-kernel-based-on-similarity">27. Discrete Kernel Based on Similarity<a class="headerlink" href="#27-discrete-kernel-based-on-similarity" title="Permanent link">&para;</a></h3>
+<p>Levy defines a kernel where more similar forms receive higher scores.</p>
+<p>The kernel is proportional to:</p>
+<div class="arithmatex">\[
+K(x,x') \propto \frac{1}{(1+D(x,x'))^3}
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The larger the distance between two forms, the smaller the kernel value.</p>
+</blockquote>
+<p>If two forms are identical, then:</p>
+<div class="arithmatex">\[
+D(x,x')=0
+\]</div>
+<p>So the unnormalized kernel score is:</p>
+<div class="arithmatex">\[
+\frac{1}{(1+0)^3}=1
+\]</div>
+<p>If two forms differ in one position:</p>
+<div class="arithmatex">\[
+D(x,x')=1
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+\frac{1}{(1+1)^3}=\frac{1}{8}
+\]</div>
+<p>If two forms differ in two positions:</p>
+<div class="arithmatex">\[
+D(x,x')=2
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+\frac{1}{(1+2)^3}=\frac{1}{27}
+\]</div>
+<p>If two forms differ in three positions:</p>
+<div class="arithmatex">\[
+D(x,x')=3
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+\frac{1}{(1+3)^3}=\frac{1}{64}
+\]</div>
+<p>So similarity decreases quickly with distance.</p>
+<h3 id="28-why-the-kernel-uses-propto">28. Why the Kernel Uses <span class="arithmatex">\(\propto\)</span><a class="headerlink" href="#28-why-the-kernel-uses-propto" title="Permanent link">&para;</a></h3>
+<p>The formula:</p>
+<div class="arithmatex">\[
+K(x,x') \propto \frac{1}{(1+D(x,x'))^3}
+\]</div>
+<p>uses proportionality because the raw scores may not sum to 1.</p>
+<p>A kernel must satisfy:</p>
+<div class="arithmatex">\[
+\sum_x K(x_i,x)=1
+\]</div>
+<p>So we need to normalize the scores.</p>
+<p>For each observation <span class="arithmatex">\(x_i\)</span>, define a normalizing constant:</p>
+<div class="arithmatex">\[
+Z_i=
+\sum_{x_j}
+\frac{1}{(1+D(x_i,x_j))^3}
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+K(x_i,x') =
+\frac{1}{Z_i}
+\frac{1}{(1+D(x_i,x'))^3}
+\]</div>
+<p>This is the same normalization idea from Section 2.8.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>First compute similarity scores.
+
+Then divide by the total score.
+
+The result is a proper kernel distribution.
+</code></pre></div>
+<h3 id="29-what-kde-does-for-unattested-forms">29. What KDE Does for Unattested Forms<a class="headerlink" href="#29-what-kde-does-for-unattested-forms" title="Permanent link">&para;</a></h3>
+<p>Relative-frequency estimation assigns zero probability to unattested forms.</p>
+<p>For example, if a possible CVC form is not in the observed lexicon, relative frequency gives:</p>
+<div class="arithmatex">\[
+\hat{P}(x)=0
+\]</div>
+<p>But KDE can assign non-zero probability to unattested forms if they are similar to attested forms.</p>
+<p>This is important for modeling linguistic judgments.</p>
+<p>For example, speakers may judge an unattested nonce word as relatively natural if it is similar to many real words.</p>
+<p>KDE captures this idea by assigning probability according to neighborhood density.</p>
+<h3 id="30-kde-and-exemplar-models">30. KDE and Exemplar Models<a class="headerlink" href="#30-kde-and-exemplar-models" title="Permanent link">&para;</a></h3>
+<p>KDE is closely related to <strong>exemplar models</strong>.</p>
+<p>An exemplar model stores observed examples and uses them to judge new cases.</p>
+<p>In KDE, to estimate the probability of a new point <span class="arithmatex">\(x\)</span>, we compare <span class="arithmatex">\(x\)</span> to all observed examples:</p>
+<div class="arithmatex">\[
+x_1,x_2,\dots,x_n
+\]</div>
+<p>The KDE formula is:</p>
+<div class="arithmatex">\[
+\hat{p}(x)=\frac{1}{n}\sum_{i=1}^{n}K(x_i,x)
+\]</div>
+<p>This explicitly requires access to the whole dataset.</p>
+<p>In language modeling, such stored examples are called <strong>exemplars</strong>.</p>
+<p>So KDE is naturally an exemplar-based method.</p>
+<h3 id="31-core-components-of-an-exemplar-model">31. Core Components of an Exemplar Model<a class="headerlink" href="#31-core-components-of-an-exemplar-model" title="Permanent link">&para;</a></h3>
+<p>Levy emphasizes that an exemplar model depends on two key choices:</p>
+<ol>
+<li>the representation of possible exemplars;</li>
+<li>the similarity metric between exemplars.</li>
+</ol>
+<p>For phonological forms, the representation might be:</p>
+<div class="highlight"><pre><span></span><code>phoneme sequences
+</code></pre></div>
+<p>The similarity metric might be:</p>
+<div class="highlight"><pre><span></span><code>string-edit distance
+</code></pre></div>
+<p>For syntactic structures, the representation might be:</p>
+<div class="highlight"><pre><span></span><code>parse trees
+dependency structures
+constructional patterns
+</code></pre></div>
+<p>The similarity metric might compare structural overlap.</p>
+<p>In KDE, the kernel defines the similarity metric.</p>
+<h3 id="32-criticism-of-exemplar-models">32. Criticism of Exemplar Models<a class="headerlink" href="#32-criticism-of-exemplar-models" title="Permanent link">&para;</a></h3>
+<p>A common criticism is psychological plausibility.</p>
+<p>Exemplar models often require storing all observed examples and comparing new items against all stored examples.</p>
+<p>This may seem cognitively expensive.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Does a speaker store every linguistic experience?
+Does a speaker search all stored examples whenever judging a new form?
+</code></pre></div>
+<p>Levy does not take a strong position on this issue here.</p>
+<p>But he notes that later methods will not always require exhaustive storage and recall of the full dataset.</p>
+<h3 id="33-evaluating-estimated-probability-densities">33. Evaluating Estimated Probability Densities<a class="headerlink" href="#33-evaluating-estimated-probability-densities" title="Permanent link">&para;</a></h3>
+<p>There are many ways to estimate a density from the same dataset.</p>
+<p>Different methods encode different learning biases.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>relative frequency gives zero probability to unseen outcomes
+KDE spreads probability to similar outcomes
+histograms depend on bin choices
+parametric models impose a distributional shape
+</code></pre></div>
+<p>So we need ways to evaluate estimated densities.</p>
+<p>Section 2.11 discusses two approaches:</p>
+<div class="highlight"><pre><span></span><code>classification accuracy
+likelihood
+</code></pre></div>
+<h3 id="34-classification-accuracy">34. Classification Accuracy<a class="headerlink" href="#34-classification-accuracy" title="Permanent link">&para;</a></h3>
+<p>Classification accuracy is mainly used for discrete outcomes.</p>
+<p>The idea is simple:</p>
+<blockquote>
+<p>Use the estimated distribution to predict the most likely outcome, then check how often the prediction is correct.</p>
+</blockquote>
+<p>For example, in the German grammatical function data, the most frequent outcome is:</p>
+<div class="arithmatex">\[
+\langle SB,DO\rangle
+\]</div>
+<p>So without any further information, the best prediction for a new observation is:</p>
+<div class="arithmatex">\[
+\langle SB,DO\rangle
+\]</div>
+<p>If we make three predictions and the actual outcomes are:</p>
+<div class="highlight"><pre><span></span><code>&lt;SB, DO&gt;
+&lt;SB, IO&gt;
+&lt;SB, DO&gt;
+</code></pre></div>
+<p>then two predictions are correct.</p>
+<p>So classification accuracy is:</p>
+<div class="arithmatex">\[
+\frac{2}{3}
+\]</div>
+<h3 id="35-formula-for-classification-accuracy">35. Formula for Classification Accuracy<a class="headerlink" href="#35-formula-for-classification-accuracy" title="Permanent link">&para;</a></h3>
+<p>If we make <span class="arithmatex">\(n\)</span> predictions and <span class="arithmatex">\(c\)</span> of them are correct, then:</p>
+<div class="arithmatex">\[
+\text{Accuracy}=\frac{c}{n}
+\]</div>
+<p>For example, if 45 predictions are correct out of 57:</p>
+<div class="arithmatex">\[
+\text{Accuracy}=\frac{45}{57}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+\text{Accuracy}\approx 0.79
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The model correctly predicted about 79% of the held-out observations.</p>
+</blockquote>
+<h3 id="36-held-out-evaluation">36. Held-Out Evaluation<a class="headerlink" href="#36-held-out-evaluation" title="Permanent link">&para;</a></h3>
+<p>In real data analysis, we often obtain a dataset all at once.</p>
+<p>To evaluate a model, we can split the data into two parts:</p>
+<div class="highlight"><pre><span></span><code>training data
+held-out test data
+</code></pre></div>
+<p>The steps are:</p>
+<div class="highlight"><pre><span></span><code>1. Remove a small part of the dataset.
+2. Use the remaining data to estimate the density.
+3. Test the estimate on the removed data.
+</code></pre></div>
+<p>The removed data is called <strong>held-out data</strong>.</p>
+<p>This is useful because it tests whether the estimate generalizes to new data.</p>
+<h3 id="37-example-of-held-out-evaluation">37. Example of Held-Out Evaluation<a class="headerlink" href="#37-example-of-held-out-evaluation" title="Permanent link">&para;</a></h3>
+<p>Suppose the German grammatical-function dataset has:</p>
+<div class="arithmatex">\[
+570
+\]</div>
+<p>observations.</p>
+<p>We hold out 10%:</p>
+<div class="arithmatex">\[
+57
+\]</div>
+<p>observations.</p>
+<p>Suppose the held-out observations include:</p>
+<div class="highlight"><pre><span></span><code>45 examples of &lt;SB, DO&gt;
+7 examples of &lt;SB, IO&gt;
+3 examples of &lt;IO, SB&gt;
+2 examples of &lt;IO, DO&gt;
+</code></pre></div>
+<p>The model trained on the remaining 90% still predicts:</p>
+<div class="arithmatex">\[
+\langle SB,DO\rangle
+\]</div>
+<p>for every held-out observation.</p>
+<p>It gets 45 correct.</p>
+<p>So accuracy is:</p>
+<div class="arithmatex">\[
+\frac{45}{57}
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+\text{Accuracy}\approx 0.79
+\]</div>
+<h3 id="38-cross-validation">38. Cross-Validation<a class="headerlink" href="#38-cross-validation" title="Permanent link">&para;</a></h3>
+<p>Held-out evaluation has a weakness:</p>
+<blockquote>
+<p>The evaluation is based only on a small portion of the data.</p>
+</blockquote>
+<p>This can be noisy.</p>
+<p>A more robust method is <strong>cross-validation</strong>.</p>
+<p>In cross-validation, we split the dataset into <span class="arithmatex">\(k\)</span> parts, called <strong>folds</strong>.</p>
+<p>Then we repeat held-out evaluation <span class="arithmatex">\(k\)</span> times.</p>
+<p>Each fold serves once as the held-out test set.</p>
+<p>The results are averaged.</p>
+<h3 id="39-k-fold-cross-validation">39. <span class="arithmatex">\(k\)</span>-Fold Cross-Validation<a class="headerlink" href="#39-k-fold-cross-validation" title="Permanent link">&para;</a></h3>
+<p>The steps are:</p>
+<div class="highlight"><pre><span></span><code>1. Split the data into k equal parts.
+2. Use k-1 parts for training.
+3. Use the remaining part for testing.
+4. Repeat this process k times.
+5. Average the evaluation scores.
+</code></pre></div>
+<p>For example, in 4-fold cross-validation:</p>
+<div class="highlight"><pre><span></span><code>Fold 1 is tested, folds 2–4 are used for training.
+Fold 2 is tested, folds 1, 3, 4 are used for training.
+Fold 3 is tested, folds 1, 2, 4 are used for training.
+Fold 4 is tested, folds 1–3 are used for training.
+</code></pre></div>
+<p>This gives a more stable estimate of model performance.</p>
+<h3 id="40-leave-one-out-cross-validation">40. Leave-One-Out Cross-Validation<a class="headerlink" href="#40-leave-one-out-cross-validation" title="Permanent link">&para;</a></h3>
+<p>A special case is <strong>leave-one-out cross-validation</strong>.</p>
+<p>If there are <span class="arithmatex">\(n\)</span> observations, then there are <span class="arithmatex">\(n\)</span> folds.</p>
+<p>Each time:</p>
+<div class="highlight"><pre><span></span><code>one observation is held out
+the model is trained on all the others
+the held-out observation is tested
+</code></pre></div>
+<p>This uses as much training data as possible.</p>
+<p>It can be useful when computation is fast.</p>
+<h3 id="41-why-classification-accuracy-is-limited">41. Why Classification Accuracy Is Limited<a class="headerlink" href="#41-why-classification-accuracy-is-limited" title="Permanent link">&para;</a></h3>
+<p>Classification accuracy is easy to understand, but it is brittle.</p>
+<p>It discards much information from the estimated distribution.</p>
+<p>For example, suppose we are predicting between:</p>
+<div class="highlight"><pre><span></span><code>day and night
+night and day
+</code></pre></div>
+<p>If:</p>
+<div class="arithmatex">\[
+\hat{P}(d)=0.51
+\]</div>
+<p>we predict:</p>
+<div class="arithmatex">\[
+d
+\]</div>
+<p>If:</p>
+<div class="arithmatex">\[
+\hat{P}(d)=0.99
+\]</div>
+<p>we also predict:</p>
+<div class="arithmatex">\[
+d
+\]</div>
+<p>Classification accuracy treats these two cases the same.</p>
+<p>But they are very different probability estimates.</p>
+<p>A model with 0.99 confidence makes a much stronger prediction than a model with 0.51 confidence.</p>
+<p>Classification accuracy ignores this difference.</p>
+<p>Also, classification accuracy does not work naturally for continuous variables.</p>
+<p>For continuous variables, exact outcomes are not predicted in the same way.</p>
+<p>This motivates likelihood-based evaluation.</p>
+<h3 id="42-likelihood-based-evaluation">42. Likelihood-Based Evaluation<a class="headerlink" href="#42-likelihood-based-evaluation" title="Permanent link">&para;</a></h3>
+<p><strong>Likelihood</strong> evaluates how much probability or density an estimated model assigns to the observed data.</p>
+<p>Suppose we have an estimated distribution:</p>
+<div class="arithmatex">\[
+\hat{P}
+\]</div>
+<p>and observed data:</p>
+<div class="arithmatex">\[
+y
+\]</div>
+<p>The likelihood is:</p>
+<div class="arithmatex">\[
+P(y|\hat{P})
+\]</div>
+<p>This is read as:</p>
+<div class="highlight"><pre><span></span><code>the probability of the observed data y under the estimated distribution P-hat
+</code></pre></div>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>A good model assigns high probability to the data that actually occur.
+</code></pre></div>
+<h3 id="43-likelihood-for-independent-observations">43. Likelihood for Independent Observations<a class="headerlink" href="#43-likelihood-for-independent-observations" title="Permanent link">&para;</a></h3>
+<p>Suppose the observations are:</p>
+<div class="arithmatex">\[
+y_1,y_2,\dots,y_n
+\]</div>
+<p>If we assume they are independent, then the likelihood of the whole dataset is the product of the likelihoods of individual observations:</p>
+<div class="arithmatex">\[
+P(y|\hat{P})=\prod_{i=1}^{n}P(y_i|\hat{P})
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Multiply the probability of each observation under the estimated model.</p>
+</blockquote>
+<p>For example, if there are three observations:</p>
+<div class="arithmatex">\[
+y_1,y_2,y_3
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+P(y|\hat{P}) =
+P(y_1|\hat{P})P(y_2|\hat{P})P(y_3|\hat{P})
+\]</div>
+<h3 id="44-why-we-use-log-likelihood">44. Why We Use Log-Likelihood<a class="headerlink" href="#44-why-we-use-log-likelihood" title="Permanent link">&para;</a></h3>
+<p>Likelihoods can become extremely small.</p>
+<p>For example, if we multiply many probabilities smaller than 1:</p>
+<div class="arithmatex">\[
+0.1 \times 0.2 \times 0.05 \times \cdots
+\]</div>
+<p>the product quickly becomes tiny.</p>
+<p>This can cause computational underflow.</p>
+<p>To avoid this, we use <strong>log-likelihood</strong>.</p>
+<p>The log of a product is the sum of logs.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+\log P(y|\hat{P}) =
+\sum_{i=1}^{n}\log P(y_i|\hat{P})
+\]</div>
+<p>This is easier and more stable to compute.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>likelihood multiplies probabilities
+
+log-likelihood adds log probabilities
+</code></pre></div>
+<hr />
+<h3 id="45-components-of-the-log-likelihood-formula">45. Components of the Log-Likelihood Formula<a class="headerlink" href="#45-components-of-the-log-likelihood-formula" title="Permanent link">&para;</a></h3>
+<p>The formula is:</p>
+<div class="arithmatex">\[
+\log P(y|\hat{P}) =
+\sum_{i=1}^{n}\log P(y_i|\hat{P})
+\]</div>
+<p>The components are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(y\)</span></td>
+<td>full dataset</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y_i\)</span></td>
+<td>one observation</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\hat{P}\)</span></td>
+<td>estimated probability distribution</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(y_i \| \hat{P})\)</span></td>
+<td>probability/density assigned to observation <span class="arithmatex">\(y_i\)</span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\log\)</span></td>
+<td>logarithm</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_{i=1}^{n}\)</span></td>
+<td>add over all observations</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\log P(y        \| \hat{P})\)</span></td>
+<td>total log-likelihood of the dataset</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A higher log-likelihood means the model assigns more probability to the observed data.</p>
+<h3 id="46-training-likelihood-vs-held-out-likelihood">46. Training Likelihood vs. Held-Out Likelihood<a class="headerlink" href="#46-training-likelihood-vs-held-out-likelihood" title="Permanent link">&para;</a></h3>
+<p>Likelihood can be evaluated on:</p>
+<div class="highlight"><pre><span></span><code>training data
+held-out data
+cross-validated data
+</code></pre></div>
+<p>But evaluating likelihood on the same data used to estimate the model can be dangerous.</p>
+<p>Why?</p>
+<p>Because a model can fit the training data too closely.</p>
+<p>This is called <strong>overfitting</strong>.</p>
+<h3 id="47-overfitting">47. Overfitting<a class="headerlink" href="#47-overfitting" title="Permanent link">&para;</a></h3>
+<p><strong>Overfitting</strong> means:</p>
+<blockquote>
+<p>The model captures the observed data too closely and fails to generalize well to new data.</p>
+</blockquote>
+<p>In KDE, overfitting can happen when the bandwidth is too small.</p>
+<p>A very small bandwidth places a narrow peak around each observation.</p>
+<p>This gives high density to the exact training observations.</p>
+<p>So the training likelihood becomes very high.</p>
+<p>But the model may assign low density to nearby new observations.</p>
+<p>In plain language:</p>
+<div class="highlight"><pre><span></span><code>The model memorizes the data instead of learning a general pattern.
+</code></pre></div>
+<h3 id="48-bandwidth-and-overfitting">48. Bandwidth and Overfitting<a class="headerlink" href="#48-bandwidth-and-overfitting" title="Permanent link">&para;</a></h3>
+<p>In KDE, bandwidth controls smoothness.</p>
+<table>
+<thead>
+<tr>
+<th>Bandwidth</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>too small</td>
+<td>very jagged density; overfits data</td>
+</tr>
+<tr>
+<td>moderate</td>
+<td>balances fit and generalization</td>
+</tr>
+<tr>
+<td>too large</td>
+<td>too smooth; misses important patterns</td>
+</tr>
+</tbody>
+</table>
+<p>If bandwidth is very small, the KDE puts most probability mass around the observed points.</p>
+<p>This increases likelihood on the training data.</p>
+<p>But it may reduce likelihood on held-out data.</p>
+<p>So training likelihood alone can be misleading.</p>
+<h3 id="49-cross-validated-likelihood">49. Cross-Validated Likelihood<a class="headerlink" href="#49-cross-validated-likelihood" title="Permanent link">&para;</a></h3>
+<p>Cross-validated likelihood evaluates the model on data not used for training.</p>
+<p>This gives a better estimate of generalization.</p>
+<p>In Levy’s F0 example, narrow bandwidths give high likelihood on the training data.</p>
+<p>But cross-validated likelihood shows that the best bandwidth is not extremely small.</p>
+<p>Instead, it reaches a maximum at an intermediate bandwidth.</p>
+<p>The lesson is:</p>
+<div class="highlight"><pre><span></span><code>Good models must balance complexity and generalization.
+</code></pre></div>
+<h3 id="50-complexity-and-generalization">50. Complexity and Generalization<a class="headerlink" href="#50-complexity-and-generalization" title="Permanent link">&para;</a></h3>
+<p>A density estimate can be too simple or too complex.</p>
+<p>If it is too simple, it misses important patterns.</p>
+<p>If it is too complex, it fits noise in the observed data.</p>
+<p>The goal is to find a balance.</p>
+<p>This is one of the central problems in statistical inference.</p>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>A model should fit the data,
+but it should also generalize to new data.
+</code></pre></div>
+<h3 id="51-key-terms">51. Key Terms<a class="headerlink" href="#51-key-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>statistical inference</td>
+<td>inferring a distribution or model from data</td>
+</tr>
+<tr>
+<td>density estimation</td>
+<td>estimating a probability distribution from observations</td>
+</tr>
+<tr>
+<td>relative-frequency estimation</td>
+<td>estimating probability as observed count divided by total count</td>
+</tr>
+<tr>
+<td>data sparsity</td>
+<td>problem where many possible outcomes have few or no observations</td>
+</tr>
+<tr>
+<td>histogram</td>
+<td>density estimate based on bins</td>
+</tr>
+<tr>
+<td>bin</td>
+<td>interval used to group continuous observations</td>
+</tr>
+<tr>
+<td>kernel</td>
+<td>weighting function centered on an observation</td>
+</tr>
+<tr>
+<td>kernel density estimation</td>
+<td>density estimation by averaging kernels over observations</td>
+</tr>
+<tr>
+<td>bandwidth</td>
+<td>parameter controlling kernel width and smoothness</td>
+</tr>
+<tr>
+<td>normal kernel</td>
+<td>kernel shaped like a normal distribution</td>
+</tr>
+<tr>
+<td>rectangular kernel</td>
+<td>kernel with uniform density over a local window</td>
+</tr>
+<tr>
+<td>non-parametric estimation</td>
+<td>estimation method whose complexity can grow with data</td>
+</tr>
+<tr>
+<td>string-edit distance</td>
+<td>measure of difference between strings</td>
+</tr>
+<tr>
+<td>exemplar model</td>
+<td>model that stores observed examples and compares new items to them</td>
+</tr>
+<tr>
+<td>classification accuracy</td>
+<td>proportion of correct predictions</td>
+</tr>
+<tr>
+<td>held-out evaluation</td>
+<td>evaluation on data removed from training</td>
+</tr>
+<tr>
+<td>cross-validation</td>
+<td>repeated held-out evaluation across folds</td>
+</tr>
+<tr>
+<td>leave-one-out cross-validation</td>
+<td>cross-validation with one observation held out each time</td>
+</tr>
+<tr>
+<td>likelihood</td>
+<td>probability of observed data under a model</td>
+</tr>
+<tr>
+<td>log-likelihood</td>
+<td>logarithm of likelihood</td>
+</tr>
+<tr>
+<td>overfitting</td>
+<td>fitting training data too closely and generalizing poorly</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

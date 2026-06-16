@@ -1,0 +1,2056 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../2-6-cumulative-distribution-functions/">
+      
+      
+        <link rel="next" href="../2-8-normalized-distributions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>2.7 Continuous Random Variables - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#27-continuous-random-variables-and-probability-density-functions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.7 Continuous Random Variables
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-3/" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#27-continuous-random-variables-and-probability-density-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Continuous Random Variables and Probability Density Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.7 Continuous Random Variables and Probability Density Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-why-we-need-continuous-random-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why We Need Continuous Random Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-discrete-vs-continuous-random-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Discrete vs. Continuous Random Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-probability-mass-function-vs-probability-density-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Probability Mass Function vs. Probability Density Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-what-is-a-probability-density-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. What Is a Probability Density Function?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-understanding-the-integral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Understanding the Integral
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-pdf-value-is-not-the-same-as-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. PDF Value Is Not the Same as Probability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-why-pxx0-for-continuous-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Why \(P(X=x)=0\) for Continuous Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-example-time-before-an-infant-hears-a-parasitic-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Example: Time Before an Infant Hears a Parasitic Gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-the-uniform-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. The Uniform Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-why-the-uniform-density-is-frac1b-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Why the Uniform Density Is \(\frac{1}{b-a}\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-notation-for-the-uniform-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Notation for the Uniform Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-example-ancient-aramaic-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Example: Ancient Aramaic Documents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-calculating-an-interval-probability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Calculating an Interval Probability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-change-of-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Change of Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-why-density-changes-when-units-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Why Density Changes When Units Change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-example-hertz-and-log-hertz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Example: Hertz and Log-Hertz
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-why-a-pdf-can-be-greater-than-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Why a PDF Can Be Greater Than 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-cumulative-distribution-function-for-continuous-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Cumulative Distribution Function for Continuous Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#19-interval-probability-from-the-cdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Interval Probability from the CDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#20-why-the-cdf-is-often-important-for-continuous-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Why the CDF Is Often Important for Continuous Variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Key Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-core-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Core Formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-3/3-3-covariance-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>2.7 Continuous Random Variables</h1>
+
+<h2 id="27-continuous-random-variables-and-probability-density-functions">2.7 Continuous Random Variables and Probability Density Functions<a class="headerlink" href="#27-continuous-random-variables-and-probability-density-functions" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-we-need-continuous-random-variables">1. Why We Need Continuous Random Variables<a class="headerlink" href="#1-why-we-need-continuous-random-variables" title="Permanent link">&para;</a></h3>
+<p>In earlier sections, we studied <strong>discrete random variables</strong>.</p>
+<p>A discrete random variable can take values from a finite or countably infinite set.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>number of heads in two coin flips: 0, 1, 2
+number of p outcomes: 0, 1, 2
+choice of word order: p or i
+</code></pre></div>
+<p>These values are separate and countable.</p>
+<p>But many real-world measurements are not like this. They can vary along a continuous scale.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>reaction time
+speech duration
+pitch
+formant frequency
+height
+weight
+age
+time before a child hears a certain linguistic structure
+</code></pre></div>
+<p>These variables can take many possible values along a real-number continuum.</p>
+<p>For example, reaction time could be:</p>
+<div class="arithmatex">\[
+0.5
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.51
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.501
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.5001
+\]</div>
+<p>and so on.</p>
+<p>So we need <strong>continuous random variables</strong>.</p>
+<p>A continuous random variable can take values along a continuum of real numbers.</p>
+<h3 id="2-discrete-vs-continuous-random-variables">2. Discrete vs. Continuous Random Variables<a class="headerlink" href="#2-discrete-vs-continuous-random-variables" title="Permanent link">&para;</a></h3>
+<p>The key difference is:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Possible Values</th>
+<th>Example</th>
+<th>Probability Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>discrete random variable</td>
+<td>separate, countable values</td>
+<td>number of heads</td>
+<td>PMF</td>
+</tr>
+<tr>
+<td>continuous random variable</td>
+<td>values along a continuum</td>
+<td>reaction time</td>
+<td>PDF</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>discrete random variable</strong> uses a <strong>probability mass function</strong>.</p>
+<p>A <strong>continuous random variable</strong> uses a <strong>probability density function</strong>.</p>
+<h3 id="3-probability-mass-function-vs-probability-density-function">3. Probability Mass Function vs. Probability Density Function<a class="headerlink" href="#3-probability-mass-function-vs-probability-density-function" title="Permanent link">&para;</a></h3>
+<p>A <strong>probability mass function</strong>, or <strong>PMF</strong>, gives probability to exact values.</p>
+<p>For example, if <span class="arithmatex">\(X\)</span> is the number of heads in two coin flips:</p>
+<div class="arithmatex">\[
+P(X=0)
+\]</div>
+<div class="arithmatex">\[
+P(X=1)
+\]</div>
+<div class="arithmatex">\[
+P(X=2)
+\]</div>
+<p>These exact values can each have positive probability.</p>
+<p>But for a continuous random variable, we do not usually ask for the probability of one exact point.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+P(X = 0.5)
+\]</div>
+<p>For a continuous random variable, this probability is:</p>
+<div class="arithmatex">\[
+P(X = 0.5) = 0
+\]</div>
+<p>This is because a single point has no width.</p>
+<p>Instead, we ask for the probability that <span class="arithmatex">\(X\)</span> falls inside an interval:</p>
+<div class="arithmatex">\[
+P(0.4 \le X \le 0.6)
+\]</div>
+<p>So the key difference is:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Used For</th>
+<th>What It Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PMF</td>
+<td>discrete random variables</td>
+<td>probability of exact values</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>continuous random variables</td>
+<td>density; probability comes from area</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-what-is-a-probability-density-function">4. What Is a Probability Density Function?<a class="headerlink" href="#4-what-is-a-probability-density-function" title="Permanent link">&para;</a></h3>
+<p>A <strong>probability density function</strong>, or <strong>PDF</strong>, is a function that assigns a non-negative density to every real number.</p>
+<p>Levy writes the PDF as:</p>
+<div class="arithmatex">\[
+p(x)
+\]</div>
+<p>The PDF must satisfy two important properties.</p>
+<p>First, it must be non-negative:</p>
+<div class="arithmatex">\[
+p(x) \ge 0
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Density cannot be negative.</p>
+</blockquote>
+<p>Second, the total area under the PDF curve must equal 1:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x) dx = 1
+\]</div>
+<p>This is the continuous version of the properness requirement.</p>
+<p>For a discrete PMF, probabilities add up to 1:</p>
+<div class="arithmatex">\[
+\sum_x P(X=x) = 1
+\]</div>
+<p>For a continuous PDF, densities integrate to 1:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x) dx = 1
+\]</div>
+<h3 id="5-understanding-the-integral">5. Understanding the Integral<a class="headerlink" href="#5-understanding-the-integral" title="Permanent link">&para;</a></h3>
+<p>The formula:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x) dx = 1
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>If we add up all the probability density across the whole real number line, the total probability is 1.</p>
+</blockquote>
+<p>The symbol:</p>
+<div class="arithmatex">\[
+\int
+\]</div>
+<p>means an <strong>integral</strong>.</p>
+<p>An integral calculates area under a curve.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x) dx
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>the total area under the PDF curve from negative infinity to positive infinity.</p>
+</blockquote>
+<p>Because the random variable must take some value, the total probability must be 1.</p>
+<h3 id="6-pdf-value-is-not-the-same-as-probability">6. PDF Value Is Not the Same as Probability<a class="headerlink" href="#6-pdf-value-is-not-the-same-as-probability" title="Permanent link">&para;</a></h3>
+<p>A PDF value is a <strong>height</strong>, not a probability.</p>
+<p>For example, suppose:</p>
+<div class="arithmatex">\[
+p(0.5)=2
+\]</div>
+<p>This does not mean:</p>
+<div class="arithmatex">\[
+P(X=0.5)=2
+\]</div>
+<p>That would be impossible, because probabilities cannot be greater than 1.</p>
+<p>Instead:</p>
+<div class="arithmatex">\[
+p(0.5)=2
+\]</div>
+<p>means:</p>
+<blockquote>
+<p>the density curve has height 2 at <span class="arithmatex">\(x=0.5\)</span>.</p>
+</blockquote>
+<p>Probability comes from <strong>area</strong>, not height.</p>
+<p>For an interval:</p>
+<div class="arithmatex">\[
+P(a \le X \le b) = \int_a^b p(x) dx
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The probability that <span class="arithmatex">\(X\)</span> falls between <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> is the area under the PDF curve from <span class="arithmatex">\(a\)</span> to <span class="arithmatex">\(b\)</span>.</p>
+</blockquote>
+<h3 id="7-why-pxx0-for-continuous-variables">7. Why <span class="arithmatex">\(P(X=x)=0\)</span> for Continuous Variables<a class="headerlink" href="#7-why-pxx0-for-continuous-variables" title="Permanent link">&para;</a></h3>
+<p>For a continuous random variable, the probability of one exact point is zero.</p>
+<p>This can be written as:</p>
+<div class="arithmatex">\[
+P(X=x)=P(x \le X \le x)
+\]</div>
+<p>The interval from <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(x\)</span> has no width.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+P(x \le X \le x) = 
+\int_x^x p(t) dt
+\]</div>
+<p>But an integral from <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(x\)</span> is zero:</p>
+<div class="arithmatex">\[
+\int_x^x p(t)dt = 0
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+P(X=x)=0
+\]</div>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>PDF value = height
+
+Probability = area
+
+A single point has height,
+but it has no width.
+
+No width means no area.
+
+No area means zero probability.
+</code></pre></div>
+<p>This does not mean that the value <span class="arithmatex">\(x\)</span> is impossible. It only means that the probability of getting exactly one infinitely precise value is zero.</p>
+<p>For continuous variables, probability becomes meaningful over intervals.</p>
+<h3 id="8-example-time-before-an-infant-hears-a-parasitic-gap">8. Example: Time Before an Infant Hears a Parasitic Gap<a class="headerlink" href="#8-example-time-before-an-infant-hears-a-parasitic-gap" title="Permanent link">&para;</a></h3>
+<p>Suppose <span class="arithmatex">\(X\)</span> is:</p>
+<div class="highlight"><pre><span></span><code>the amount of time that an infant lives before hearing a parasitic gap
+</code></pre></div>
+<p>This is naturally modeled as a continuous random variable.</p>
+<p>Why?</p>
+<p>Because time is continuous.</p>
+<p>The infant might hear a parasitic gap after:</p>
+<div class="arithmatex">\[
+100.5
+\]</div>
+<p>days, or:</p>
+<div class="arithmatex">\[
+100.51
+\]</div>
+<p>days, or:</p>
+<div class="arithmatex">\[
+100.501
+\]</div>
+<p>days.</p>
+<p>There are many possible values.</p>
+<p>Also, the time must be positive.</p>
+<p>So the density should satisfy:</p>
+<div class="arithmatex">\[
+p(x) &gt; 0
+\]</div>
+<p>only when:</p>
+<div class="arithmatex">\[
+x &gt; 0
+\]</div>
+<p>For impossible values, such as negative time, the density should be:</p>
+<div class="arithmatex">\[
+p(x)=0
+\]</div>
+<p>for:</p>
+<div class="arithmatex">\[
+x \le 0
+\]</div>
+<h3 id="9-the-uniform-distribution">9. The Uniform Distribution<a class="headerlink" href="#9-the-uniform-distribution" title="Permanent link">&para;</a></h3>
+<p>The simplest continuous distribution is the <strong>uniform distribution</strong>.</p>
+<p>A uniform distribution assigns equal density to every point inside an interval.</p>
+<p>Suppose the interval is:</p>
+<div class="arithmatex">\[
+[a,b]
+\]</div>
+<p>This means the random variable can take values between <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span>.</p>
+<p>For a uniform distribution:</p>
+<div class="highlight"><pre><span></span><code>all values between a and b are treated equally
+</code></pre></div>
+<p>The density is constant inside the interval and zero outside the interval.</p>
+<p>Because the total area must equal 1, the height of the density must be:</p>
+<div class="arithmatex">\[
+\frac{1}{b-a}
+\]</div>
+<p>So the PDF is:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;"><span class="arithmatex">\(p(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a \le x \le b\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{b-a}\)</span></td>
+</tr>
+<tr>
+<td>otherwise</td>
+<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>This means:</p>
+<ul>
+<li>if <span class="arithmatex">\(x\)</span> is inside <span class="arithmatex">\([a,b]\)</span>, the density is <span class="arithmatex">\(\frac{1}{b-a}\)</span>;</li>
+<li>if <span class="arithmatex">\(x\)</span> is outside <span class="arithmatex">\([a,b]\)</span>, the density is <span class="arithmatex">\(0\)</span>.</li>
+</ul>
+<h3 id="10-why-the-uniform-density-is-frac1b-a">10. Why the Uniform Density Is <span class="arithmatex">\(\frac{1}{b-a}\)</span><a class="headerlink" href="#10-why-the-uniform-density-is-frac1b-a" title="Permanent link">&para;</a></h3>
+<p>The interval <span class="arithmatex">\([a,b]\)</span> has width:</p>
+<div class="arithmatex">\[
+b-a
+\]</div>
+<p>The PDF has constant height:</p>
+<div class="arithmatex">\[
+\frac{1}{b-a}
+\]</div>
+<p>So the total area is:</p>
+<div class="arithmatex">\[
+\text{area} = \text{width} \times \text{height}
+\]</div>
+<p>Substitute the values:</p>
+<div class="arithmatex">\[
+\text{area} = (b-a) \times \frac{1}{b-a}
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+\text{area} = 1
+\]</div>
+<p>This satisfies the properness requirement:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x)dx = 1
+\]</div>
+<p>In plain English:</p>
+<blockquote>
+<p>The wider the interval, the lower the density must be, because the total area must stay equal to 1.</p>
+</blockquote>
+<h3 id="11-notation-for-the-uniform-distribution">11. Notation for the Uniform Distribution<a class="headerlink" href="#11-notation-for-the-uniform-distribution" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+X \sim U(a,b)
+\]</div>
+<p>This is read as:</p>
+<div class="highlight"><pre><span></span><code>X is distributed uniformly on the interval from a to b
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>X follows a uniform distribution with parameters a and b
+</code></pre></div>
+<p>Here:</p>
+<ul>
+<li><span class="arithmatex">\(X\)</span> is the random variable;</li>
+<li><span class="arithmatex">\(U\)</span> means uniform distribution;</li>
+<li><span class="arithmatex">\(a\)</span> is the lower boundary;</li>
+<li><span class="arithmatex">\(b\)</span> is the upper boundary.</li>
+</ul>
+<h3 id="12-example-ancient-aramaic-documents">12. Example: Ancient Aramaic Documents<a class="headerlink" href="#12-example-ancient-aramaic-documents" title="Permanent link">&para;</a></h3>
+<p>Suppose the written language of Ancient Aramaic was used roughly from:</p>
+<div class="arithmatex">\[
+-1000
+\]</div>
+<p>to:</p>
+<div class="arithmatex">\[
+-500
+\]</div>
+<p>Here negative numbers represent years B.C.E.</p>
+<p>So the interval is:</p>
+<div class="arithmatex">\[
+[-1000,-500]
+\]</div>
+<p>A simple model is:</p>
+<div class="arithmatex">\[
+X \sim U(-1000,-500)
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The date of an Ancient Aramaic document is modeled as uniformly distributed between 1000 B.C.E. and 500 B.C.E.</p>
+</blockquote>
+<p>The width of the interval is:</p>
+<div class="arithmatex">\[
+-500 - (-1000)
+\]</div>
+<p>Calculate:</p>
+<div class="arithmatex">\[
+-500 + 1000 = 500
+\]</div>
+<p>So the interval width is:</p>
+<div class="arithmatex">\[
+500
+\]</div>
+<p>Therefore, the density is:</p>
+<div class="arithmatex">\[
+p(x)=\frac{1}{500}
+\]</div>
+<p>for:</p>
+<div class="arithmatex">\[
+x \in [-1000,-500]
+\]</div>
+<h3 id="13-calculating-an-interval-probability">13. Calculating an Interval Probability<a class="headerlink" href="#13-calculating-an-interval-probability" title="Permanent link">&para;</a></h3>
+<p>Suppose one document is dated to:</p>
+<div class="arithmatex">\[
+-850
+\]</div>
+<p>That is, 850 B.C.E.</p>
+<p>We ask:</p>
+<blockquote>
+<p>What is the probability that another document is within 50 years of this date?</p>
+</blockquote>
+<p>Within 50 years of <span class="arithmatex">\(-850\)</span> means:</p>
+<div class="arithmatex">\[
+[-900,-800]
+\]</div>
+<p>So the probability is:</p>
+<div class="arithmatex">\[
+P(X \in [-900,-800])
+\]</div>
+<p>Because the distribution is uniform:</p>
+<div class="arithmatex">\[
+P(X \in [-900,-800]) = 
+\int_{-900}^{-800} \frac{1}{500}dx
+\]</div>
+<p>The interval width is:</p>
+<div class="arithmatex">\[
+-800 - (-900)
+\]</div>
+<p>which is:</p>
+<div class="arithmatex">\[
+100
+\]</div>
+<p>So the probability is:</p>
+<div class="arithmatex">\[
+\frac{100}{500}
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+P(X \in [-900,-800]) = \frac{1}{5}
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+0.2
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>Under the simple uniform model, there is a 20% probability that another document falls within 50 years of 850 B.C.E.</p>
+</blockquote>
+<h3 id="14-change-of-variables">14. Change of Variables<a class="headerlink" href="#14-change-of-variables" title="Permanent link">&para;</a></h3>
+<p>Levy next discusses <strong>change of variables</strong> for continuous probability densities.</p>
+<p>This matters because the same real-world measurement can be expressed in different units.</p>
+<p>For example, in phonetics, pitch can be measured in:</p>
+<div class="highlight"><pre><span></span><code>Hertz
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>log-Hertz
+</code></pre></div>
+<p>The same sound can be represented using different scales.</p>
+<p>When we change the measurement scale, the probability density changes.</p>
+<p>This is because density depends on the unit of measurement.</p>
+<h3 id="15-why-density-changes-when-units-change">15. Why Density Changes When Units Change<a class="headerlink" href="#15-why-density-changes-when-units-change" title="Permanent link">&para;</a></h3>
+<p>A continuous probability density is not a probability by itself.</p>
+<p>It is probability per unit.</p>
+<p>For example, if pitch is measured in Hertz, the density has units like:</p>
+<div class="highlight"><pre><span></span><code>probability per Hertz
+</code></pre></div>
+<p>If we change the unit to log-Hertz, the density becomes:</p>
+<div class="highlight"><pre><span></span><code>probability per log-Hertz
+</code></pre></div>
+<p>The total probability must still be 1, but the height of the density curve can change.</p>
+<p>This is why Levy emphasizes that a PDF can be greater than 1.</p>
+<p>That is not a problem.</p>
+<p>The only requirement is:</p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x) dx = 1
+\]</div>
+<p>In simple terms:</p>
+<div class="highlight"><pre><span></span><code>The height of a PDF can change when the scale changes.
+
+But the total area under the curve must remain 1.
+</code></pre></div>
+<h3 id="16-example-hertz-and-log-hertz">16. Example: Hertz and Log-Hertz<a class="headerlink" href="#16-example-hertz-and-log-hertz" title="Permanent link">&para;</a></h3>
+<p>Suppose <span class="arithmatex">\(X\)</span> is uniformly distributed over the Hertz range:</p>
+<div class="arithmatex">\[
+[100,1000]
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+X \sim U(100,1000)
+\]</div>
+<p>Now define a new random variable:</p>
+<div class="arithmatex">\[
+Y = \log_{10}X
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p><span class="arithmatex">\(Y\)</span> measures the same pitch on a log-Hertz scale.</p>
+</blockquote>
+<p>The range of <span class="arithmatex">\(Y\)</span> is:</p>
+<div class="arithmatex">\[
+[2,3]
+\]</div>
+<p>because:</p>
+<div class="arithmatex">\[
+\log_{10}(100)=2
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+\log_{10}(1000)=3
+\]</div>
+<p>To convert density from <span class="arithmatex">\(X\)</span> to <span class="arithmatex">\(Y\)</span>, we need a change of variables.</p>
+<p>Levy writes this idea as:</p>
+<div class="arithmatex">\[
+X = g(Y)
+\]</div>
+<p>If:</p>
+<div class="arithmatex">\[
+Y=\log_{10}X
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+X=10^Y
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+g(y)=10^y
+\]</div>
+<p>The derivative is:</p>
+<div class="arithmatex">\[
+\frac{dg}{dy}=10^y \log 10
+\]</div>
+<p>The new density depends on both:</p>
+<ol>
+<li>the old density at <span class="arithmatex">\(X=g(y)\)</span>;</li>
+<li>the derivative of the transformation.</li>
+</ol>
+<p>The general idea is:</p>
+<div class="highlight"><pre><span></span><code>new density = old density × stretching factor
+</code></pre></div>
+<h3 id="17-why-a-pdf-can-be-greater-than-1">17. Why a PDF Can Be Greater Than 1<a class="headerlink" href="#17-why-a-pdf-can-be-greater-than-1" title="Permanent link">&para;</a></h3>
+<p>A PMF cannot be greater than 1.</p>
+<p>For a discrete random variable:</p>
+<div class="arithmatex">\[
+P(X=x) \le 1
+\]</div>
+<p>because <span class="arithmatex">\(P(X=x)\)</span> is a probability.</p>
+<p>But a PDF value is not a probability.</p>
+<p>It is a density.</p>
+<p>So it can be greater than 1.</p>
+<p>For example:</p>
+<div class="arithmatex">\[
+p(y)=2.5
+\]</div>
+<p>This does not mean:</p>
+<div class="arithmatex">\[
+P(Y=y)=2.5
+\]</div>
+<p>It only means that the density curve has height 2.5 at that point.</p>
+<p>If the interval is small, the area can still be less than 1.</p>
+<p>For example, if the density is about 2.5 over an interval of width 0.1, the area is approximately:</p>
+<div class="arithmatex">\[
+2.5 \times 0.1 = 0.25
+\]</div>
+<p>This is a valid probability.</p>
+<p>The key idea is:</p>
+<table>
+<thead>
+<tr>
+<th>PMF</th>
+<th>PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gives probability</td>
+<td>gives density</td>
+</tr>
+<tr>
+<td>must be between 0 and 1</td>
+<td>can be greater than 1</td>
+</tr>
+<tr>
+<td>sums to 1</td>
+<td>integrates to 1</td>
+</tr>
+<tr>
+<td>for discrete variables</td>
+<td>for continuous variables</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-cumulative-distribution-function-for-continuous-variables">18. Cumulative Distribution Function for Continuous Variables<a class="headerlink" href="#18-cumulative-distribution-function-for-continuous-variables" title="Permanent link">&para;</a></h3>
+<p>For a continuous random variable, the CDF is again defined as:</p>
+<div class="arithmatex">\[
+F(x)=P(X \le x)
+\]</div>
+<p>But now we compute it using an integral:</p>
+<div class="arithmatex">\[
+F(x)=\int_{-\infty}^{x} p(t)dt
+\]</div>
+<p>This means:</p>
+<blockquote>
+<p>The CDF at <span class="arithmatex">\(x\)</span> is the area under the PDF curve from negative infinity up to <span class="arithmatex">\(x\)</span>.</p>
+</blockquote>
+<p>The CDF gives cumulative probability.</p>
+<h3 id="19-interval-probability-from-the-cdf">19. Interval Probability from the CDF<a class="headerlink" href="#19-interval-probability-from-the-cdf" title="Permanent link">&para;</a></h3>
+<p>For continuous random variables, the probability that <span class="arithmatex">\(X\)</span> falls between two values <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> is:</p>
+<div class="arithmatex">\[
+P(x \le X \le y) = 
+\int_x^y p(t)dt
+\]</div>
+<p>This same probability can also be written using the CDF:</p>
+<div class="arithmatex">\[
+P(x \le X \le y)=F(y)-F(x)
+\]</div>
+<p>Why?</p>
+<p>Because:</p>
+<div class="arithmatex">\[
+F(y)
+\]</div>
+<p>is the area from <span class="arithmatex">\(-\infty\)</span> to <span class="arithmatex">\(y\)</span>.</p>
+<p>And:</p>
+<div class="arithmatex">\[
+F(x)
+\]</div>
+<p>is the area from <span class="arithmatex">\(-\infty\)</span> to <span class="arithmatex">\(x\)</span>.</p>
+<p>So:</p>
+<div class="arithmatex">\[
+F(y)-F(x)
+\]</div>
+<p>leaves only the area from <span class="arithmatex">\(x\)</span> to <span class="arithmatex">\(y\)</span>.</p>
+<p>That area is exactly:</p>
+<div class="arithmatex">\[
+P(x \le X \le y)
+\]</div>
+<h3 id="20-why-the-cdf-is-often-important-for-continuous-variables">20. Why the CDF Is Often Important for Continuous Variables<a class="headerlink" href="#20-why-the-cdf-is-often-important-for-continuous-variables" title="Permanent link">&para;</a></h3>
+<p>For continuous random variables:</p>
+<div class="arithmatex">\[
+P(X=x)=0
+\]</div>
+<p>So exact point probabilities are not very useful.</p>
+<p>Instead, we usually care about intervals:</p>
+<div class="arithmatex">\[
+P(x \le X \le y)
+\]</div>
+<p>The CDF is useful because it makes interval probabilities easy:</p>
+<div class="arithmatex">\[
+P(x \le X \le y)=F(y)-F(x)
+\]</div>
+<p>This is why Levy notes that the cumulative distribution is often more important than the density when working with continuous random variables.</p>
+<h3 id="21-key-terms">21. Key Terms<a class="headerlink" href="#21-key-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>continuous random variable</td>
+<td>a random variable that can take values along a continuum</td>
+</tr>
+<tr>
+<td>continuum</td>
+<td>an uncountably infinite range of values</td>
+</tr>
+<tr>
+<td>probability density function</td>
+<td>a function that gives probability density over real values</td>
+</tr>
+<tr>
+<td>density</td>
+<td>probability per unit; not probability itself</td>
+</tr>
+<tr>
+<td>integral</td>
+<td>mathematical operation for calculating area under a curve</td>
+</tr>
+<tr>
+<td>properness</td>
+<td>total probability must equal 1</td>
+</tr>
+<tr>
+<td>uniform distribution</td>
+<td>a continuous distribution with constant density over an interval</td>
+</tr>
+<tr>
+<td>parameter</td>
+<td>a value that defines a distribution</td>
+</tr>
+<tr>
+<td>change of variables</td>
+<td>converting a density from one measurement scale to another</td>
+</tr>
+<tr>
+<td>cumulative distribution function</td>
+<td>function giving <span class="arithmatex">\(P(X \le x)\)</span></td>
+</tr>
+<tr>
+<td>interval probability</td>
+<td>probability that <span class="arithmatex">\(X\)</span> falls inside a range</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-core-formulas">22. Core Formulas<a class="headerlink" href="#22-core-formulas" title="Permanent link">&para;</a></h3>
+<p><strong>PDF properness</strong></p>
+<div class="arithmatex">\[
+\int_{-\infty}^{\infty} p(x)dx = 1
+\]</div>
+<p><strong>Interval probability from PDF</strong></p>
+<div class="arithmatex">\[
+P(a \le X \le b)=\int_a^b p(x)dx
+\]</div>
+<p><strong>Uniform distribution notation</strong></p>
+<div class="arithmatex">\[
+X \sim U(a,b)
+\]</div>
+<p><strong>Uniform distribution density</strong></p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;"><span class="arithmatex">\(p(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a \le x \le b\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\frac{1}{b-a}\)</span></td>
+</tr>
+<tr>
+<td>otherwise</td>
+<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Continuous CDF</strong></p>
+<div class="arithmatex">\[
+F(x)=P(X \le x)=\int_{-\infty}^{x}p(t)dt
+\]</div>
+<p><strong>Interval probability from CDF</strong></p>
+<div class="arithmatex">\[
+P(x \le X \le y)=F(y)-F(x)
+\]</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

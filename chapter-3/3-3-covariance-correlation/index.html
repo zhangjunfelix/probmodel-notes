@@ -1,0 +1,2432 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning notes on probability, statistics, and probabilistic models in language study">
+      
+      
+        <meta name="author" content="Felix Zhang Jun">
+      
+      
+      
+        <link rel="prev" href="../3-2-marginalization/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>3.3 Covariance and Correlation - Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#33-linearity-of-expectation-covariance-correlation-and-variance-of-sums" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-header__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.3 Covariance and Correlation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../chapter-2/" class="md-tabs__link">
+          
+  
+  
+  Chapter 2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Chapter 3
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" class="md-nav__button md-logo" aria-label="Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zhangjunfelix/probmodel-notes" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    zhangjunfelix/probmodel-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-1-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-2-sample-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Sample Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-3-events-probability-spaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Events and Probability Spaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-4-conditional-probability-bayes-rule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Conditional Probability and Bayes' Rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-5-discrete-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Discrete Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-6-cumulative-distribution-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 Cumulative Distribution Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-7-continuous-random-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 Continuous Random Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-8-normalized-distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 Normalized Distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-9-expectation-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 Expected Values and Variance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-10-normal-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 Normal Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-11-estimating-probability-densities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 Estimating Probability Densities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapter-2/2-12-surprisal-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 Surprisal and Entropy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-1-joint-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Joint Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-2-marginalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Marginalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Covariance and Correlation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-linearity-of-expectation-basic-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Linearity of Expectation: Basic Idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rule-one-rescaling-a-random-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Rule One: Rescaling a Random Variable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-rule-two-expectation-of-a-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Rule Two: Expectation of a Sum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-expectation-of-a-linear-combination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Expectation of a Linear Combination
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Expectation of a Linear Combination">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-what-does-linear-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What Does “Linear” Mean?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-a-simple-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. A Simple Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Why This Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-contrast-with-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Contrast with Variance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-main-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Main Idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-why-linearity-of-expectation-is-convenient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Why Linearity of Expectation Is Convenient
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-covariance-basic-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Covariance: Basic Idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-intuition-behind-covariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Intuition Behind Covariance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-visual-intuition-for-covariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Visual Intuition for Covariance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-old-english-example-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Old English Example: Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-expected-values-in-the-old-english-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Expected Values in the Old English Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-covariance-calculation-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Covariance Calculation Step by Step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-interpreting-the-old-english-covariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Interpreting the Old English Covariance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-independence-and-covariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Independence and Covariance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-covariance-and-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Covariance and Scaling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-variance-as-a-special-case-of-covariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Variance as a Special Case of Covariance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-correlation-why-we-need-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Correlation: Why We Need It
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-definition-of-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Definition of Correlation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-interpreting-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Interpreting Correlation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-correlation-in-the-old-english-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Correlation in the Old English Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-variance-of-the-sum-of-random-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Variance of the Sum of Random Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-two-variable-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Two-Variable Version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-why-covariance-matters-for-variance-of-a-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Why Covariance Matters for Variance of a Sum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-visual-intuition-for-variance-of-a-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Visual Intuition for Variance of a Sum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-special-case-pairwise-independent-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Special Case: Pairwise Independent Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="33-linearity-of-expectation-covariance-correlation-and-variance-of-sums">3.3 Linearity of Expectation, Covariance, Correlation, and Variance of Sums<a class="headerlink" href="#33-linearity-of-expectation-covariance-correlation-and-variance-of-sums" title="Permanent link">&para;</a></h1>
+<p>This section introduces several important tools for working with <strong>multiple random variables</strong>.</p>
+<p>The main ideas are:</p>
+<div class="highlight"><pre><span></span><code>1. Linearity of expectation:
+   how expectations behave when random variables are added or rescaled.
+
+2. Covariance:
+   how two random variables vary together.
+
+3. Correlation:
+   a standardized version of covariance.
+
+4. Variance of sums:
+   how the variance of a sum depends on individual variances and covariances.
+</code></pre></div>
+<h3 id="1-linearity-of-expectation-basic-idea">1. Linearity of Expectation: Basic Idea<a class="headerlink" href="#1-linearity-of-expectation-basic-idea" title="Permanent link">&para;</a></h3>
+<p>The <strong>expectation</strong> of a random variable is its long-run average value.</p>
+<p>Linearity of expectation tells us that expectation behaves very nicely under addition and scaling.</p>
+<p>There are two main rules.</p>
+<h3 id="2-rule-one-rescaling-a-random-variable">2. Rule One: Rescaling a Random Variable<a class="headerlink" href="#2-rule-one-rescaling-a-random-variable" title="Permanent link">&para;</a></h3>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+Y=a+bX
+\]</div>
+<p>This means that <span class="arithmatex">\(Y\)</span> is created from <span class="arithmatex">\(X\)</span> by:</p>
+<div class="highlight"><pre><span></span><code>adding a constant a
+
+and
+
+multiplying X by b
+</code></pre></div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(Y)=a+bE(X)
+\]</div>
+<p>So expectation changes in exactly the same way as the random variable itself.</p>
+<p>For example, suppose:</p>
+<div class="arithmatex">\[
+Y=3+2X
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+E(X)=5
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(Y)=3+2E(X)
+\]</div>
+<div class="arithmatex">\[
+E(Y)=3+2\times 5
+\]</div>
+<div class="arithmatex">\[
+E(Y)=13
+\]</div>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>If you shift and scale a random variable,
+its expectation shifts and scales in the same way.
+</code></pre></div>
+<hr />
+<p>You start with:</p>
+<div class="arithmatex">\[
+Y=a+bX
+\]</div>
+<p>This means that every value of <span class="arithmatex">\(Y\)</span> is made from a value of <span class="arithmatex">\(X\)</span> by first multiplying <span class="arithmatex">\(X\)</span> by <span class="arithmatex">\(b\)</span>, then adding <span class="arithmatex">\(a\)</span>.</p>
+<p>So if <span class="arithmatex">\(X\)</span> takes some possible value <span class="arithmatex">\(x\)</span>, then <span class="arithmatex">\(Y\)</span> takes the value:</p>
+<div class="arithmatex">\[
+a+bx
+\]</div>
+<p>Now we want the expected value of <span class="arithmatex">\(Y\)</span>:</p>
+<div class="arithmatex">\[
+E(Y)
+\]</div>
+<p>Since:</p>
+<div class="arithmatex">\[
+Y=a+bX
+\]</div>
+<p>we can write:</p>
+<div class="arithmatex">\[
+E(Y)=E(a+bX)
+\]</div>
+<p>Now use the linearity of expectation.</p>
+<p>First, expectation of a constant is the constant itself:</p>
+<div class="arithmatex">\[
+E(a)=a
+\]</div>
+<p>Second, a constant multiplier can be moved outside expectation:</p>
+<div class="arithmatex">\[
+E(bX)=bE(X)
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+E(a+bX)=E(a)+E(bX)
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(a+bX)=a+bE(X)
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+E(Y)=a+bE(X)
+\]</div>
+<p>So the full derivation is:</p>
+<div class="arithmatex">\[
+Y=a+bX
+\]</div>
+<div class="arithmatex">\[
+E(Y)=E(a+bX)
+\]</div>
+<div class="arithmatex">\[
+E(Y)=E(a)+E(bX)
+\]</div>
+<div class="arithmatex">\[
+E(Y)=a+bE(X)
+\]</div>
+<p><strong>Numerical Example</strong></p>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+Y=3+2X
+\]</div>
+<p>This means:</p>
+<div class="arithmatex">\[
+a=3
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+b=2
+\]</div>
+<p>Suppose also:</p>
+<div class="arithmatex">\[
+E(X)=5
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(Y)=a+bE(X)
+\]</div>
+<p>Substitute the values:</p>
+<div class="arithmatex">\[
+E(Y)=3+2E(X)
+\]</div>
+<div class="arithmatex">\[
+E(Y)=3+2\times 5
+\]</div>
+<div class="arithmatex">\[
+E(Y)=3+10
+\]</div>
+<div class="arithmatex">\[
+E(Y)=13
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+E(Y)=13
+\]</div>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>If X has an average value,
+then a + bX has an average value of a + b times that average.
+</code></pre></div>
+<hr />
+<h3 id="3-rule-two-expectation-of-a-sum">3. Rule Two: Expectation of a Sum<a class="headerlink" href="#3-rule-two-expectation-of-a-sum" title="Permanent link">&para;</a></h3>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+Y=X_1+X_2+\cdots+X_n
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(Y)=E(X_1)+E(X_2)+\cdots+E(X_n)
+\]</div>
+<p>Or more compactly:</p>
+<div class="arithmatex">\[
+E\left(\sum_i X_i\right)=\sum_i E(X_i)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>The expectation of a sum is the sum of the expectations.
+</code></pre></div>
+<p>For example, if:</p>
+<div class="arithmatex">\[
+E(X_1)=2
+\]</div>
+<div class="arithmatex">\[
+E(X_2)=5
+\]</div>
+<div class="arithmatex">\[
+E(X_3)=4
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+E(X_1+X_2+X_3)=E(X_1)+E(X_2)+E(X_3) = 2+5+4=11
+\]</div>
+<p>Importantly, this rule holds even if the random variables are dependent.</p>
+<p>That is why linearity of expectation is so useful.</p>
+<h3 id="4-expectation-of-a-linear-combination">4. Expectation of a Linear Combination<a class="headerlink" href="#4-expectation-of-a-linear-combination" title="Permanent link">&para;</a></h3>
+<p>Now combine the two rules.</p>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+Y=a+\sum_i b_iX_i
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>Y is built from several random variables,
+each multiplied by a coefficient,
+plus a constant.
+</code></pre></div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(Y)=a+\sum_i b_iE(X_i)
+\]</div>
+<p>For example, suppose:</p>
+<div class="arithmatex">\[
+Y=2+3X_1+4X_2
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(Y)=2+3E(X_1)+4E(X_2)
+\]</div>
+<p>If:</p>
+<div class="arithmatex">\[
+E(X_1)=5
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+E(X_2)=10
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+E(Y)=2+3\times 5+4\times 10
+\]</div>
+<div class="arithmatex">\[
+E(Y)=2+15+40=57
+\]</div>
+<hr />
+<p>In probability theory, <strong>linearity</strong> means that certain operations behave nicely with <strong>addition</strong> and <strong>multiplication by constants</strong>.</p>
+<p>For expectation, linearity means:</p>
+<div class="arithmatex">\[
+E(aX+bY)=aE(X)+bE(Y)
+\]</div>
+<p>More generally:</p>
+<div class="arithmatex">\[
+E\left(a+\sum_i b_iX_i\right) =
+a+\sum_i b_iE(X_i)
+\]</div>
+<p>So expectation is called <strong>linear</strong> because it preserves the structure of a linear expression.</p>
+<h4 id="1-what-does-linear-mean">1. What Does “Linear” Mean?<a class="headerlink" href="#1-what-does-linear-mean" title="Permanent link">&para;</a></h4>
+<p>A function is linear when it satisfies two properties.</p>
+<p>First, multiplication by a constant can be moved outside:</p>
+<div class="arithmatex">\[
+f(bX)=bf(X)
+\]</div>
+<p>Second, addition can be separated:</p>
+<div class="arithmatex">\[
+f(X+Y)=f(X)+f(Y)
+\]</div>
+<p>Expectation has both properties:</p>
+<div class="arithmatex">\[
+E(bX)=bE(X)
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+E(X+Y)=E(X)+E(Y)
+\]</div>
+<p>So expectation is a <strong>linear operator</strong>.</p>
+<h4 id="2-a-simple-example">2. A Simple Example<a class="headerlink" href="#2-a-simple-example" title="Permanent link">&para;</a></h4>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+Y=3+2X
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(Y)=E(3+2X)
+\]</div>
+<p>Because expectation is linear:</p>
+<div class="arithmatex">\[
+E(3+2X)=3+2E(X)
+\]</div>
+<p>If:</p>
+<div class="arithmatex">\[
+E(X)=5
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+E(Y)=3+2\times 5=13
+\]</div>
+<h4 id="3-why-this-matters">3. Why This Matters<a class="headerlink" href="#3-why-this-matters" title="Permanent link">&para;</a></h4>
+<p>Linearity lets us break a complicated random quantity into smaller parts.</p>
+<p>Suppose:</p>
+<div class="arithmatex">\[
+T=X_1+X_2+X_3
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+E(T)=E(X_1)+E(X_2)+E(X_3)
+\]</div>
+<p>So instead of calculating the expectation of the whole total directly, we calculate the expectation of each piece and add them.</p>
+<p>The important point is:</p>
+<div class="highlight"><pre><span></span><code>Linearity of expectation works even when the random variables are dependent.
+</code></pre></div>
+<p>That is why it is very powerful.</p>
+<h4 id="4-contrast-with-variance">4. Contrast with Variance<a class="headerlink" href="#4-contrast-with-variance" title="Permanent link">&para;</a></h4>
+<p>Expectation is linear:</p>
+<div class="arithmatex">\[
+E(X+Y)=E(X)+E(Y)
+\]</div>
+<p>But variance is not generally linear:</p>
+<div class="arithmatex">\[
+Var(X+Y)\ne Var(X)+Var(Y)
+\]</div>
+<p>In fact:</p>
+<div class="arithmatex">\[
+Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y)
+\]</div>
+<p>So variance depends on how <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> move together.</p>
+<p>Expectation does not.</p>
+<h4 id="5-main-idea">5. Main Idea<a class="headerlink" href="#5-main-idea" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Linearity in probability theory means that expectation respects addition and constant multiplication.
+</code></pre></div>
+<p>Or more simply:</p>
+<div class="highlight"><pre><span></span><code>Expected value of a sum = sum of expected values.
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>Expected value of a scaled variable = scaled expected value.
+</code></pre></div>
+<hr />
+<h3 id="5-why-linearity-of-expectation-is-convenient">5. Why Linearity of Expectation Is Convenient<a class="headerlink" href="#5-why-linearity-of-expectation-is-convenient" title="Permanent link">&para;</a></h3>
+<p>Linearity of expectation allows us to calculate the expected value of a complex quantity by breaking it into simpler pieces.</p>
+<p>The key point is:</p>
+<div class="highlight"><pre><span></span><code>Even if random variables are dependent,
+expectations can still be added.
+</code></pre></div>
+<p>This is different from variance.</p>
+<p>For variance, dependency matters a lot.</p>
+<p>We will see this later in the section.</p>
+<h3 id="6-covariance-basic-idea">6. Covariance: Basic Idea<a class="headerlink" href="#6-covariance-basic-idea" title="Permanent link">&para;</a></h3>
+<p>Covariance measures how two random variables vary together.</p>
+<p>For two random variables <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>, covariance is defined as:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=E[(X-E(X))(Y-E(Y))]
+\]</div>
+<p>This formula compares each variable to its own expectation.</p>
+<p>The term:</p>
+<div class="arithmatex">\[
+X-E(X)
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>how far X is from its average
+</code></pre></div>
+<p>The term:</p>
+<div class="arithmatex">\[
+Y-E(Y)
+\]</div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>how far Y is from its average
+</code></pre></div>
+<p>Then we multiply these deviations together and take the expectation.</p>
+<h3 id="7-intuition-behind-covariance">7. Intuition Behind Covariance<a class="headerlink" href="#7-intuition-behind-covariance" title="Permanent link">&para;</a></h3>
+<p>The covariance formula is:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=E[(X-E(X))(Y-E(Y))]
+\]</div>
+<p>The product:</p>
+<div class="arithmatex">\[
+(X-E(X))(Y-E(Y))
+\]</div>
+<p>can be positive or negative.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th style="text-align: right;"><span class="arithmatex">\(X-E(X)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(Y-E(Y)\)</span></th>
+<th style="text-align: right;">Product</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X\)</span> high, <span class="arithmatex">\(Y\)</span> high</td>
+<td style="text-align: right;">positive</td>
+<td style="text-align: right;">positive</td>
+<td style="text-align: right;">positive</td>
+<td>move together</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> low, <span class="arithmatex">\(Y\)</span> low</td>
+<td style="text-align: right;">negative</td>
+<td style="text-align: right;">negative</td>
+<td style="text-align: right;">positive</td>
+<td>move together</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> high, <span class="arithmatex">\(Y\)</span> low</td>
+<td style="text-align: right;">positive</td>
+<td style="text-align: right;">negative</td>
+<td style="text-align: right;">negative</td>
+<td>move oppositely</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> low, <span class="arithmatex">\(Y\)</span> high</td>
+<td style="text-align: right;">negative</td>
+<td style="text-align: right;">positive</td>
+<td style="text-align: right;">negative</td>
+<td>move oppositely</td>
+</tr>
+</tbody>
+</table>
+<p>So:</p>
+<div class="highlight"><pre><span></span><code>positive covariance:
+X and Y tend to be high together or low together
+
+negative covariance:
+X tends to be high when Y is low, and low when Y is high
+
+zero covariance:
+there is no linear tendency for X and Y to move together
+</code></pre></div>
+<h3 id="8-visual-intuition-for-covariance">8. Visual Intuition for Covariance<a class="headerlink" href="#8-visual-intuition-for-covariance" title="Permanent link">&para;</a></h3>
+<p>Positive covariance:</p>
+<div class="highlight"><pre><span></span><code>Y
+^
+|              *
+|          *
+|      *
+|   *
+| *
++----------------&gt; X
+
+As X increases, Y tends to increase.
+</code></pre></div>
+<p>Negative covariance:</p>
+<div class="highlight"><pre><span></span><code>Y
+^
+| *
+|   *
+|      *
+|          *
+|              *
++----------------&gt; X
+
+As X increases, Y tends to decrease.
+</code></pre></div>
+<p>Near-zero covariance:</p>
+<div class="highlight"><pre><span></span><code>Y
+^
+|     *      *
+|  *     *
+|       *     *
+| *        *
+|    *  *
++----------------&gt; X
+
+There is no clear upward or downward pattern.
+</code></pre></div>
+<h3 id="9-old-english-example-variables">9. Old English Example: Variables<a class="headerlink" href="#9-old-english-example-variables" title="Permanent link">&para;</a></h3>
+<p>There are two binary variables.</p>
+<p>Let:</p>
+<div class="highlight"><pre><span></span><code>X = position of the object with respect to the verb
+
+Y = pronominality of the object NP
+</code></pre></div>
+<p>Coding for <span class="arithmatex">\(X\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Object position</th>
+<th style="text-align: right;">Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preverbal</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Postverbal</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Coding for <span class="arithmatex">\(Y\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Pronominality</th>
+<th style="text-align: right;">Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pronoun</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Not Pronoun</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The joint probability table is:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(X\)</span> / <span class="arithmatex">\(Y\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(Y=0\)</span> Pronoun</th>
+<th style="text-align: right;"><span class="arithmatex">\(Y=1\)</span> Not Pronoun</th>
+<th style="text-align: right;">Row total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X=0\)</span> Preverbal</td>
+<td style="text-align: right;">0.224</td>
+<td style="text-align: right;">0.655</td>
+<td style="text-align: right;">0.879</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X=1\)</span> Postverbal</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.107</td>
+<td style="text-align: right;">0.121</td>
+</tr>
+<tr>
+<td>Column total</td>
+<td style="text-align: right;">0.238</td>
+<td style="text-align: right;">0.762</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-expected-values-in-the-old-english-example">10. Expected Values in the Old English Example<a class="headerlink" href="#10-expected-values-in-the-old-english-example" title="Permanent link">&para;</a></h3>
+<p>Because <span class="arithmatex">\(X\)</span> is coded as 0 or 1, it can be treated as a Bernoulli random variable.</p>
+<p>For a Bernoulli variable:</p>
+<div class="arithmatex">\[
+E(X)=P(X=1)
+\]</div>
+<p>Here:</p>
+<div class="arithmatex">\[
+E(X)=P(X=1)=0.121
+\]</div>
+<p>That is:</p>
+<div class="highlight"><pre><span></span><code>The expected value of X is the probability that the object is postverbal.
+</code></pre></div>
+<p>Similarly:</p>
+<div class="arithmatex">\[
+E(Y)=P(Y=1)=0.762
+\]</div>
+<p>That is:</p>
+<div class="highlight"><pre><span></span><code>The expected value of Y is the probability that the object NP is not a pronoun.
+</code></pre></div>
+<p>So:</p>
+<div class="arithmatex">\[
+E(X)=0.121
+\]</div>
+<div class="arithmatex">\[
+E(Y)=0.762
+\]</div>
+<h3 id="11-covariance-calculation-step-by-step">11. Covariance Calculation Step by Step<a class="headerlink" href="#11-covariance-calculation-step-by-step" title="Permanent link">&para;</a></h3>
+<p>The covariance is:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=E[(X-E(X))(Y-E(Y))]
+\]</div>
+<p>Because <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> are discrete, we compute the expectation by summing over all possible pairs of values.</p>
+<p>There are four possible pairs:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th style="text-align: right;"><span class="arithmatex">\(X\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(Y\)</span></th>
+<th style="text-align: right;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.224</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.014</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.655</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.107</td>
+</tr>
+</tbody>
+</table>
+<p>So:</p>
+<div class="arithmatex">\[
+Cov(X,Y) = \sum_x\sum_y (x-E(X))(y-E(Y))P(X=x,Y=y)
+\]</div>
+<p>Substitute:</p>
+<div class="arithmatex">\[
+E(X)=0.121
+\]</div>
+<div class="arithmatex">\[
+E(Y)=0.762
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+Cov(X,Y) =
+(0-0.121)(0-0.762)(0.224)
+\]</div>
+<div class="arithmatex">\[
++
+(1-0.121)(0-0.762)(0.014)
+\]</div>
+<div class="arithmatex">\[
++
+(0-0.121)(1-0.762)(0.655)
+\]</div>
+<div class="arithmatex">\[
++
+(1-0.121)(1-0.762)(0.107)
+\]</div>
+<p>Now calculate each part.</p>
+<p>First case:</p>
+<div class="arithmatex">\[
+(0-0.121)(0-0.762)(0.224)
+\]</div>
+<div class="arithmatex">\[
+=(-0.121)(-0.762)(0.224)
+\]</div>
+<div class="arithmatex">\[
+=0.02066
+\]</div>
+<p>Second case:</p>
+<div class="arithmatex">\[
+(1-0.121)(0-0.762)(0.014)
+\]</div>
+<div class="arithmatex">\[
+=(0.879)(-0.762)(0.014)
+\]</div>
+<div class="arithmatex">\[
+=-0.00938
+\]</div>
+<p>Third case:</p>
+<div class="arithmatex">\[
+(0-0.121)(1-0.762)(0.655)
+\]</div>
+<div class="arithmatex">\[
+=(-0.121)(0.238)(0.655)
+\]</div>
+<div class="arithmatex">\[
+=-0.01886
+\]</div>
+<p>Fourth case:</p>
+<div class="arithmatex">\[
+(1-0.121)(1-0.762)(0.107)
+\]</div>
+<div class="arithmatex">\[
+=(0.879)(0.238)(0.107)
+\]</div>
+<div class="arithmatex">\[
+=0.02238
+\]</div>
+<p>Now add them:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=0.02066-0.00938-0.01886+0.02238
+\]</div>
+<div class="arithmatex">\[
+Cov(X,Y)=0.01480
+\]</div>
+<p>So the covariance is approximately:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=0.014798
+\]</div>
+<h3 id="12-interpreting-the-old-english-covariance">12. Interpreting the Old English Covariance<a class="headerlink" href="#12-interpreting-the-old-english-covariance" title="Permanent link">&para;</a></h3>
+<p>The covariance is positive:</p>
+<div class="arithmatex">\[
+Cov(X,Y)&gt;0
+\]</div>
+<p>This means that <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> tend to increase together.</p>
+<p>Remember the coding:</p>
+<div class="highlight"><pre><span></span><code>X=1 means Postverbal
+
+Y=1 means Not Pronoun
+</code></pre></div>
+<p>So a positive covariance means:</p>
+<div class="highlight"><pre><span></span><code>Postverbal objects are somewhat more associated with non-pronoun objects.
+
+Or equivalently:
+
+Pronoun objects are somewhat more associated with preverbal position.
+</code></pre></div>
+<p>The relationship is not extremely strong, but it is positive.</p>
+<h3 id="13-independence-and-covariance">13. Independence and Covariance<a class="headerlink" href="#13-independence-and-covariance" title="Permanent link">&para;</a></h3>
+<p>If two random variables are independent, then:</p>
+<div class="arithmatex">\[
+P(X,Y)=P(X)P(Y)
+\]</div>
+<p>In that case:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=0
+\]</div>
+<p>So:</p>
+<div class="highlight"><pre><span></span><code>independence implies zero covariance
+</code></pre></div>
+<p>But the reverse is not always true.</p>
+<p>Zero covariance does not always imply full independence.</p>
+<p>It only means there is no linear tendency for the variables to move together.</p>
+<h3 id="14-covariance-and-scaling">14. Covariance and Scaling<a class="headerlink" href="#14-covariance-and-scaling" title="Permanent link">&para;</a></h3>
+<p>Now suppose we rescale <span class="arithmatex">\(X\)</span>.</p>
+<p>Let:</p>
+<div class="arithmatex">\[
+Z=a+bX
+\]</div>
+<p>This means <span class="arithmatex">\(Z\)</span> is a transformed version of <span class="arithmatex">\(X\)</span>.</p>
+<p>Then:</p>
+<div class="arithmatex">\[
+Cov(Z,Y)=bCov(X,Y)
+\]</div>
+<p>Important:</p>
+<div class="highlight"><pre><span></span><code>Adding a constant a does not affect covariance.
+
+Multiplying by b multiplies covariance by b.
+</code></pre></div>
+<p>Why?</p>
+<p>Because covariance depends on deviations from the mean.</p>
+<p>If we add a constant, both the variable and its mean shift by the same amount.</p>
+<p>So the deviation does not change.</p>
+<p>But if we multiply by <span class="arithmatex">\(b\)</span>, the deviations are also multiplied by <span class="arithmatex">\(b\)</span>.</p>
+<h3 id="15-variance-as-a-special-case-of-covariance">15. Variance as a Special Case of Covariance<a class="headerlink" href="#15-variance-as-a-special-case-of-covariance" title="Permanent link">&para;</a></h3>
+<p>Variance is covariance with itself:</p>
+<div class="arithmatex">\[
+Var(X)=Cov(X,X)
+\]</div>
+<p>So if:</p>
+<div class="arithmatex">\[
+Z=a+bX
+\]</div>
+<p>then:</p>
+<div class="arithmatex">\[
+Var(Z)=b^2Var(X)
+\]</div>
+<p>This is because both sides of the covariance are scaled by <span class="arithmatex">\(b\)</span>:</p>
+<div class="arithmatex">\[
+Cov(a+bX,a+bX)=b^2Cov(X,X)
+\]</div>
+<p>Therefore:</p>
+<div class="arithmatex">\[
+Var(a+bX)=b^2Var(X)
+\]</div>
+<p>The key idea is:</p>
+<div class="highlight"><pre><span></span><code>Adding a constant does not change variance.
+
+Multiplying by b multiplies variance by b².
+</code></pre></div>
+<h3 id="16-correlation-why-we-need-it">16. Correlation: Why We Need It<a class="headerlink" href="#16-correlation-why-we-need-it" title="Permanent link">&para;</a></h3>
+<p>Covariance is useful, but it depends on the scale of the variables.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>If word length is measured in letters,
+the covariance may have one size.
+
+If word length is measured in centimeters on a printed page,
+the covariance may have another size.
+</code></pre></div>
+<p>Because of this, covariance values are hard to compare across different variable pairs.</p>
+<p>So we use <strong>correlation</strong>.</p>
+<p>Correlation is a standardized version of covariance.</p>
+<h3 id="17-definition-of-correlation">17. Definition of Correlation<a class="headerlink" href="#17-definition-of-correlation" title="Permanent link">&para;</a></h3>
+<p>The correlation between <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> is:</p>
+<div class="arithmatex">\[
+\rho_{XY} =
+\frac{Cov(X,Y)}
+{\sqrt{Var(X)Var(Y)}}
+\]</div>
+<p>This divides the covariance by the product of the standard deviations.</p>
+<p>Since:</p>
+<div class="arithmatex">\[
+SD(X)=\sqrt{Var(X)}
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+SD(Y)=\sqrt{Var(Y)}
+\]</div>
+<p>we can also write:</p>
+<div class="arithmatex">\[
+\rho_{XY} =
+\frac{Cov(X,Y)}
+{SD(X)SD(Y)}
+\]</div>
+<p>Correlation is scale-free.</p>
+<p>It always falls between:</p>
+<div class="arithmatex">\[
+-1 \le \rho_{XY} \le 1
+\]</div>
+<h3 id="18-interpreting-correlation">18. Interpreting Correlation<a class="headerlink" href="#18-interpreting-correlation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Correlation</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\rho=1\)</span></td>
+<td>perfect positive linear relationship</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\rho&gt;0\)</span></td>
+<td>positive relationship</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\rho=0\)</span></td>
+<td>no linear relationship</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\rho&lt;0\)</span></td>
+<td>negative relationship</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\rho=-1\)</span></td>
+<td>perfect negative linear relationship</td>
+</tr>
+</tbody>
+</table>
+<p>Positive correlation:</p>
+<div class="highlight"><pre><span></span><code>When X increases, Y tends to increase.
+</code></pre></div>
+<p>Negative correlation:</p>
+<div class="highlight"><pre><span></span><code>When X increases, Y tends to decrease.
+</code></pre></div>
+<p>Zero correlation:</p>
+<div class="highlight"><pre><span></span><code>There is no clear linear relationship.
+</code></pre></div>
+<h3 id="19-correlation-in-the-old-english-example">19. Correlation in the Old English Example<a class="headerlink" href="#19-correlation-in-the-old-english-example" title="Permanent link">&para;</a></h3>
+<p>We found:</p>
+<div class="arithmatex">\[
+Cov(X,Y)\approx 0.014798 \approx 0.01
+\]</div>
+<p>For a Bernoulli random variable:</p>
+<div class="arithmatex">\[
+Var(X)=\pi(1-\pi)
+\]</div>
+<p>Here:</p>
+<div class="arithmatex">\[
+P(X=1)=0.121
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(X)=0.121(1-0.121)
+\]</div>
+<div class="arithmatex">\[
+Var(X)=0.121\times 0.879
+\]</div>
+<div class="arithmatex">\[
+Var(X)=0.106359
+\]</div>
+<p>Approximately:</p>
+<div class="arithmatex">\[
+Var(X)\approx 0.11
+\]</div>
+<p>For <span class="arithmatex">\(Y\)</span>:</p>
+<div class="arithmatex">\[
+P(Y=1)=0.762
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(Y)=0.762(1-0.762)
+\]</div>
+<div class="arithmatex">\[
+Var(Y)=0.762\times 0.238
+\]</div>
+<div class="arithmatex">\[
+Var(Y)=0.181356
+\]</div>
+<p>Approximately:</p>
+<div class="arithmatex">\[
+Var(Y)\approx 0.18
+\]</div>
+<p>The correlation is:</p>
+<div class="arithmatex">\[
+\rho_{XY} =
+\frac{Cov(X,Y)}
+{\sqrt{Var(X)Var(Y)}}
+\]</div>
+<p>Using Levy's rounded values:</p>
+<div class="arithmatex">\[
+\rho_{XY} =
+\frac{0.01}
+{\sqrt{0.11\times 0.18}}
+\]</div>
+<p>First calculate the denominator:</p>
+<div class="arithmatex">\[
+0.11\times 0.18=0.0198
+\]</div>
+<div class="arithmatex">\[
+\sqrt{0.0198}\approx 0.1407
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+\rho_{XY} =
+\frac{0.01}{0.1407}
+\]</div>
+<div class="arithmatex">\[
+\rho_{XY}\approx 0.071
+\]</div>
+<p>Using the more precise covariance:</p>
+<div class="arithmatex">\[
+\rho_{XY} =
+\frac{0.014798}
+{\sqrt{0.106359\times 0.181356}}
+\]</div>
+<p>The denominator is:</p>
+<div class="arithmatex">\[
+\sqrt{0.106359\times 0.181356}
+\approx 0.1389
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+\rho_{XY}
+\approx
+\frac{0.014798}{0.1389}
+\]</div>
+<div class="arithmatex">\[
+\rho_{XY}\approx 0.107
+\]</div>
+<p>So the correlation is approximately:</p>
+<div class="arithmatex">\[
+\rho_{XY}\approx 0.11
+\]</div>
+<p>This means there is a weak positive association between object position and pronominality.</p>
+<h3 id="20-variance-of-the-sum-of-random-variables">20. Variance of the Sum of Random Variables<a class="headerlink" href="#20-variance-of-the-sum-of-random-variables" title="Permanent link">&para;</a></h3>
+<p>Now suppose we define a new random variable <span class="arithmatex">\(Z\)</span> as the sum of several random variables:</p>
+<div class="arithmatex">\[
+Z=X_1+X_2+\cdots+X_n
+\]</div>
+<p>or:</p>
+<div class="arithmatex">\[
+Z=\sum_{i=1}^n X_i
+\]</div>
+<p>We want to know:</p>
+<div class="arithmatex">\[
+Var(Z)
+\]</div>
+<p>That is:</p>
+<div class="highlight"><pre><span></span><code>How variable is the sum?
+</code></pre></div>
+<p>The general formula is:</p>
+<div class="arithmatex">\[
+Var(Z) =
+\sum_{i=1}^n Var(X_i)
++
+\sum_{i\ne j} Cov(X_i,X_j)
+\]</div>
+<p>This means:</p>
+<div class="highlight"><pre><span></span><code>The variance of a sum equals:
+
+1. the sum of the individual variances
+
+plus
+
+2. the covariances among the variables.
+</code></pre></div>
+<h3 id="21-two-variable-version">21. Two-Variable Version<a class="headerlink" href="#21-two-variable-version" title="Permanent link">&para;</a></h3>
+<p>For two random variables:</p>
+<div class="arithmatex">\[
+Z=X+Y
+\]</div>
+<p>Then:</p>
+<div class="arithmatex">\[
+Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y)
+\]</div>
+<p>Why is there a <span class="arithmatex">\(2Cov(X,Y)\)</span> term?</p>
+<p>Because in the general formula:</p>
+<div class="arithmatex">\[
+\sum_{i\ne j} Cov(X_i,X_j)
+\]</div>
+<p>both of these appear:</p>
+<div class="arithmatex">\[
+Cov(X,Y)
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+Cov(Y,X)
+\]</div>
+<p>Since:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=Cov(Y,X)
+\]</div>
+<p>we get:</p>
+<div class="arithmatex">\[
+Cov(X,Y)+Cov(Y,X)=2Cov(X,Y)
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y)
+\]</div>
+<h3 id="22-why-covariance-matters-for-variance-of-a-sum">22. Why Covariance Matters for Variance of a Sum<a class="headerlink" href="#22-why-covariance-matters-for-variance-of-a-sum" title="Permanent link">&para;</a></h3>
+<p>If <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> tend to move together, their sum becomes more variable.</p>
+<p>That is:</p>
+<div class="highlight"><pre><span></span><code>positive covariance increases the variance of the sum
+</code></pre></div>
+<p>If <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> tend to move in opposite directions, their sum becomes less variable.</p>
+<p>That is:</p>
+<div class="highlight"><pre><span></span><code>negative covariance decreases the variance of the sum
+</code></pre></div>
+<p>If <span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span> are independent, then:</p>
+<div class="arithmatex">\[
+Cov(X,Y)=0
+\]</div>
+<p>So:</p>
+<div class="arithmatex">\[
+Var(X+Y)=Var(X)+Var(Y)
+\]</div>
+<h3 id="23-visual-intuition-for-variance-of-a-sum">23. Visual Intuition for Variance of a Sum<a class="headerlink" href="#23-visual-intuition-for-variance-of-a-sum" title="Permanent link">&para;</a></h3>
+<p>Positive covariance:</p>
+<div class="highlight"><pre><span></span><code>X high  → Y high  → X+Y very high
+X low   → Y low   → X+Y very low
+
+Result: the sum varies a lot.
+</code></pre></div>
+<p>Negative covariance:</p>
+<div class="highlight"><pre><span></span><code>X high  → Y low
+X low   → Y high
+
+Result: the sum is more stable.
+</code></pre></div>
+<p>Independence:</p>
+<div class="highlight"><pre><span></span><code>X and Y do not systematically move together.
+
+Result: variances simply add.
+</code></pre></div>
+<h3 id="24-special-case-pairwise-independent-variables">24. Special Case: Pairwise Independent Variables<a class="headerlink" href="#24-special-case-pairwise-independent-variables" title="Permanent link">&para;</a></h3>
+<p>If the variables are pairwise independent, then every covariance term is zero:</p>
+<div class="arithmatex">\[
+Cov(X_i,X_j)=0
+\]</div>
+<p>for:</p>
+<div class="arithmatex">\[
+i\ne j
+\]</div>
+<p>So the formula becomes:</p>
+<div class="arithmatex">\[
+Var(Z) =
+\sum_{i=1}^n Var(X_i)
+\]</div>
+<p>That is:</p>
+<div class="highlight"><pre><span></span><code>For independent random variables,
+the variance of the sum is the sum of the variances.
+</code></pre></div>
+<p>This is very useful in probability modeling.</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
