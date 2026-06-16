@@ -1,0 +1,64 @@
+site_name: Learning notes on Probabilistic Models in the Study of Language (Roger Levy, 2012)
+site_description: Learning notes on probability, statistics, and probabilistic models in language study
+site_author: Felix Zhang Jun
+
+repo_url: https://github.com/zhangjunfelix/probmodel-notes
+repo_name: zhangjunfelix/probmodel-notes
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - toc.integrate
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Chapter 2:
+      - Overview: chapter-2/index.md
+      - 2.1 Introduction: chapter-2/2-1-introduction.md
+      - 2.2 Sample Spaces: chapter-2/2-2-sample-spaces.md
+      - 2.3 Events and Probability Spaces: chapter-2/2-3-events-probability-spaces.md
+      - 2.4 Conditional Probability and Bayes' Rule: chapter-2/2-4-conditional-probability-bayes-rule.md
+      - 2.5 Discrete Random Variables: chapter-2/2-5-discrete-random-variables.md
+      - 2.6 Cumulative Distribution Functions: chapter-2/2-6-cumulative-distribution-functions.md
+      - 2.7 Continuous Random Variables: chapter-2/2-7-continuous-random-variables.md
+      - 2.8 Normalized Distributions: chapter-2/2-8-normalized-distributions.md
+      - 2.9 Expected Values and Variance: chapter-2/2-9-expectation-variance.md
+      - 2.10 Normal Distribution: chapter-2/2-10-normal-distribution.md
+      - 2.11 Estimating Probability Densities: chapter-2/2-11-estimating-probability-densities.md
+      - 2.12 Surprisal and Entropy: chapter-2/2-12-surprisal-entropy.md
+  - Chapter 3:
+      - Overview: chapter-3/index.md
+      - 3.1 Joint Probability: chapter-3/3-1-joint-probability.md
+      - 3.2 Marginalization: chapter-3/3-2-marginalization.md
+      - 3.3 Covariance and Correlation: chapter-3/3-3-covariance-correlation.md
+
+markdown_extensions:
+  - admonition
+  - footnotes
+  - tables
+  - attr_list
+  - md_in_html
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
